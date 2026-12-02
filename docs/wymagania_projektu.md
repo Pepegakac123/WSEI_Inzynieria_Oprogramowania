@@ -58,6 +58,21 @@ Slajd można czytać jako 2 luki łącznie albo po 2 na każdą stronę. Rozdzia
 
 Zadanie mówi o „diagramie” przypadków użycia w liczbie pojedynczej. Warto zapytać prowadzącego, czy podział na mapę i sześć diagramów mu odpowiada.
 
+## Zgodność rozdziału 4
+
+| Wymaganie z PDF-a i slajdu | Gdzie to mamy | Stan |
+|---|---|---|
+| klasy z atrybutami i metodami | diagramy 1–6, 37 klas i interfejsów, 12 enumów | spełnione |
+| asocjacja, dziedziczenie, kompozycja, agregacja | wszystkie cztery, np. `Klient — Wizyta`, `Zadatek → Platnosc`, `Prowizja ◆ DowodProwizji`, `Pracownik ◇ Usluga` | spełnione |
+| krotności przy każdej relacji | wszystkie relacje; tabela „Krotności i reguły biznesowe” | spełnione |
+| klasy wynikające z usprawnienia | szare tło; diagramy 4 i 6 w całości, część klas na 2, 3 i 5 | spełnione |
+| metody odpowiadające działaniom systemu | tabela „Spójność z rozdziałami 2 i 3”: WF → UC → metoda | spełnione |
+| opis klas i uzasadnienie relacji | tabela relacji pod każdym diagramem | spełnione |
+| zgodność z diagramami z rozdziału 3 | każdy UC-01 do UC-30 ma metodę | spełnione |
+| dodatki z zajęć 4 | przegląd pakietów, C4 poziom 1 i 2, ADR-001 do ADR-005, model w bazie i w kodzie | ponad wymagania |
+
+Jak w rozdziale 3, model jest podzielony na kilka diagramów. Warto zapytać prowadzącego, czy podział mu odpowiada.
+
 ## Terminy
 
 | # | Rozdział | Zajęcia |

@@ -125,3 +125,32 @@ Mapa całości pokazuje tylko aktorów i sześć obszarów, bez `include` i `ext
 - Bramka łączy się bezpośrednio z przypadkami, które pobierają lub zwracają pieniądze.
 - Odwołanie przez salon nie uruchamia kolejki, bo WF-14 tego nie przewiduje.
 - Logowania nie modelujemy.
+
+## Rozdział 4: diagramy klas (`cdgen.py`)
+
+Stan na 02.12.2026. Tekst w `docs/04_diagram_klas.md`, decyzje w `docs/adr/`.
+
+| Plik | Diagram |
+|---|---|
+| `cd_0_pakiety.py` | przegląd pakietów i zależności |
+| `cd_1_konta.py` | 1. Konta i role |
+| `cd_2_salon.py` | 2. Salon |
+| `cd_3_rezerwacja.py` | 3. Rezerwacje i płatności |
+| `cd_4_szybka_zamiana.py` | 4. Szybka Zamiana |
+| `cd_5_prowizja.py` | 5. Prowizja i abonament |
+| `cd_6_obecnosc.py` | 6. Potwierdzona obecność |
+| `c4_1_kontekst.py` | C4 poziom 1: kontekst |
+| `c4_2_kontenery.py` | C4 poziom 2: kontenery |
+
+Renderowanie: `for f in cd_*.py c4_*.py; do python3 $f; done`.
+
+### Jak ułożyć diagram w `cdgen.py`
+
+- `d.cls(klucz, x, y, "Nazwa", attrs=[...], methods=[...])`: klasa, (x, y) to lewy górny róg; zwraca `(szerokość, wysokość)`. Opcje: `stereotype="interface" | "enumeration" | "datatype"`, `abstract=True` (nazwa kursywą), `improved=True` (szare tło), `ref="diagram 2"` (klasa opisana gdzie indziej, przerywana ramka). Metoda zaczynająca się od `_` jest statyczna (podkreślenie).
+- `d.measure(...)`: rozmiar klasy bez rysowania, do liczenia układu.
+- Koniec relacji to klucz albo `(klucz, bok, ułamek)`, np. `("Wizyta", "r", 0.3)`. Boki: `t`, `b`, `l`, `r`. Proste linie wychodzą, gdy oba końce mają tę samą współrzędną; liczymy ją z rozmiarów zwróconych przez `cls()`.
+- `d.assoc(a, b, "podpis", ma="1", mb="0..*", arrow="r")`, `d.comp(całość, część, ...)`, `d.aggr(...)`, `d.inherit(pochodna, bazowa)`, `d.realize(impl, interfejs)`, `d.dep(src, dst, "«use»")`. `via=[(x, y), ...]` dodaje punkty załamania, `at=1.5` stawia podpis na środku drugiego odcinka, `sa`/`sb` przenoszą krotność na drugą stronę linii.
+- `d.assoc_class(klucz, pts, end=...)`: przerywana linia klasy asocjacyjnej do środka asocjacji `pts`.
+- `d.package(...)`, `d.box(...)`, `d.flow(...)`, `d.frame(...)`: pakiety i elementy C4.
+
+Pułapka: ułamek większy od 1 albo ujemny daje punkt poza krawędzią klasy. Zdarza się po dopisaniu metod, bo klasa rośnie. Po każdej zmianie sprawdzić render.
