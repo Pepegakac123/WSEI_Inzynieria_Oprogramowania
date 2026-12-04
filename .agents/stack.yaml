@@ -1,0 +1,4 @@
+version: 1
+project: WSEI_Inzynieria_Oprogramowania
+sets:
+  - frontend-ui
