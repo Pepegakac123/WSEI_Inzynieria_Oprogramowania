@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Zwolnione — prezentacja projektu</title>
+<style>
+@font-face{font-family:"ISO";src:url("fonts/osifont.ttf") format("truetype")}
+@font-face{font-family:"Atk";src:url("fonts/atkinson.ttf") format("truetype");font-weight:200 800}
+@page{size:1920px 1080px;margin:0}
+:root{
+  --paper:#fbfbf8; --grid:#ecece5; --grid2:#dedfd6; --ink:#111; --ink2:#4a4a46;
+  --red:#c8281e; --gray:#dcdcd6; --gray2:#ebebe6;
+  --iso:"ISO","DejaVu Sans",sans-serif; --txt:"Atk","DejaVu Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#777}
+body{font-family:var(--txt);color:var(--ink);font-size:32px;line-height:1.3}
+.sheet{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--paper);margin:0 auto 24px;break-after:page;page-break-after:always}
+@media print{html,body{background:none}.sheet{margin:0}}
+.frame{position:absolute;inset:48px;border:4px solid var(--ink);
+  background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+.zone{position:absolute;font:20px var(--iso);color:var(--ink2)}
+/* title block */
+.tb{position:absolute;right:48px;bottom:48px;width:680px;display:grid;grid-template-columns:1fr 210px;border-top:4px solid var(--ink);border-left:4px solid var(--ink);background:var(--paper);z-index:5}
+.tb div{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:6px 14px 8px;font:24px/1.15 var(--iso)}
+.tb small{display:block;font:16px var(--iso);color:var(--ink2);letter-spacing:.06em;text-transform:uppercase}
+.tb .name{font-size:38px;letter-spacing:.08em}
+/* header */
+.hd{position:absolute;left:120px;top:100px;right:120px;display:flex;align-items:baseline;gap:28px}
+.hd .no{font:44px var(--iso);border:3px solid var(--ink);border-radius:50%;width:84px;height:84px;display:flex;align-items:center;justify-content:center;flex:none;transform:translateY(10px)}
+.hd h2{font:400 62px/1.05 var(--iso);margin:0;letter-spacing:.02em}
+.hd .sub{font:28px var(--txt);color:var(--ink2);margin-top:8px}
+.body{position:absolute;left:120px;right:120px;top:250px;bottom:230px}
+.iso{font-family:var(--iso)}
+.muted{color:var(--ink2)}
+.small{font-size:26px}
+.gray{background:var(--gray)}
+/* dimension line */
+.dim{position:relative;height:56px;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.dim::before{content:"";position:absolute;left:0;right:0;top:36px;border-top:3px solid var(--ink)}
+.dim i{position:absolute;top:28px;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.dim i.l{left:0;border-right:26px solid var(--ink)}
+.dim i.r{right:0;border-left:26px solid var(--ink)}
+.dim span{position:absolute;left:50%;transform:translateX(-50%);top:-6px;font:30px var(--iso);background:var(--paper);padding:0 12px;white-space:nowrap}
+/* revision cloud host */
+.rev{position:relative}
+svg.cloud{position:absolute;pointer-events:none;overflow:visible;z-index:4}
+.delta{position:absolute;z-index:4;width:46px;height:40px}
+/* balloons */
+.ball{display:inline-flex;width:64px;height:64px;border:3px solid var(--ink);border-radius:50%;align-items:center;justify-content:center;font:36px var(--iso);flex:none;background:var(--paper)}
+table{border-collapse:collapse}
+.fbox{position:absolute;border:3px solid var(--ink);border-radius:18px;background:var(--paper);padding:10px 14px;font-size:22px;line-height:1.2;text-align:center;min-height:88px;display:flex;align-items:center;justify-content:center}
+.fbox.gray{background:var(--gray)}
+.compact td,.compact th{padding:6px 16px!important}
+.parts td,.parts th{border:2px solid var(--ink);padding:14px 20px;text-align:left;vertical-align:top}
+.parts th{font:400 24px var(--iso);text-transform:uppercase;letter-spacing:.06em;background:var(--gray2)}
+.stamp{position:absolute;font:40px var(--iso);color:#8d8d86;border:4px solid #8d8d86;padding:8px 24px;transform:rotate(-6deg);letter-spacing:.08em}
+.view{position:absolute;font:24px var(--iso);letter-spacing:.06em;text-transform:uppercase}
+img.dia{display:block;border:2px solid var(--ink);background:#fff}
+.chk{width:34px;height:34px;flex:none}
+.note li{margin-bottom:14px}
+ul.note{margin:0;padding-left:0;list-style:none}
+ul.note li{padding-left:44px;position:relative}
+ul.note li::before{content:counter(n)".";counter-increment:n;position:absolute;left:0;font-family:var(--iso)}
+ul.note{counter-reset:n}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="sheet" data-no="1" data-r="—" data-m="1 i 2">
+  <div style="position:absolute;left:160px;top:210px;width:1000px"><div class="dim"><i class="l"></i><i class="r"></i><span>1 termin = 1 wizyta</span></div></div>
+  <h1 class="iso" style="position:absolute;left:150px;top:290px;margin:0;font-weight:400;font-size:220px;line-height:1;letter-spacing:.05em">ZWOLNIONE</h1>
+  <div class="rev" data-pad="26" style="position:absolute;left:170px;top:560px;font:60px var(--iso)">Żaden termin nie przepada.</div>
+  <p style="position:absolute;left:170px;top:700px;margin:0;width:1000px;font-size:34px" class="muted">Marketplace rezerwacji wizyt u fryzjerów, barberów, kosmetyczek, fizjoterapeutów, groomerów i tatuażystów. Punkt odniesienia: Booksy.</p>
+</section>
+
+<!-- 2 -->
+<section class="sheet" data-no="2" data-r="1" data-m="1">
+  <div class="hd"><div class="no">2</div><div><h2>Odwołana wizyta Kamila</h2><div class="sub">Strzyżenie u barbera Tomka, piątek 17:00, zadatek 30 zł</div></div></div>
+  <div class="body">
+    <div style="position:absolute;left:0;right:0;top:40px;height:4px;background:var(--ink)"></div>
+    <div style="position:absolute;left:0;top:10px;width:4px;height:64px;background:var(--ink)"></div>
+    <div style="position:absolute;left:560px;top:10px;width:4px;height:64px;background:var(--ink)"></div>
+    <div style="position:absolute;left:1120px;top:10px;width:4px;height:64px;background:var(--ink)"></div>
+    <div style="position:absolute;right:0;top:10px;width:4px;height:64px;background:var(--ink)"></div>
+    <div style="position:absolute;left:24px;top:90px;width:500px"><div class="iso" style="font-size:40px">czw 20:00</div>Kamil odwołuje, bo wypadło mu coś ważnego.</div>
+    <div style="position:absolute;left:584px;top:90px;width:500px"><div class="iso" style="font-size:40px">czw 21:00</div>Ktoś inny bierze ten termin i wpłaca swój zadatek.</div>
+    <div style="position:absolute;left:1144px;top:90px;width:520px"><div class="iso" style="font-size:40px">pt 17:00</div>Wizyta się odbywa, salon ma pełny grafik.</div>
+    <div class="rev" data-pad="30" style="position:absolute;left:30px;top:370px;font:120px/1 var(--iso)">Kamil: −30 zł</div>
+    <div style="position:absolute;left:760px;top:360px;width:880px;font-size:34px">Booksy pisze salonom wprost, że przy późnym odwołaniu i zapełnieniu terminu z listy: <b>„Zarabiasz dwukrotnie!”</b></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="sheet" data-no="3" data-r="1" data-m="1">
+  <div class="hd"><div class="no">3</div><div><h2>Booksy: co działa</h2><div class="sub">Lider w Polsce. Te trzy rzeczy zostawiamy.</div></div></div>
+  <div class="body">
+    <div style="display:flex;flex-direction:column;gap:40px;width:900px">
+      <div style="display:flex;gap:28px;align-items:center"><span class="ball">1</span><div>Wyszukiwarka i program dla salonu w jednym, więc salony są tam, gdzie klienci.</div></div>
+      <div style="display:flex;gap:28px;align-items:center"><span class="ball">2</span><div>Rezerwacja przez całą dobę i automatyczne przypomnienia.</div></div>
+      <div style="display:flex;gap:28px;align-items:center"><span class="ball">3</span><div>Opinie tylko po prawdziwej wizycie.</div></div>
+    </div>
+    <div style="position:absolute;left:1080px;top:0;width:600px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div><div class="iso" style="font-size:110px;line-height:1">4,4</div><div class="small muted">Capterra: program</div></div>
+        <div style="text-align:right"><div class="iso" style="font-size:110px;line-height:1">2,9</div><div class="small muted">Trustpilot: firma</div></div>
+      </div>
+      <div class="dim" style="margin-top:24px"><i class="l"></i><i class="r"></i><span>−1,5</span></div>
+      <p style="margin:24px 0 0">Ludzie lubią aplikację. Nie lubią tego, co dzieje się z ich pieniędzmi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="sheet" data-no="4" data-r="1" data-m="1">
+  <div class="hd"><div class="no">4</div><div><h2>Problemy klienta i salonu</h2><div class="sub">Z opinii w App Store, Google Play, Trustpilot i z Reddita</div></div></div>
+  <div class="body">
+    <div style="position:absolute;left:830px;top:-20px;bottom:40px;border-left:3px dashed var(--ink)"></div>
+    <div class="iso" style="position:absolute;left:0;top:-10px;font-size:30px;letter-spacing:.1em">KLIENT</div>
+    <div class="iso" style="position:absolute;left:880px;top:-10px;font-size:30px;letter-spacing:.1em">SALON</div>
+    <div style="position:absolute;left:0;top:60px;width:770px;display:flex;flex-direction:column;gap:44px">
+      <div style="display:flex;gap:30px"><div class="iso" style="font-size:80px;line-height:.9;width:150px">35</div><div>Odwołuje po czasie i traci zadatek, choć termin od razu zajmuje ktoś inny.</div></div>
+      <div style="display:flex;gap:30px"><div class="iso" style="font-size:80px;line-height:.9;width:150px">22</div><div>Salon oznacza go jako nieobecnego, co blokuje mu opinię.</div></div>
+    </div>
+    <div style="position:absolute;left:880px;top:60px;width:800px;display:flex;flex-direction:column;gap:44px">
+      <div style="display:flex;gap:30px"><div class="iso" style="font-size:80px;line-height:.9;width:150px">77</div><div>Prowizja do 45% ceny za nowego klienta, bez dowodu, skąd przyszedł. 48 opinii z Polski.</div></div>
+      <div style="display:flex;gap:30px"><div class="iso" style="font-size:44px;line-height:1.1;width:150px">pusta<br>godz.</div><div>Późne odwołania i nieobecności. Lista oczekujących nie trzyma terminu dla nikogo.</div></div>
+    </div>
+    <p class="small muted" style="position:absolute;left:0;bottom:-40px;width:1000px;margin:0">Liczby to opinie w danej kategorii z naszej próby 509 opinii i ok. 6 wątków z Reddita, nie badanie całego rynku.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="sheet" data-no="5" data-r="1" data-m="1">
+  <div class="hd"><div class="no">5</div><div><h2>Wykaz usprawnień</h2><div class="sub">Każde odpowiada na problem z arkusza 4</div></div></div>
+  <div class="body">
+    <table class="parts rev" data-pad="22" style="width:1680px">
+      <tr><th style="width:110px">Poz.</th><th style="width:480px">Nazwa</th><th>Co robi</th></tr>
+      <tr class="gray"><td class="iso" style="font-size:36px">1</td><td class="iso" style="font-size:36px">Szybka Zamiana</td><td>Zwolniony termin trafia po kolei do osób z listy oczekujących. Odwołujący dostaje kupon, gdy ktoś przejmie termin.</td></tr>
+      <tr class="gray"><td class="iso" style="font-size:36px">2</td><td class="iso" style="font-size:36px">Prowizja z limitem i dowodem</td><td>Najwyżej 30 zł za nowego klienta, a salon zawsze widzi, skąd ten klient przyszedł.</td></tr>
+      <tr class="gray"><td class="iso" style="font-size:36px">3</td><td class="iso" style="font-size:36px">Potwierdzona obecność</td><td>Skan kodu QR w salonie ma pierwszeństwo przed oznaczeniem „nieobecny”.</td></tr>
+    </table>
+    <p class="small muted" style="margin:56px 0 0 4px">Wariant dla tatuażystów: zaliczka za projekt, czyli osobno opłata za przygotowanie i zadatek za termin.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="sheet" data-no="6" data-r="1, 2" data-m="1">
+  <div class="hd"><div class="no">6</div><div><h2>Szybka Zamiana</h2><div class="sub">Dalszy ciąg historii Kamila</div></div></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:56px;position:relative">
+      <div class="gray" style="border:3px solid var(--ink);padding:20px 22px;min-height:190px"><div class="iso" style="font-size:24px">KROK 1</div><b>„Będę”</b><div class="small">Dzień przed wizytą klient potwierdza.</div></div>
+      <div class="gray" style="border:3px solid var(--ink);padding:20px 22px;min-height:190px"><div class="iso" style="font-size:24px">KROK 2</div><b>Jasne skutki</b><div class="small">Przy odwołaniu widać, co z zadatkiem.</div></div>
+      <div class="gray" style="border:3px solid var(--ink);padding:20px 22px;min-height:190px"><div class="iso" style="font-size:24px">KROK 3</div><b>Kolejka</b><div class="small">Oferta po kolei, termin czeka na jedną osobę.</div></div>
+      <div class="gray" style="border:3px solid var(--ink);padding:20px 22px;min-height:190px"><div class="iso" style="font-size:24px">KROK 4</div><b>Kupon</b><div class="small">Wartość zadatku na kolejną wizytę, 3 mies.</div></div>
+    </div>
+    <div style="position:absolute;top:340px;left:0;width:1100px;display:flex;flex-direction:column;gap:22px">
+      <div style="display:flex;gap:24px;align-items:center"><span class="iso" style="width:150px;font-size:34px">Kasia</span><div style="width:420px"><div class="dim"><i class="l"></i><i class="r"></i><span>15 min</span></div></div><span>nie odpowiada</span></div>
+      <div style="display:flex;gap:24px;align-items:center"><span class="iso" style="width:150px;font-size:34px">Marek</span><span>przyjmuje i wpłaca własne 30 zł</span></div>
+    </div>
+    <div class="rev" data-pad="26" style="position:absolute;left:30px;top:520px"><div class="iso" style="font-size:64px;line-height:1;white-space:nowrap">Kamil: kupon 30 zł</div><div class="small">kolejne strzyżenie za 100 zł kosztuje go 70 zł</div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="sheet" data-no="7" data-r="1, 2" data-m="1">
+  <div class="hd"><div class="no">7</div><div><h2>Prowizja z limitem i dowodem</h2><div class="sub">Ania, koloryzacja za 300 zł, pierwsza wizyta w salonie</div></div></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:260px 1fr;row-gap:36px;align-items:center;width:1680px">
+      <div class="iso" style="font-size:36px">Booksy</div>
+      <div style="position:relative;height:70px"><div style="position:absolute;left:0;top:0;height:70px;width:787px;background:var(--ink)"></div><div style="position:absolute;left:787px;top:0;height:70px;width:225px;background:repeating-linear-gradient(45deg,var(--ink) 0 4px,transparent 4px 14px);border:3px solid var(--ink)"></div><span class="iso" style="position:absolute;left:1040px;top:6px;font-size:48px">105–135 zł</span></div>
+      <div class="iso" style="font-size:36px">Zwolnione</div>
+      <div style="position:relative;height:70px" class="rev" data-pad="18" data-w="420"><div style="position:absolute;left:0;top:0;height:70px;width:225px;background:var(--gray);border:3px solid var(--ink)"></div><span class="iso" style="position:absolute;left:250px;top:6px;font-size:48px">30 zł</span></div>
+    </div>
+    <div style="position:absolute;top:330px;left:0;width:1100px">
+      <div class="iso small" style="margin-bottom:16px;letter-spacing:.06em">PROWIZJA TYLKO GDY SPEŁNIONE NARAZ:</div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:18px;align-items:center"><svg class="chk" viewBox="0 0 34 34"><rect x="2" y="2" width="30" height="30" fill="none" stroke="#111" stroke-width="3"/><path d="M8 17l6 7 12-14" fill="none" stroke="#111" stroke-width="4"/></svg>przyszła z wyników naszej wyszukiwarki prosto do rezerwacji</div>
+        <div style="display:flex;gap:18px;align-items:center"><svg class="chk" viewBox="0 0 34 34"><rect x="2" y="2" width="30" height="30" fill="none" stroke="#111" stroke-width="3"/><path d="M8 17l6 7 12-14" fill="none" stroke="#111" stroke-width="4"/></svg>nie było jej wcześniej w bazie salonu</div>
+        <div style="display:flex;gap:18px;align-items:center"><svg class="chk" viewBox="0 0 34 34"><rect x="2" y="2" width="30" height="30" fill="none" stroke="#111" stroke-width="3"/><path d="M8 17l6 7 12-14" fill="none" stroke="#111" stroke-width="4"/></svg>wizyta się odbyła</div>
+      </div>
+    </div>
+    <p class="small" style="position:absolute;left:1180px;top:330px;width:500px;margin:0">10% ceny, najmniej 5 zł, najwyżej 30 zł. Przy każdej prowizji salon widzi dowód: datę, czego klient szukał i jak doszedł do rezerwacji. Bez płatnej promocji w wynikach.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="sheet" data-no="8" data-r="1, 2" data-m="1">
+  <div class="hd"><div class="no">8</div><div><h2>Potwierdzona obecność</h2><div class="sub">Kto decyduje, czy wizyta się odbyła?</div></div></div>
+  <div class="body">
+    <table class="parts" style="font-size:34px">
+      <tr><th style="width:280px">Skan kodu QR</th><th style="width:400px">Salon oznaczył: odbyta</th><th style="width:400px">Salon oznaczył: nieobecny</th></tr>
+      <tr><td class="iso" style="font-size:36px">tak</td><td>odbyła się</td><td class="gray"><span class="rev" data-pad="16" style="display:inline-block"><b>odbyła się:</b> skan wygrywa</span></td></tr>
+      <tr><td class="iso" style="font-size:36px">nie</td><td>odbyła się</td><td>nieobecność, klient ma 48 h na „Byłem”</td></tr>
+    </table>
+    <ul class="note small" style="position:absolute;left:1200px;top:0;width:480px">
+      <li>Skan ważny od 30 min przed wizytą do jej końca, najwyżej 200 m od salonu.</li>
+      <li>Lokalizacji nie zapisujemy, tylko wynik: tak albo nie.</li>
+      <li>Po 2 nieobecnościach w 6 mies. zadatek 20% przez 3 mies.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="sheet" data-no="9" data-r="2" data-m="1">
+  <div class="hd"><div class="no">9</div><div><h2>Wymagania</h2><div class="sub">Każde ma identyfikator, aktora, opis i sposób sprawdzenia</div></div></div>
+  <div class="body">
+    <div style="display:grid;grid-template-columns:repeat(3,480px);gap:120px">
+      <div><div class="iso" style="font-size:130px;line-height:1">30</div><div class="dim" style="width:220px"><i class="l"></i><i class="r"></i></div><div>wymagań funkcjonalnych</div></div>
+      <div><div class="iso" style="font-size:130px;line-height:1">32</div><div class="dim" style="width:220px"><i class="l"></i><i class="r"></i></div><div>reguły biznesowe</div></div>
+      <div><div class="iso" style="font-size:130px;line-height:1">14</div><div class="dim" style="width:220px"><i class="l"></i><i class="r"></i></div><div>niefunkcjonalnych, z liczbami</div></div>
+    </div>
+    <table class="parts small" style="position:absolute;top:350px;left:0;width:1120px">
+      <tr class="gray"><td class="iso" style="width:120px">NF-03</td><td><b>0</b> podwójnych rezerwacji przy 100 równoczesnych próbach</td></tr>
+      <tr class="gray"><td class="iso">NF-02</td><td>oferta wysłana w <b>&lt; 60 s</b> od zwolnienia terminu (99%)</td></tr>
+      <tr><td class="iso">NF-07</td><td>rezerwacja w najwyżej <b>4 krokach</b></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="sheet" data-no="10" data-r="3" data-m="2">
+  <div class="hd"><div class="no">10</div><div><h2>Przypadki użycia: kto i co</h2><div class="sub">30 przypadków w 6 obszarach, każdy diagram najwyżej 7 przypadków</div></div></div>
+  <div class="view" style="left:120px;top:232px">Widok A: mapa obszarów</div>
+  <img class="dia" src="img/uc_0_mapa.png" style="position:absolute;left:120px;top:268px;height:556px" alt="Mapa przypadków użycia">
+  <table class="parts compact" style="position:absolute;left:1270px;top:250px;width:530px;font-size:24px">
+    <tr><th>Aktor</th><th>Robi</th></tr>
+    <tr><td>Klient</td><td>rezerwuje, odwołuje, bierze oferty, skanuje QR</td></tr>
+    <tr><td>Pracownik</td><td>grafik, oznacza przebieg wizyty</td></tr>
+    <tr><td>Właściciel</td><td>salon, cennik, zasady, podważa prowizję</td></tr>
+    <tr><td>Administrator</td><td>zatwierdza salony, rozpatruje prowizje</td></tr>
+    <tr><td>Bramka płatności</td><td>pobiera i zwraca pieniądze</td></tr>
+    <tr><td>Dostawca powiadomień</td><td>SMS i push</td></tr>
+  </table>
+</section>
+
+<!-- 11 -->
+<section class="sheet" data-no="11" data-r="3" data-m="2">
+  <div class="hd"><div class="no">11</div><div><h2>Odwołanie zawsze uruchamia kolejkę</h2><div class="sub">«include» = zawsze, «extend» = tylko gdy spełniony warunek</div></div></div>
+  <div class="view" style="left:120px;top:232px">Widok B: diagram 2, odwołanie i potwierdzanie</div>
+  <div style="position:absolute;left:120px;top:268px;width:1340px">
+    <img class="dia" src="img/uc2_odwolanie.png" style="width:1340px" alt="Diagram przypadków użycia: odwołanie i potwierdzanie">
+    <div class="rev" data-pad="8" style="position:absolute;left:41%;top:70.5%;width:15.5%;height:18%"></div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="sheet" data-no="12" data-r="3" data-m="2">
+  <div class="hd"><div class="no">12</div><div><h2>Diagram aktywności: rezerwacja</h2><div class="sub">Uproszczony widok diagramu 3.2a. Tory: Klient, System, Bramka płatności</div></div></div>
+  <div class="body" style="top:240px">
+    <svg width="1680" height="600" style="position:absolute;left:0;top:0" font-family="ISO" font-size="22">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs>
+      <g stroke="#111" stroke-width="3" fill="none">
+        <path d="M44 130H76" marker-end="url(#ar)"/>
+        <path d="M300 130H336" marker-end="url(#ar)"/>
+        <path d="M404 130H436" marker-end="url(#ar)"/>
+        <path d="M680 130H716" marker-end="url(#ar)"/>
+        <path d="M784 130H866" marker-end="url(#ar)"/>
+        <path d="M934 130H1016" marker-end="url(#ar)"/>
+        <path d="M1084 130H1116" marker-end="url(#ar)"/>
+        <path d="M1330 130H1366" marker-end="url(#ar)"/>
+        <path d="M1434 130H1530" marker-end="url(#ar)"/>
+        <path d="M370 164V346" marker-end="url(#ar)"/>
+        <path d="M280 410H236" marker-end="url(#ar)"/>
+        <path d="M750 164V246" marker-end="url(#ar)"/>
+        <path d="M900 96V40H560V86" marker-end="url(#ar)"/>
+        <path d="M1050 164V410H1146" marker-end="url(#ar)"/>
+        <path d="M1400 164V366" marker-end="url(#ar)"/>
+                <path d="M1356 458V530H1296" marker-end="url(#ar)"/>
+      </g>
+      <circle cx="30" cy="130" r="14" fill="#111"/>
+      <g fill="#fbfbf8" stroke="#111" stroke-width="3">
+        <path d="M370 96L404 130L370 164L336 130Z"/><path d="M750 96L784 130L750 164L716 130Z"/>
+        <path d="M900 96L934 130L900 164L866 130Z"/><path d="M1050 96L1084 130L1050 164L1016 130Z"/>
+        <path d="M1400 96L1434 130L1400 164L1366 130Z"/>
+      </g>
+      <g fill="#fbfbf8" stroke="#111" stroke-width="3"><circle cx="220" cy="410" r="16"/><circle cx="750" cy="262" r="16"/><circle cx="1546" cy="130" r="16"/><circle cx="1280" cy="530" r="16"/></g>
+      <g fill="#111"><circle cx="220" cy="410" r="9"/><circle cx="750" cy="262" r="9"/><circle cx="1546" cy="130" r="9"/><circle cx="1280" cy="530" r="9"/></g>
+      <g font-family="Atk" font-size="22" fill="#4a4a46" font-style="italic">
+        <text x="340" y="84">wolne terminy?</text><text x="700" y="84">potwierdza?</text>
+        <text x="960" y="196" font-size="20">nadal wolny?</text><text x="1060" y="84">zadatek?</text><text x="1420" y="84">udana?</text>
+      </g>
+      <g font-size="22" fill="#111">
+        <text x="380" y="210">[nie]</text>
+        <text x="760" y="210">[nie]</text>
+        <text x="610" y="32">[nie, ktoś zajął] wróć do terminów</text>
+        <text x="1060" y="250">[nie]</text>
+        <text x="1410" y="250">[tak]</text><text x="1446" y="122">[nie]</text>
+      </g>
+      <g font-family="Atk" font-size="20" fill="#4a4a46" font-style="italic" text-anchor="middle">
+        <text x="200" y="452">czeka na ofertę</text><text x="750" y="302">rezygnuje</text><text x="1546" y="172">płatność nieudana</text><text x="1280" y="572">wizyta jest</text>
+      </g>
+    </svg>
+    <div class="fbox" style="left:76px;top:86px;width:224px">Wybierz salon, usługę, pracownika</div>
+    <div class="fbox" style="left:436px;top:86px;width:244px">Wybierz termin, zobacz zasady odwołania</div>
+    <div class="fbox" style="left:1116px;top:86px;width:214px">Bramka: pobierz zadatek</div>
+    <div class="fbox gray" style="left:280px;top:370px;width:230px">Zapisz na listę oczekujących</div>
+    <div class="fbox gray" style="left:1146px;top:370px;width:420px">Utwórz wizytę, wyślij potwierdzenie, zaplanuj „Będę” 24 h przed</div>
+    <p class="small" style="position:absolute;left:0;top:520px;width:1000px;margin:0">Strzałki w prawo to odpowiedź [tak]. Przebiegi bez powodzenia: klient rezygnuje, ktoś zajmuje termin w międzyczasie, płatność się nie udaje. W żadnym z nich wizyta nie powstaje.</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="sheet" data-no="13" data-r="3" data-m="2">
+  <div class="hd"><div class="no">13</div><div><h2>Diagram aktywności: Szybka Zamiana</h2><div class="sub">Wycinek diagramu 3.2b, pętla kolejki na przykładzie Kamila</div></div></div>
+  <div class="view" style="left:120px;top:232px">Widok C: tory System, Osoba z listy, Bramka</div>
+  <div style="position:absolute;left:120px;top:268px;width:985px">
+    <img class="dia" src="img/ad2_petla.png" style="width:985px" alt="Pętla kolejki">
+    <div class="rev" data-pad="0" style="position:absolute;left:4%;top:1%;width:52%;height:64%"></div>
+    <span class="ball" style="position:absolute;left:28%;top:44%;width:56px;height:56px;font-size:30px">1</span>
+    <span class="ball" style="position:absolute;left:53.5%;top:30%;width:56px;height:56px;font-size:30px">2</span>
+    <span class="ball" style="position:absolute;left:61%;top:66%;width:56px;height:56px;font-size:30px">3</span>
+  </div>
+  <div style="position:absolute;left:1230px;top:268px;width:570px;display:flex;flex-direction:column;gap:26px;font-size:26px">
+    <div style="display:flex;gap:16px"><span class="ball" style="width:48px;height:48px;font-size:26px">1</span><div>Kasia dostaje ofertę, termin czeka 15 min tylko na nią.</div></div>
+    <div style="display:flex;gap:16px"><span class="ball" style="width:48px;height:48px;font-size:26px">2</span><div>Nie odpowiada. System wraca do pytania „czy ktoś czeka?”.</div></div>
+    <div style="display:flex;gap:16px"><span class="ball" style="width:48px;height:48px;font-size:26px">3</span><div>Marek przyjmuje i płaci. Powstaje jego wizyta, Kamil dostaje kupon.</div></div>
+    <div class="muted small">Gdy kolejka się skończy, termin wraca do puli wolnych.</div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="sheet" data-no="14" data-r="4" data-m="2">
+  <div class="hd"><div class="no">14</div><div><h2>Model klas: podstawa i usprawnienia</h2><div class="sub">37 klas i interfejsów, 12 enumów, 6 pakietów. Podstawa nie zależy od usprawnień.</div></div></div>
+  <div class="view" style="left:120px;top:232px">Widok D: przegląd pakietów</div>
+  <div style="position:absolute;left:120px;top:268px;width:1220px">
+    <img class="dia" src="img/cd0_pakiety.png" style="width:1220px" alt="Przegląd pakietów">
+    <div class="rev" data-pad="6" style="position:absolute;left:0.5%;top:73%;width:98.5%;height:26%"></div>
+  </div>
+  <div style="position:absolute;left:1440px;top:268px;width:360px;font-size:26px" class="muted">Pakiety 1–3 miałby każdy serwis rezerwacji. Pakiety 4–6 dokładamy bez zmian w podstawie.</div>
+</section>
+
+<!-- 15 -->
+<section class="sheet" data-no="15" data-r="4" data-m="2">
+  <div class="hd"><div class="no">15</div><div><h2>Pakiet Szybka Zamiana</h2><div class="sub">Każda metoda wynika z wymagania i przypadku użycia</div></div></div>
+  <div class="view" style="left:120px;top:232px">Widok E: wycinek diagramu klas 4</div>
+  <div style="position:absolute;left:120px;top:268px;width:625px">
+    <img class="dia" src="img/cd4_oferta.png" style="width:625px" alt="Wycinek diagramu klas">
+    <div class="rev" data-pad="8" style="position:absolute;left:76%;top:30.5%;width:23.5%;height:32.5%"></div>
+  </div>
+  <table class="parts compact" style="position:absolute;left:840px;top:268px;width:960px;font-size:24px">
+    <tr><th>Metoda</th><th style="width:250px">Skąd</th></tr>
+    <tr><td class="iso">ZwolnionyTermin.zaproponujKolejnej()</td><td>WF-04, UC-14</td></tr>
+    <tr><td class="iso">ZwolnionyTermin.czasNaDecyzje()</td><td>RB-06: 15 / 5 min</td></tr>
+    <tr class="gray"><td class="iso">OfertaTerminu.przyjmij()</td><td>WF-05, UC-07</td></tr>
+    <tr><td class="iso">ZwolnionyTermin.przejmij()</td><td>RB-10: 1 osoba</td></tr>
+    <tr><td class="iso">Zadatek.zamienNaKupon()</td><td>WF-07</td></tr>
+    <tr><td class="iso">Kupon.wykorzystaj()</td><td>WF-08</td></tr>
+  </table>
+  <p class="small" style="position:absolute;left:840px;top:640px;width:960px;margin:0"><b class="iso">OfertaTerminu</b> to klasa asocjacyjna: łączy wpis na liście ze zwolnionym terminem i pamięta, do kiedy oferta jest ważna.</p>
+</section>
+
+<!-- 16 -->
+<section class="sheet" data-no="16" data-r="4" data-m="2">
+  <div class="hd"><div class="no">16</div><div><h2>Architektura i decyzje</h2><div class="sub">Model C4, poziom 2, i zapisane decyzje architektoniczne (ADR)</div></div></div>
+  <div class="view" style="left:120px;top:232px">Widok F: kontenery</div>
+  <img class="dia" src="img/c4_2_kontenery.png" style="position:absolute;left:120px;top:268px;width:960px" alt="Diagram kontenerów C4">
+  <div style="position:absolute;left:1180px;top:268px;width:620px;font-size:24px">
+    <div class="gray" style="border:3px solid var(--ink);padding:12px 16px;margin-bottom:22px"><b class="iso">Worker + kolejka zadań</b><br>wygasza oferty po 15 / 5 min, wysyła „Będę” 24 h i 2 h przed. Dzięki temu NF-02 i NF-04.</div>
+    <table class="parts compact" style="width:620px">
+      <tr><td class="iso" style="width:110px">ADR-001</td><td>cena i zasady kopiowane do wizyty</td></tr>
+      <tr><td class="iso">ADR-002</td><td>role jako profile, nie podklasy</td></tr>
+      <tr><td class="iso">ADR-003</td><td>usługi należą do salonu</td></tr>
+      <tr><td class="iso">ADR-004</td><td>kwoty w groszach</td></tr>
+      <tr><td class="iso">ADR-005</td><td>TypeScript, PostgreSQL, kolejka</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="sheet" data-no="17" data-r="5" data-m="2">
+  <div class="hd"><div class="no">17</div><div><h2>Harmonogram i ryzyka</h2><div class="sub">COCOMO II: __ osobotygodni · __ tygodni · __ osób</div></div></div>
+  <div class="body">
+    <div style="position:absolute;left:0;top:0;width:1000px">
+      <div style="position:relative;font-size:26px;height:420px"><div class="iso" style="position:absolute;left:0;top:0">ETAP</div><div class="iso" style="position:absolute;left:260px;right:0;top:0;border-bottom:2px solid var(--ink)">TYGODNIE: __</div><div style="position:absolute;left:0;top:60px">Analiza</div><div style="position:absolute;left:260px;top:66px;width:148px;height:30px;background:var(--gray);border:2px solid var(--ink)"></div><div style="position:absolute;left:0;top:126px">Projekt</div><div style="position:absolute;left:334px;top:132px;width:222px;height:30px;background:var(--gray);border:2px solid var(--ink)"></div><div style="position:absolute;left:0;top:192px">Implementacja</div><div style="position:absolute;left:482px;top:198px;width:370px;height:30px;background:var(--gray);border:2px solid var(--ink)"></div><div style="position:absolute;left:0;top:258px">Testy</div><div style="position:absolute;left:704px;top:264px;width:222px;height:30px;background:var(--gray);border:2px solid var(--ink)"></div><div style="position:absolute;left:0;top:324px">Wdrożenie</div><div style="position:absolute;left:852px;top:330px;width:148px;height:30px;background:var(--gray);border:2px solid var(--ink)"></div></div></div>
+    <table class="parts small" style="position:absolute;left:1060px;top:0;width:620px">
+      <tr><th>Ryzyko</th><th style="width:130px">Poziom</th></tr>
+      <tr><td>Dwie osoby przyjmują ofertę w tej samej sekundzie</td><td>__</td></tr>
+      <tr><td>Salony nie chcą kuponów</td><td>__</td></tr>
+      <tr><td>Omijanie prowizji przez oznaczanie nieobecności</td><td>__</td></tr>
+    </table>
+    <div class="stamp" style="left:60px;top:470px">SZKIC: UZUPEŁNIĆ PO ROZDZ. 5</div>
+  </div>
+</section>
+
+<!-- 18 -->
+<section class="sheet" data-no="18" data-r="6" data-m="2">
+  <div class="hd"><div class="no">18</div><div><h2>Wzorce i testy</h2></div></div>
+  <div class="body">
+    <table class="parts small" style="position:absolute;left:0;top:0;width:860px">
+      <tr><th style="width:220px">Wzorzec</th><th>Gdzie w systemie</th></tr>
+      <tr><td class="iso">Observer</td><td>zwolnienie terminu uruchamia kolejkę</td></tr>
+      <tr><td class="iso">State</td><td>stany oferty i wizyty</td></tr>
+      <tr><td class="iso">Strategy</td><td>zasady odwołania, czas oferty, naliczanie prowizji</td></tr>
+    </table>
+    <svg style="position:absolute;left:980px;top:0" width="520" height="400" viewBox="0 0 520 400">
+      <polygon points="260,10 510,390 10,390" fill="none" stroke="#111" stroke-width="4"/>
+      <line x1="183" y1="127" x2="337" y2="127" stroke="#111" stroke-width="3"/>
+      <line x1="100" y1="260" x2="420" y2="260" stroke="#111" stroke-width="3"/>
+      <text x="260" y="95" font-family="ISO" font-size="26" text-anchor="middle">e2e __%</text>
+      <text x="260" y="205" font-family="ISO" font-size="26" text-anchor="middle">integracyjne __%</text>
+      <text x="260" y="340" font-family="ISO" font-size="26" text-anchor="middle">jednostkowe __%</text>
+    </svg>
+    <div class="gray" style="position:absolute;left:0;top:330px;width:860px;border:3px solid var(--ink);padding:18px 24px"><div class="iso small">TEST BŁĘDU</div>Dwie osoby przyjmują ten sam termin, druga dostaje błąd „termin zajęty”.</div>
+    <div class="stamp" style="left:960px;top:440px">SZKIC: UZUPEŁNIĆ PO ROZDZ. 6</div>
+  </div>
+</section>
+
+<!-- 19 -->
+<section class="sheet" data-no="19" data-r="1–6" data-m="2">
+  <div class="hd"><div class="no">19</div><div><h2>Jedno usprawnienie przez cały projekt</h2><div class="sub">Przyjęcie oferty terminu w każdym rozdziale</div></div></div>
+  <div class="body" id="path">
+    <svg style="position:absolute;left:0;top:0" width="1680" height="560"><path d="M200 90 H1480 Q1600 90 1600 210 V250 Q1600 370 1480 370 H200" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="14 8"/></svg>
+    <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,360px);column-gap:80px;row-gap:100px;grid-auto-rows:180px">
+      <div style="border:3px solid var(--ink);background:var(--paper);padding:14px 18px"><div class="iso small muted">ROZDZ. 1</div>Klient traci zadatek, choć termin ktoś przejął</div>
+      <div class="gray" style="border:3px solid var(--ink);padding:14px 18px"><div class="iso small muted">ROZDZ. 2</div><b class="iso">WF-05</b> Przyjęcie oferty terminu</div>
+      <div class="gray" style="border:3px solid var(--ink);padding:14px 18px"><div class="iso small muted">ROZDZ. 3</div><b class="iso">UC-07</b> i diagram aktywności 3.2b</div>
+      <div class="gray" style="border:3px solid var(--ink);padding:14px 18px"><div class="iso small muted">ROZDZ. 4</div><b class="iso" style="font-size:28px">OfertaTerminu.przyjmij()</b></div>
+      <div class="gray" style="border:3px solid var(--ink);padding:14px 18px;grid-column:4;grid-row:2"><div class="iso small muted">ROZDZ. 5</div>Ryzyko: dwa kliknięcia w tej samej sekundzie</div>
+      <div class="gray" style="border:3px solid var(--ink);padding:14px 18px;grid-column:3;grid-row:2"><div class="iso small muted">ROZDZ. 6</div>Wzorzec State dla oferty</div>
+      <div class="gray rev" data-pad="16" style="border:3px solid var(--ink);padding:14px 18px;grid-column:2;grid-row:2"><div class="iso small muted">ROZDZ. 6</div>Test: druga osoba dostaje błąd</div>
+      <div style="grid-column:1;grid-row:2;padding:14px 0" class="small muted">Ta sama ścieżka istnieje dla prowizji i potwierdzonej obecności.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 20 -->
+<section class="sheet" data-no="20" data-r="1" data-m="2">
+  <div class="hd"><div class="no">20</div><div><h2>Uwagi</h2></div></div>
+  <div class="body">
+    <div style="position:absolute;left:0;top:0;width:760px">
+      <div class="iso" style="font-size:30px;letter-spacing:.08em;margin-bottom:18px">POMINĘLIŚMY</div>
+      <ul class="note small">
+        <li>Szczegóły płatności: robi to zewnętrzna bramka.</li>
+        <li>Faktury, kasę, magazyn i marketing.</li>
+        <li>Integracje z Instagramem i Google, wiele krajów i walut.</li>
+      </ul>
+    </div>
+    <div style="position:absolute;left:880px;top:0;width:800px">
+      <div class="iso" style="font-size:30px;letter-spacing:.08em;margin-bottom:18px">NIE OBIECUJEMY</div>
+      <ul class="note small">
+        <li>Nieobecności ograniczamy, ale ich nie usuwamy.</li>
+        <li>Kolejki nie wymyśliliśmy. Nowe jest połączenie z „Będę” i kuponem.</li>
+        <li>Stawki i korzyści dla salonów to założenia do sprawdzenia.</li>
+      </ul>
+    </div>
+    <div class="rev" data-pad="26" style="position:absolute;left:10px;top:420px;font:64px var(--iso)">Zwolnione. Żaden termin nie przepada.</div>
+    <div class="iso" style="position:absolute;left:10px;top:560px;font-size:34px">Dziękujemy. Pytania?</div>
+  </div>
+</section>
+
+<!-- Z1 -->
+<section class="sheet" data-no="Z1" data-r="1" data-m="—">
+  <div class="hd"><div class="no" style="font-size:34px">Z1</div><div><h2>Zaliczka za projekt</h2><div class="sub">Ola, tatuaż za 800 zł: 200 zł za projekt + 100 zł za termin</div></div></div>
+  <div class="body">
+    <table class="parts small" style="width:1680px">
+      <tr><th>Co się dzieje</th><th style="width:480px">200 zł za projekt</th><th style="width:480px">100 zł za termin</th></tr>
+      <tr><td>Ola przychodzi</td><td>odliczone od ceny</td><td>odliczone, zostaje 500 zł</td></tr>
+      <tr><td>Odwołuje w darmowym czasie, projekt gotowy</td><td>zostaje u tatuażystki</td><td>wraca</td></tr>
+      <tr><td>Odwołuje po czasie, ktoś przejmuje termin</td><td>zostaje u tatuażystki</td><td class="gray">kupon na kolejną wizytę</td></tr>
+      <tr><td>Odwołuje po czasie, nikt nie przejmuje</td><td>zostaje u tatuażystki</td><td>zostaje u tatuażystki</td></tr>
+      <tr><td>Tatuażystka odwołuje</td><td>wraca albo przechodzi</td><td>wraca albo przechodzi</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- Z2 -->
+<section class="sheet" data-no="Z2" data-r="1, 2" data-m="—">
+  <div class="hd"><div class="no" style="font-size:34px">Z2</div><div><h2>Czas na decyzję</h2><div class="sub">Zależy od tego, ile zostało do wizyty</div></div></div>
+  <div class="body">
+    <table class="parts" style="width:1300px">
+      <tr><th>Do wizyty zostało</th><th>Czas</th><th>Kto dostaje ofertę</th></tr>
+      <tr><td>ponad 6 h</td><td class="iso">15 min</td><td>jedna osoba</td></tr>
+      <tr><td>od 2 do 6 h</td><td class="iso">5 min</td><td>jedna osoba</td></tr>
+      <tr><td>mniej niż 2 h</td><td>bez wyłączności</td><td>wszyscy, wygrywa pierwszy</td></tr>
+    </table>
+    <p style="margin-top:40px">Między 22:00 a 7:00 nie wysyłamy ofert. Po 3 zignorowanych ofertach wpis się wyłącza. Najwyżej 3 aktywne wpisy na klienta.</p>
+  </div>
+</section>
+
+<!-- Z3 -->
+<section class="sheet" data-no="Z3" data-r="1" data-m="—">
+  <div class="hd"><div class="no" style="font-size:34px">Z3</div><div><h2>Koszt salonu</h2><div class="sub">3 pracowników, 10 nowych klientów miesięcznie, wizyta 150 zł, kwoty netto</div></div></div>
+  <div class="body">
+    <table class="parts" style="width:1300px">
+      <tr><th></th><th>Booksy</th><th>Zwolnione</th></tr>
+      <tr><td>Abonament</td><td>145 zł + 35 zł za pracownika</td><td class="gray">119 zł + 25 zł za pracownika</td></tr>
+      <tr><td>Prowizja za nowego klienta</td><td>35–45%, 25–250 zł</td><td class="gray">10%, 5–30 zł</td></tr>
+      <tr><td>Razem miesięcznie</td><td class="iso" style="font-size:40px">740–890 zł</td><td class="iso gray" style="font-size:40px">319 zł</td></tr>
+    </table>
+    <p class="small muted" style="margin-top:30px">Nasze stawki to założenia zespołu. Bez nowych klientów: 169 zł zamiast 215 zł.</p>
+  </div>
+</section>
+
+<!-- Z4 -->
+<section class="sheet" data-no="Z4" data-r="2" data-m="—">
+  <div class="hd"><div class="no" style="font-size:34px">Z4</div><div><h2>Wymagania niefunkcjonalne</h2></div></div>
+  <div class="body" style="top:210px">
+    <table class="parts compact" style="width:1680px;font-size:24px">
+      <tr><th style="width:110px">ID</th><th>Co mierzymy</th><th style="width:560px">Wartość</th></tr>
+      <tr><td class="iso">NF-01</td><td>wolne terminy na 14 dni, 200 użytkowników</td><td>&lt; 500 ms dla 95%</td></tr>
+      <tr class="gray"><td class="iso">NF-02</td><td>od zwolnienia terminu do oferty</td><td>&lt; 60 s dla 99%</td></tr>
+      <tr class="gray"><td class="iso">NF-03</td><td>podwójne rezerwacje, 100 równoczesnych prób</td><td>0</td></tr>
+      <tr class="gray"><td class="iso">NF-04</td><td>opóźnienie wygaśnięcia oferty</td><td>≤ 30 s</td></tr>
+      <tr><td class="iso">NF-05</td><td>dostępność rezerwacji i odwołań</td><td>≥ 99,9% miesięcznie</td></tr>
+      <tr class="gray"><td class="iso">NF-06</td><td>zgodność kuponów z płatnościami</td><td>100%</td></tr>
+      <tr><td class="iso">NF-07 / 08</td><td>kroki rezerwacji / zapisane numery kart i BLIK</td><td>≤ 4 / 0</td></tr>
+      <tr class="gray"><td class="iso">NF-09</td><td>prowizje z zapisanym dowodem</td><td>100%</td></tr>
+      <tr><td class="iso">NF-10 / 11</td><td>usunięcie danych / użytkownicy bez utraty jakości</td><td>≤ 30 dni / 1000</td></tr>
+      <tr class="gray"><td class="iso">NF-12…14</td><td>pokrycie testami / zapisane lokalizacje / czas skanu QR</td><td>≥ 80% / 0 / &lt; 2 s</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- Z5 -->
+<section class="sheet" data-no="Z5" data-r="3" data-m="—">
+  <div class="hd"><div class="no" style="font-size:34px">Z5</div><div><h2>Diagram 3.2b w całości</h2></div></div>
+  <img class="dia" src="../diagramy/ad_2_szybka_zamiana.png" style="position:absolute;left:1060px;top:70px;height:790px" alt="Diagram aktywności 3.2b">
+  <ul class="note small" style="position:absolute;left:120px;top:260px;width:860px">
+    <li>4 tory: klient odwołujący, system, osoba z listy, bramka płatności.</li>
+    <li>Szare kroki wynikają z Szybkiej Zamiany.</li>
+    <li>Bez powodzenia: klient rezygnuje, nikt nie przyjmuje, płatność się nie udaje.</li>
+  </ul>
+</section>
+
+<script>
+const TOTAL = 20;
+document.querySelectorAll('.sheet').forEach(s => {
+  const f = document.createElement('div'); f.className = 'frame'; s.prepend(f);
+  // zone markers
+  for (let i = 1; i <= 8; i++) {
+    const x = 48 + (1824 / 8) * (i - 0.5);
+    for (const y of [16, 1040]) { const z = document.createElement('div'); z.className = 'zone'; z.textContent = i; z.style.left = (x - 6) + 'px'; z.style.top = y + 'px'; s.append(z); }
+  }
+  'ABCD'.split('').forEach((c, i) => {
+    const y = 48 + (984 / 4) * (i + 0.5);
+    for (const x of [20, 1882]) { const z = document.createElement('div'); z.className = 'zone'; z.textContent = c; z.style.left = x + 'px'; z.style.top = (y - 12) + 'px'; s.append(z); }
+  });
+  const no = s.dataset.no, isZ = no.startsWith('Z');
+  const tb = document.createElement('div'); tb.className = 'tb';
+  tb.innerHTML = `<div class="name"><small>Projekt</small>ZWOLNIONE</div><div><small>Arkusz</small>${isZ ? no + ' (zapas)' : no + ' / ' + TOTAL}</div>`
+    + `<div><small>Rozdział dokumentu</small>${s.dataset.r}</div><div><small>Mówi</small>${s.dataset.m === '—' ? '—' : 'osoba ' + s.dataset.m}</div>`
+    + `<div><small>Przedmiot</small>Inżynieria Oprogramowania, WSEI</div><div><small>Data</small>16.01.2027</div>`;
+  s.append(tb);
+});
+// revision clouds
+function cloudPath(w, h, r) {
+  const pts = [];
+  const nx = Math.max(2, Math.round(w / (r * 1.6))), ny = Math.max(2, Math.round(h / (r * 1.6)));
+  for (let i = 0; i < nx; i++) pts.push([w * i / nx, 0]);
+  for (let i = 0; i < ny; i++) pts.push([w, h * i / ny]);
+  for (let i = 0; i < nx; i++) pts.push([w - w * i / nx, h]);
+  for (let i = 0; i < ny; i++) pts.push([0, h - h * i / ny]);
+  pts.push(pts[0]);
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    const rr = Math.hypot(x1 - x0, y1 - y0) / 2 * 1.08;
+    d += ` A${rr} ${rr} 0 0 1 ${x1} ${y1}`;
+  }
+  return d;
+}
+document.fonts.ready.then(() => document.querySelectorAll('.rev').forEach(el => {
+  const sheet = el.closest('.sheet'), sr = sheet.getBoundingClientRect(), r = el.getBoundingClientRect();
+  const pad = +(el.dataset.pad ?? 20);
+  const w = (el.dataset.w ? +el.dataset.w : r.width) + pad * 2, h = r.height + pad * 2;
+  const x = r.left - sr.left - pad, y = r.top - sr.top - pad;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'cloud'); svg.setAttribute('width', w); svg.setAttribute('height', h);
+  svg.style.left = x + 'px'; svg.style.top = y + 'px';
+  svg.innerHTML = `<path d="${cloudPath(w, h, 22)}" fill="none" stroke="#c8281e" stroke-width="4" stroke-linejoin="round"/>`;
+  sheet.append(svg);
+  const t = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  t.setAttribute('class', 'delta'); t.setAttribute('viewBox', '0 0 46 40');
+  t.style.left = (x + w - 10) + 'px'; t.style.top = (y - 34) + 'px';
+  t.innerHTML = '<polygon points="23,3 43,37 3,37" fill="#fbfbf8" stroke="#c8281e" stroke-width="3"/><text x="23" y="33" font-family="ISO" font-size="22" text-anchor="middle" fill="#c8281e">1</text>';
+  sheet.append(t);
+}));
+</script>
+</body>
+</html>
