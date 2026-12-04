@@ -14,6 +14,6 @@ Krótka wersja i wiadomość w windzie: [Krótko o projekcie](docs/00_krotko_o_p
 | 4 | [Diagram klas](docs/04_diagram_klas.md) | 21.11.2026 | ✅ |
 | 5 | Harmonogram i ryzyka | 05.12.2026 | ⏳ |
 | 6 | Wzorce i strategia testowania | 19.12.2026 | ⏳ |
-| 7 | Prezentacja i oddanie dokumentu | 16.01.2027 | ⏳ |
+| 7 | Prezentacja i oddanie dokumentu: [plan i skrypt](docs/prezentacja/plan_i_skrypt.md), [slajdy PDF](docs/prezentacja/Zwolnione.pdf) | 16.01.2027 | ⏳ |
 
 Decyzje architektoniczne (ADR): [docs/adr](docs/adr/README.md). Daty w tabeli to dni zajęć z danego tematu. Oddanie całego dokumentu: 16.01.2027.

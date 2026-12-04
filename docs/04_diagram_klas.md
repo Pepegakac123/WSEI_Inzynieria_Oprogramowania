@@ -1,6 +1,6 @@
 # Rozdział 4. Diagram klas
 
-> Stan na 02.12.2026. Rozdział opisuje strukturę aplikacji Zwolnione: jakie dane system przechowuje, jak są ze sobą powiązane i która klasa wykonuje które działanie. Klasy wynikają z wymagań WF-01 do WF-30 (rozdział 2), a metody z przypadków użycia UC-01 do UC-30 (rozdział 3).
+> Stan na 04.12.2026. Rozdział opisuje strukturę aplikacji Zwolnione: jakie dane system przechowuje, jak są ze sobą powiązane i która klasa wykonuje które działanie. Klasy wynikają z wymagań WF-01 do WF-31 (rozdział 2), a metody z przypadków użycia UC-01 do UC-30 (rozdział 3).
 
 ## Spis treści
 
@@ -31,7 +31,7 @@
 
 ### Jak czytać diagramy
 
-Model ma 37 klas i interfejsów oraz 12 typów wyliczeniowych, więc dzielimy go na sześć diagramów tematycznych i przegląd pakietów, tak jak przypadki użycia w rozdziale 3. Każda klasa ma pełny opis tylko na jednym diagramie. Na pozostałych pojawia się jako szare pudełko z przerywaną ramką i dopiskiem, gdzie jest opisana.
+Model ma 38 klas i interfejsów oraz 13 typów wyliczeniowych, więc dzielimy go na sześć diagramów tematycznych i przegląd pakietów, tak jak przypadki użycia w rozdziale 3. Każda klasa ma pełny opis tylko na jednym diagramie. Na pozostałych pojawia się jako szare pudełko z przerywaną ramką i dopiskiem, gdzie jest opisana.
 
 | Element | Znaczenie |
 |---|---|
@@ -42,6 +42,7 @@ Model ma 37 klas i interfejsów oraz 12 typów wyliczeniowych, więc dzielimy go
 | «datatype» | typ wartościowy bez własnej tożsamości, np. `Termin` |
 | podkreślona metoda | metoda statyczna, wywoływana na klasie, a nie na obiekcie |
 | linia ciągła | asocjacja: obiekty znają się nawzajem; trójkąt ▸ przy podpisie wskazuje kierunek czytania |
+| linia ciągła z otwartym grotem | asocjacja skierowana: klasa przy początku linii zna klasę przy grocie, ale nie odwrotnie |
 | pełny romb ◆ | kompozycja: część należy do jednej całości i nie istnieje bez niej |
 | pusty romb ◇ | agregacja: całość tylko grupuje części, które żyją samodzielnie |
 | pusty trójkąt | dziedziczenie: klasa pochodna jest rodzajem klasy bazowej |
@@ -59,28 +60,30 @@ Klasy wyprowadziliśmy z tekstu wymagań, tak jak na zajęciach 4:
 |---|---|---|
 | rzeczownik, o którym system coś pamięta | klasa | „klient zapisuje się na **listę oczekujących**” → `ListaOczekujacych`, `WpisNaLiscie` |
 | czasownik | metoda w klasie, której dane się zmieniają | „klient **przyjmuje ofertę**” → `OfertaTerminu.przyjmij()` |
-| zwrot „dopóki”, „po”, „tylko gdy” | wartość enuma albo warunek w metodzie | „po skanie nie można oznaczyć nieobecności” → `Wizyta.oznaczNieobecnosc()` sprawdza `PotwierdzenieObecnosci` |
+| zwrot „dopóki”, „po”, „tylko gdy” | wartość enuma albo warunek w metodzie | „po skanie nie można oznaczyć nieobecności” → `Wizyta.oznaczNieobecnosc()` sprawdza pole `obecnoscPotwierdzona` |
 | liczba z reguły biznesowej | krotność albo pole | RB-09 „najwyżej 3 aktywne wpisy” → `Klient 1 — 0..* WpisNaLiscie {najwyżej 3 aktywne}` |
 
 ### Przegląd pakietów
 
 ![Przegląd pakietów](diagramy/cd_0_pakiety.png)
 
-Pakiety odpowiadają sześciu diagramom. Pakiety 1–3 to podstawa systemu, którą miałby każdy serwis rezerwacji. Pakiety 4 i 6 w całości wynikają z usprawnień, a pakiet 5 łączy zwykły abonament z prowizją z dowodem. Strzałki pokazują, kto z kogo korzysta: pakiety z dołu zależą od rezerwacji i salonu, ale rezerwacje nie zależą od nich. Dzięki temu Szybką Zamianę, prowizję i potwierdzoną obecność można rozwijać bez zmian w podstawie.
+Pakiety odpowiadają sześciu diagramom. Pakiety 1–3 to podstawa systemu, którą miałby każdy serwis rezerwacji. Pakiety 4 i 6 w całości wynikają z usprawnień, a pakiet 5 łączy zwykły abonament z prowizją z dowodem. Strzałki pokazują, kto z kogo korzysta: pakiety z dołu zależą od rezerwacji i salonu, ale pakiety 1–3 nie znają żadnej klasy z pakietów 4–6. Dzięki temu Szybką Zamianę, prowizję i potwierdzoną obecność można rozwijać bez zmian w podstawie.
+
+Żeby to było prawdą, `Wizyta` nie wywołuje usprawnień wprost. Po każdej zmianie stanu powiadamia obiekty, które realizują interfejs `ObserwatorWizyty` z pakietu 3 (wzorzec Observer, [ADR-006](adr/006-zdarzenia-wizyty.md)). Klasy usprawnień wskazują na podstawę asocjacjami skierowanymi, a podstawa przechowuje tylko wynik, którego potrzebuje do własnych reguł, np. `Wizyta.obecnoscPotwierdzona`.
 
 | Pakiet | Korzysta z | Bo |
 |---|---|---|
 | 2. Salon | 1 | `Wlasciciel` prowadzi salon, `Pracownik` w nim pracuje |
 | 3. Rezerwacje | 1, 2 | `Klient` rezerwuje, `Pracownik` wykonuje, `Usluga` i `ZasadyOdwolan` dają cenę i zasady |
-| 4. Szybka Zamiana | 1, 2, 3 | `Klient` się zapisuje, `Salon` ma listę, `Wizyta` zwalnia termin, `Zadatek` zamienia się w kupon |
-| 5. Prowizja i abonament | 2, 3 | `Salon` płaci abonament, `Wizyta` daje podstawę prowizji, `Platnosc` jest klasą bazową opłaty |
-| 6. Potwierdzona obecność | 1, 2, 3 | `Klient` ma licznik, `KodQRSalonu` potwierdza skan, `Wizyta` zbiera skan, sprzeciw i ocenę |
+| 4. Szybka Zamiana | 1, 2, 3 | wpis i kupon wskazują `Klient` i `Salon`; lista realizuje `ObserwatorWizyty`, a zwolniony termin wskazuje `Wizyta`; kupon powstaje z `Zadatek` |
+| 5. Prowizja i abonament | 1, 2, 3 | abonament wskazuje `Salon` i realizuje `ObserwatorWizyty`, prowizja wskazuje `Wizyta`, podważenie składa `Wlasciciel`, `Platnosc` jest klasą bazową opłaty |
+| 6. Potwierdzona obecność | 1, 2, 3 | licznik wskazuje `Klient` i realizuje `ObserwatorWizyty`, skan sprawdza `KodQRSalonu`, skan, sprzeciw i ocena wskazują `Wizyta` |
 
 ### Diagram 1. Konta i role
 
 ![Diagram klas: konta i role](diagramy/cd_1_konta.png)
 
-`Uzytkownik` to konto: imię i numer telefonu (WF-30). Konto pełni co najmniej jedną rolę. Role to `Klient`, `Pracownik`, `Wlasciciel` i `Administrator`, wszystkie dziedziczą po abstrakcyjnej klasie `Rola`. Dzięki temu właścicielka salonu może jednocześnie pracować w grafiku, a klient może po roku otworzyć salon na tym samym koncie (ADR-002). Klasy ról mają metody, które dana osoba wywołuje: klient rezerwuje i zapisuje się na listę, właściciel rejestruje salon, zakłada konta pracowników, importuje bazę klientów i podważa prowizję. `Powiadomienie` zapisuje, co i jakim kanałem system wysłał, a samą wysyłkę wykonuje zewnętrzny `DostawcaPowiadomien` (UC-15).
+`Uzytkownik` to konto: imię i numer telefonu (WF-30). Konto pełni co najmniej jedną rolę. Role to `Klient`, `Pracownik`, `Wlasciciel` i `Administrator`, wszystkie dziedziczą po abstrakcyjnej klasie `Rola`. Dzięki temu właścicielka salonu może jednocześnie pracować w grafiku, a klient może po roku otworzyć salon na tym samym koncie (ADR-002). Klasy ról mają metody, które dana osoba wywołuje: klient rezerwuje, a właściciel rejestruje salon, zakłada konta pracowników i importuje bazę klientów. Zapis na listę, kupony i podważenie prowizji są w klasach usprawnień, bo pakiet kont ich nie zna. Klient ma pole `zadatekObowiazkowyDo`, które ustawia licznik nieobecności (RB-30). `minimalnyZadatek()` zwraca z niego 20% ceny wizyty albo zero. `Powiadomienie` zapisuje, co i jakim kanałem system wysłał, a samą wysyłkę wykonuje zewnętrzny `DostawcaPowiadomien` (UC-15).
 
 | Relacja | Rodzaj | Uzasadnienie |
 |---|---|---|
@@ -95,7 +98,7 @@ Pakiety odpowiadają sześciu diagramom. Pakiety 1–3 to podstawa systemu, któ
 
 ![Diagram klas: salon](diagramy/cd_2_salon.png)
 
-`Salon` ma dane zgłoszenia (RB-25) i status sprawdzenia przez administratora (WF-20). Jest widoczny w wyszukiwarce tylko po zatwierdzeniu i przy aktywnym abonamencie (`czyWidoczny()`, RB-26, WF-13). `Salon.wolneTerminy()` wylicza wolne terminy z grafików pracowników, czasu trwania usług i istniejących wizyt (WF-01, krok 3). Salon składa się z usług, zasad odwołań, kodu QR i bazy zaimportowanych klientów. `Grafik` pracownika składa się z przedziałów pracy i nieobecności (WF-10).
+`Salon` ma dane zgłoszenia (RB-25) i status sprawdzenia przez administratora (WF-20). Jest widoczny w wyszukiwarce tylko po zatwierdzeniu i przy opłaconym abonamencie (`czyWidoczny()`, RB-26, WF-13). Datę `oplaconyDo` ustawia abonament, więc salon nie zna klasy `Abonament`. `Salon.wolneTerminy()` wylicza wolne terminy z grafików pracowników, czasu trwania usług i istniejących wizyt (WF-01, krok 3). Salon składa się z usług, zasad odwołań, kodu QR i bazy zaimportowanych klientów. `czyKlientZnany()` sprawdza, czy numer zaimportowano przed rezerwacją (RB-22). Usługa ma flagę `wymagaPrzygotowania`: tylko przy niej salon może ustawić opłatę za przygotowanie (RB-19), a kolejka bierze tylko gotowe wpisy (RB-11). `Grafik` pracownika składa się z przedziałów pracy i nieobecności (WF-10).
 
 | Relacja | Rodzaj | Uzasadnienie |
 |---|---|---|
@@ -112,7 +115,9 @@ Pakiety odpowiadają sześciu diagramom. Pakiety 1–3 to podstawa systemu, któ
 
 ![Diagram klas: rezerwacje i płatności](diagramy/cd_3_rezerwacja.png)
 
-`Wizyta` to centralna klasa systemu. Przechowuje kopię ceny i zasad odwołania z chwili rezerwacji (RB-04, RB-05, ADR-001), więc późniejsza zmiana cennika jej nie dotyczy. Metody wizyty odpowiadają działaniom z rozdziału 3: potwierdzenie „Będę” (UC-08), odwołanie przez klienta (UC-04) i przez salon (UC-17), przełożenie (UC-05), oznaczenie przebiegu (UC-18), skan kodu QR (UC-10), sprzeciw (UC-11) i ocena (UC-12). `odwolajPrzezKlienta()` zwraca `SkutekOdwolania`, czyli to, co klient zobaczy przed potwierdzeniem (WF-02, krok 3). `kolidujeZ()` pilnuje RB-01.
+`Wizyta` to centralna klasa systemu. Przechowuje kopię ceny i zasad odwołania z chwili rezerwacji (RB-04, RB-05, ADR-001), więc późniejsza zmiana cennika jej nie dotyczy. Metody wizyty odpowiadają działaniom z rozdziału 3: potwierdzenie „Będę” (UC-08), odwołanie przez klienta (UC-04) i przez salon (UC-17), przełożenie (UC-05) i oznaczenie przebiegu (UC-18). `odwolajPrzezKlienta()` i `przeloz()` zwracają `SkutekOdwolania`, czyli to, co klient zobaczy przed potwierdzeniem (WF-02, krok 3; WF-15, krok 2). `przeloz()` pilnuje też limitu 2 przełożeń (`liczbaPrzelozen`, RB-20). `kolidujeZ()` pilnuje RB-01. `zamknijJesliNieoznaczona()` wywołuje worker 24 h po planowanym końcu wizyty (RB-33).
+
+Skan, sprzeciw i ocena nie są metodami wizyty, tylko klas z diagramu 6. Wizyta dostaje od skanu jedną informację: `potwierdzObecnosc()` ustawia `obecnoscPotwierdzona` i cofa oznaczoną nieobecność (RB-28). Po każdej zmianie stanu wizyta wywołuje prywatną metodę `powiadom()`, a ta `poZmianie()` u wszystkich obserwatorów z rodzajem zdarzenia (`ZdarzenieWizyty`). Kto słucha, widać na diagramach 4–6.
 
 Płatności mają wspólną klasę abstrakcyjną `Platnosc` z kwotą, statusem i identyfikatorem transakcji w bramce. Nie przechowujemy numerów kart ani kodów BLIK (NF-08). Pobranie i zwrot idą przez interfejs `BramkaPlatnosci`. `AdapterBramki` go realizuje, a wybór konkretnego operatora nie zmienia reszty modelu (ADR-005).
 
@@ -125,58 +130,62 @@ Płatności mają wspólną klasę abstrakcyjną `Platnosc` z kwotą, statusem i
 | `Wizyta 1 — 0..* Platnosc` | asocjacja | zadatek i opłata za przygotowanie; płatności zostają po wizycie dla rozliczeń (NF-06), więc to nie kompozycja |
 | `Zadatek`, `OplataZaPrzygotowanie` → `Platnosc` | dziedziczenie | obie są rodzajem płatności, różnią się tylko zasadą rozliczenia (RB-08, RB-19) |
 | `AdapterBramki ⇢ BramkaPlatnosci` | realizacja | adapter daje implementację metod `pobierz()` i `zwroc()` |
+| `Wizyta 1 → 0..* ObserwatorWizyty` | asocjacja skierowana | wizyta zna tylko interfejs, a nie klasy usprawnień ([ADR-006](adr/006-zdarzenia-wizyty.md)) |
 
 ### Diagram 4. Szybka Zamiana
 
 ![Diagram klas: Szybka Zamiana](diagramy/cd_4_szybka_zamiana.png)
 
-Cały diagram wynika z usprawnienia. Każdy salon ma jedną `ListaOczekujacych`, a na niej wpisy klientów z oknem czasowym, usługą i opcjonalnie pracownikiem (WF-03). Gdy wizyta zostaje odwołana albo przełożona, powstaje `ZwolnionyTermin`. Termin wysyła oferty kolejnym pasującym wpisom (WF-04, RB-11) i liczy czas na decyzję (RB-06). Każda wysłana oferta to obiekt klasy asocjacyjnej `OfertaTerminu`. Klasa ta należy do pary „wpis i termin” i ma własne dane: kiedy wysłano ofertę, kiedy wygasa i czy jest wyłączna. Przyjęcie oferty tworzy nową wizytę (WF-05). Jeśli nowa wizyta zajmuje co najmniej połowę zwolnionego czasu, zadatek odwołującego zamienia się w `Kupon` (RB-08). Kupon jest ważny 3 miesiące, tylko w tym salonie (RB-12), i nie da się go przekazać (RB-13).
+Cały diagram wynika z usprawnienia. Każdy salon ma jedną `ListaOczekujacych`, a na niej wpisy klientów z oknem czasowym, usługą i opcjonalnie pracownikiem (WF-03). Przy usłudze wymagającej przygotowania wpis dostaje oferty dopiero po `oznaczGotowy()` (RB-11). Lista realizuje `ObserwatorWizyty`: gdy dostanie zdarzenie `ODWOLANA_PRZEZ_KLIENTA`, `PRZELOZONA` albo `BRAK_POTWIERDZENIA`, tworzy `ZwolnionyTermin`. Termin wysyła oferty kolejnym pasującym wpisom (WF-04, RB-11) i liczy czas na decyzję (RB-06). Każda wysłana oferta to obiekt klasy asocjacyjnej `OfertaTerminu`. Klasa ta należy do pary „wpis i termin” i ma własne dane: kiedy wysłano ofertę, kiedy wygasa i czy jest wyłączna. Przyjęcie oferty tworzy nową wizytę (WF-05). Gdy lista dostanie zdarzenie `UTWORZONA`, sprawdza, czy nowa wizyta pokrywa aktywny zwolniony termin, także oddany do puli, i dolicza ją przez `zarejestrujWizyte()`. Dzięki temu kupon działa też po zwykłej rezerwacji (WF-01, 6a). Jeśli nowe wizyty zajmują łącznie co najmniej połowę zwolnionego czasu, `Kupon.zZadatku()` tworzy kupon z zadatku odwołującego (RB-08). Kupon jest ważny 3 miesiące, tylko w tym salonie (RB-12), i nie da się go przekazać (RB-13). Pole `pozostalo` trzyma kwotę, która została po częściowym użyciu.
 
 | Relacja | Rodzaj | Uzasadnienie |
 |---|---|---|
-| `Salon 1 ◆ 1 ListaOczekujacych` | kompozycja | lista należy do jednego salonu i znika razem z nim |
+| `ListaOczekujacych 1 → 1 Salon` | asocjacja skierowana | lista należy do jednego salonu; salon jej nie zna, a bazę usuwa ją kaskadowo razem z salonem |
+| `ListaOczekujacych ⇢ ObserwatorWizyty` | realizacja | lista reaguje na zdarzenia wizyty: zwalnia termin i dolicza nowe wizyty |
 | `ListaOczekujacych 1 ◆ 0..* WpisNaLiscie` | kompozycja | wpis nie istnieje poza listą; kolejność zapisu decyduje o ofertach (RB-11) |
-| `Klient 1 — 0..* WpisNaLiscie {najwyżej 3 aktywne}` | asocjacja z ograniczeniem | RB-09; nieaktywne wpisy zostają w historii (RB-17) |
+| `WpisNaLiscie 0..* → 1 Klient {najwyżej 3 aktywne}` | asocjacja skierowana z ograniczeniem | RB-09; nieaktywne wpisy zostają w historii i liczą się do karencji 7 dni (RB-17) |
 | `WpisNaLiscie 0..* — 0..* ZwolnionyTermin` + `OfertaTerminu` | klasa asocjacyjna | wpis dostaje oferty wielu terminów, termin trafia do wielu wpisów po kolei albo naraz poniżej 2 h (WF-04, 3a) |
-| `Wizyta 1 — 0..1 ZwolnionyTermin` (zwalnia) | asocjacja | termin powstaje z odwołanej lub przełożonej wizyty |
-| `ZwolnionyTermin 0..1 — 0..1 Wizyta` (przejęty przez) | asocjacja | RB-10: jeden termin przejmuje najwyżej jedna nowa wizyta |
-| `Klient 1 — 0..* Kupon` | asocjacja | kupon ma jednego właściciela i nie ma metody przekazania (RB-13) |
-| `Kupon 0..* — 1 Salon` | asocjacja | RB-12: kupon działa tylko w salonie, którego dotyczy |
-| `Zadatek 1 — 0..1 Kupon` | asocjacja | kupon powstaje z jednego zadatku (WF-07) |
+| `ZwolnionyTermin 0..1 → 1 Wizyta` (powstał z) | asocjacja skierowana | termin powstaje z odwołanej, przełożonej albo niepotwierdzonej wizyty |
+| `ZwolnionyTermin 0..1 → 0..* Wizyta` (wypełniony przez) | asocjacja skierowana | RB-08: termin mogą wypełnić łącznie dwie krótsze wizyty; RB-10 pilnuje, że ofertę przyjmuje jedna osoba |
+| `Kupon 0..* → 1 Klient` | asocjacja skierowana | kupon ma jednego właściciela i nie ma metody przekazania (RB-13) |
+| `Kupon 0..* → 1 Salon` | asocjacja skierowana | RB-12: kupon działa tylko w salonie, którego dotyczy |
+| `Kupon 0..1 → 1 Zadatek` | asocjacja skierowana | kupon powstaje z jednego zadatku (WF-07); zadatek nie wie o kuponie |
 
 ### Diagram 5. Prowizja i abonament
 
 ![Diagram klas: prowizja i abonament](diagramy/cd_5_prowizja.png)
 
-Salon płaci miesięczny `Abonament` (RB-15). Co miesiąc `Abonament.naliczMiesiac()` tworzy `OplataMiesieczna` z kwotą abonamentu i sumą prowizji z poprzedniego okresu (WF-13). `Prowizja` powstaje tylko przez statyczną metodę `naliczJesliNalezy()`, która sprawdza trzy warunki z RB-22 i zwraca prowizję albo nic. Kwotę liczy `oblicz()`: 10% ceny netto, najmniej 5 zł i najwyżej 30 zł (RB-21). Każda prowizja ma `DowodProwizji` z datą rezerwacji i czasem od wyszukiwania (RB-23, NF-09). Dowód wskazuje `Wyszukiwanie`, które system zapisał, gdy klient przeszedł z wyników do rezerwacji (WF-12, krok 4). Właściciel może przez 30 dni złożyć `ZgloszeniePodwazenia` ze wskazaniem wcześniejszej wizyty (RB-24), a administrator je uznaje albo odrzuca (UC-28). Stawki abonamentu i prowizji oraz ciszę nocną trzyma `KonfiguracjaSystemu`, którą zmienia administrator (WF-23).
+Salon płaci miesięczny `Abonament` (RB-15). Co miesiąc `Abonament.naliczMiesiac()` tworzy `OplataMiesieczna` z kwotą abonamentu i sumą prowizji z poprzedniego okresu (WF-13), a po opłacie ustawia salonowi `oplaconyDo`. Abonament realizuje `ObserwatorWizyty`: po zdarzeniu `ODBYTA` wywołuje `Prowizja.naliczJesliNalezy()`. Ta statyczna metoda sprawdza trzy warunki z RB-22 i zwraca prowizję albo nic. Kwotę liczy `oblicz()`: 10% ceny z cennika z chwili rezerwacji, najmniej 5 zł i najwyżej 30 zł netto (RB-21). Każda prowizja ma `DowodProwizji` z datą rezerwacji i czasem od wyszukiwania (RB-23, NF-09). Dowód wskazuje `Wyszukiwanie`, które system zapisał, gdy klient przeszedł z wyników do rezerwacji (WF-12, krok 4). Właściciel może przez 30 dni złożyć `ZgloszeniePodwazenia` przez `Prowizja.podwaz()` (RB-24), a administrator je uznaje albo odrzuca (UC-28). Wcześniejsza wizyta klienta zwykle nie istnieje w systemie, bo wtedy prowizja by nie powstała, dlatego zgłoszenie ma pole `dowodZewnetrzny` na plik spoza systemu, a wskazanie wizyty jest opcjonalne, np. gdy klient był w salonie na innym koncie. Stawki abonamentu i prowizji oraz ciszę nocną trzyma `KonfiguracjaSystemu`, którą zmienia administrator (WF-23).
 
 | Relacja | Rodzaj | Uzasadnienie |
 |---|---|---|
-| `Salon 1 ◆ 0..1 Abonament` | kompozycja | abonament dotyczy jednego salonu; salon przed włączeniem abonamentu go nie ma |
+| `Abonament 0..1 → 1 Salon` | asocjacja skierowana | abonament dotyczy jednego salonu; salon przed włączeniem abonamentu go nie ma i nie zna tej klasy |
+| `Abonament ⇢ ObserwatorWizyty` | realizacja | po odbytej wizycie abonament nalicza prowizję |
 | `Abonament 1 — 0..* OplataMiesieczna` | asocjacja | jedna opłata na każdy miesiąc |
 | `OplataMiesieczna` → `Platnosc` | dziedziczenie | opłata jest rodzajem płatności pobieranej przez bramkę |
 | `OplataMiesieczna 0..1 ◇ 0..* Prowizja` | agregacja | opłata grupuje prowizje z miesiąca, ale prowizja istnieje przed rozliczeniem i po cofnięciu |
-| `Prowizja 0..1 — 1 Wizyta` | asocjacja | prowizja tylko za pierwszą wizytę nowego klienta (RB-22) |
+| `Prowizja 0..1 → 1 Wizyta` | asocjacja skierowana | prowizja tylko za pierwszą wizytę nowego klienta (RB-22) |
 | `Prowizja 1 ◆ 1 DowodProwizji` | kompozycja | bez dowodu nie ma prowizji (RB-23); dowód nie istnieje bez prowizji |
 | `DowodProwizji 0..* — 1 Wyszukiwanie` | asocjacja | dowód wskazuje wyszukiwanie, z którego klient przyszedł |
 | `Prowizja 1 ◆ 0..1 ZgloszeniePodwazenia` | kompozycja | zgłoszenie dotyczy jednej prowizji i nie ma sensu bez niej |
-| `ZgloszeniePodwazenia 0..* — 1 Wizyta` | asocjacja | właściciel wskazuje wcześniejszą wizytę klienta (WF-16, krok 2) |
+| `ZgloszeniePodwazenia 0..* → 0..1 Wizyta` | asocjacja skierowana | właściciel może wskazać wcześniejszą wizytę w systemie, ale zwykle dołącza dowód spoza systemu (WF-16, krok 2) |
 | `Abonament`, `Prowizja` ⇢ `KonfiguracjaSystemu` | zależność «use» | stawki nie są wpisane w kod, tylko czytane z konfiguracji |
 
 ### Diagram 6. Potwierdzona obecność
 
 ![Diagram klas: potwierdzona obecność](diagramy/cd_6_obecnosc.png)
 
-Skan kodu QR (`Wizyta.zeskanujKod()`) sprawdza kod salonu, czas i odległość, a potem tworzy `PotwierdzenieObecnosci`. Zapisuje tylko wynik sprawdzenia, nie współrzędne (RB-27, NF-13). Wynik skanu, także nieudanego, opisuje enum `WynikSkanu` (WF-25, 3a–3c). Klient oznaczony jako nieobecny może zgłosić `Sprzeciw` „Byłem” (RB-29). `LicznikNieobecnosci` należy do klienta. Liczy nieobecności z 6 miesięcy bez skutecznego sprzeciwu i po drugiej włącza wymóg zadatku 20% na 3 miesiące (RB-30). Salon nie widzi licznika, więc nie ma do niego relacji. `Ocena` jest możliwa tylko po wizycie, która się odbyła (RB-32).
+Skan kodu QR (`PotwierdzenieObecnosci.zeskanuj()`) sprawdza kod salonu, czas od 30 minut przed do 15 minut po planowanym początku i odległość, a potem tworzy `PotwierdzenieObecnosci` i wywołuje `Wizyta.potwierdzObecnosc()`. Zapisuje tylko wynik sprawdzenia, nie współrzędne (RB-27, NF-13). Wynik skanu, także nieudanego, opisuje enum `WynikSkanu` (WF-25, 3a–3c). Klient oznaczony jako nieobecny może zgłosić `Sprzeciw` „Byłem” przez `Sprzeciw.zglos()` (RB-29). `LicznikNieobecnosci` dotyczy jednego klienta i realizuje `ObserwatorWizyty`: po zdarzeniu `NIEOBECNOSC` liczy nieobecności z 6 miesięcy bez skutecznego sprzeciwu i po drugiej ustawia klientowi wymóg zadatku 20% na 3 miesiące (`Klient.wymagajZadatku()`, RB-30). Salon nie widzi licznika, więc nie ma do niego relacji. `Ocena.wystaw()` działa tylko po wizycie, która się odbyła (RB-32). Wszystkie klasy tego diagramu wskazują na podstawę, a podstawa ich nie zna.
 
 | Relacja | Rodzaj | Uzasadnienie |
 |---|---|---|
-| `Klient 1 ◆ 1 LicznikNieobecnosci` | kompozycja | licznik dotyczy jednej osoby i znika z jej kontem |
-| `LicznikNieobecnosci 1 — 0..* Wizyta` | asocjacja | licznik zna wizyty z nieobecnością, z których liczy okno 6 miesięcy |
-| `Wizyta 1 ◆ 0..1 PotwierdzenieObecnosci` | kompozycja | najwyżej jeden skan potwierdza wizytę (RB-28) |
-| `PotwierdzenieObecnosci 0..* — 1 KodQRSalonu` | asocjacja | skan musi pasować do kodu tego salonu (WF-25, 3a) |
-| `Wizyta 1 ◆ 0..1 Sprzeciw` | kompozycja | sprzeciw dotyczy jednej nieobecności |
-| `Wizyta 1 ◆ 0..1 Ocena` | kompozycja | jedna ocena po odbytej wizycie |
+| `LicznikNieobecnosci 1 → 1 Klient` | asocjacja skierowana | licznik dotyczy jednej osoby; w bazie usuwany kaskadowo z kontem |
+| `LicznikNieobecnosci ⇢ ObserwatorWizyty` | realizacja | licznik reaguje na oznaczoną nieobecność |
+| `LicznikNieobecnosci 1 → 0..* Wizyta` | asocjacja skierowana | licznik zna wizyty z nieobecnością, z których liczy okno 6 miesięcy |
+| `PotwierdzenieObecnosci 0..1 → 1 Wizyta` | asocjacja skierowana | najwyżej jeden skan potwierdza wizytę (RB-28) |
+| `PotwierdzenieObecnosci 0..* → 1 KodQRSalonu` | asocjacja skierowana | skan musi pasować do kodu tego salonu (WF-25, 3a) |
+| `Sprzeciw 0..1 → 1 Wizyta` | asocjacja skierowana | sprzeciw dotyczy jednej nieobecności |
+| `Ocena 0..1 → 1 Wizyta` | asocjacja skierowana | jedna ocena po odbytej wizycie |
 
 ### Typy wartościowe
 
@@ -198,54 +207,56 @@ Każda nietrywialna krotność wynika z reguły. Krotności „1 — 0..*” wyn
 | Krotność | Reguła |
 |---|---|
 | `Uzytkownik 1 ◆ 1..* Rola` | konto bez roli nie daje dostępu do żadnej funkcji, więc powstaje razem z pierwszą rolą: klienta (WF-30), właściciela (WF-21) albo pracownika (WF-18) |
-| `Klient 1 — 0..* WpisNaLiscie {najwyżej 3 aktywne}` | RB-09 |
-| `ZwolnionyTermin 0..1 — 0..1 Wizyta` (przejęty przez) | RB-10: jeden termin, jedna osoba |
+| `WpisNaLiscie 0..* → 1 Klient {najwyżej 3 aktywne}` | RB-09 |
+| `ZwolnionyTermin 0..1 → 0..* Wizyta` (wypełniony przez) | RB-08: łącznie co najmniej połowa czasu; RB-10 dotyczy przyjęcia oferty |
 | `WpisNaLiscie 0..* — 0..* ZwolnionyTermin` | RB-11 i WF-04, 3a: oferta kolejno albo do wszystkich |
-| `Kupon 0..* — 1 Salon` | RB-12 |
-| `Klient 1 — 0..* Kupon`, brak metody przekazania | RB-13 |
-| `Prowizja 0..1 — 1 Wizyta` | RB-22: prowizja tylko za pierwszą wizytę, która się odbyła |
+| `Kupon 0..* → 1 Salon` | RB-12 |
+| `Kupon 0..* → 1 Klient`, brak metody przekazania | RB-13 |
+| `Prowizja 0..1 → 1 Wizyta` | RB-22: prowizja tylko za pierwszą wizytę, która się odbyła |
+| `ZgloszeniePodwazenia 0..* → 0..1 Wizyta` | RB-24: dowód spoza systemu albo wizyta w systemie |
 | `Prowizja 1 ◆ 1 DowodProwizji` | RB-23 |
 | `Prowizja 1 ◆ 0..1 ZgloszeniePodwazenia` | RB-24: jedno podważenie w ciągu 30 dni |
 | `Wlasciciel 1 — 1..* Salon` | RB-25: zgłoszenie salonu zawiera dane jednego właściciela |
-| `Wizyta 1 ◆ 0..1 PotwierdzenieObecnosci` | RB-28 |
-| `Wizyta 1 ◆ 0..1 Sprzeciw` | RB-29 |
-| `Wizyta 1 ◆ 0..1 Ocena` | RB-32 |
+| `PotwierdzenieObecnosci 0..1 → 1 Wizyta` | RB-28 |
+| `Sprzeciw 0..1 → 1 Wizyta` | RB-29 |
+| `Ocena 0..1 → 1 Wizyta` | RB-32 |
 | `Pracownik 0..* ◇ 1..* Usluga` | WF-01, krok 2: klient wybiera pracownika do usługi, więc każdy pracownik wykonuje co najmniej jedną |
 
 ### Decyzje projektowe
 
-Trzy dylematy z zajęć 4 dotyczą też naszego systemu. Każda decyzja ma krótki zapis w katalogu [`adr/`](adr/README.md).
+Trzy dylematy z zajęć 4 dotyczą też naszego systemu, a czwarty wyszedł przy sprawdzaniu zależności pakietów. Każda decyzja ma krótki zapis w katalogu [`adr/`](adr/README.md).
 
 | Dylemat | Wybór | Dlaczego | ADR |
 |---|---|---|---|
 | Kopia czy referencja | **kopia** ceny i zasad w `Wizyta` | RB-04 i RB-05 wprost wymagają cen i zasad z chwili rezerwacji | [ADR-001](adr/001-kopia-ceny-i-zasad-przy-rezerwacji.md) |
 | Dziedziczenie czy profile ról | **profile ról** (`Uzytkownik ◆ Rola`), a dziedziczenie tylko między rolami | jedna osoba bywa właścicielem i pracownikiem, a klient może otworzyć salon | [ADR-002](adr/002-role-jako-profile.md) |
 | Własne produkty czy wspólny katalog | **usługi własne salonu** | usługa o tej samej nazwie różni się w każdym salonie, a klient nie porównuje cen jak w sklepie | [ADR-003](adr/003-uslugi-wlasne-salonu.md) |
+| Wywołanie czy zdarzenie | **zdarzenia wizyty** (`ObserwatorWizyty`) | podstawa nie zna usprawnień, a kupon działa także po zwykłej rezerwacji | [ADR-006](adr/006-zdarzenia-wizyty.md) |
 
 Dodatkowo: kwoty w groszach ([ADR-004](adr/004-kwoty-w-groszach.md)) oraz kontenery i technologie ([ADR-005](adr/005-kontenery-i-technologie.md)).
 
 ### Spójność z rozdziałami 2 i 3
 
-Każde wymaganie ma przypadek użycia i metodę, która je realizuje. WF-07 i WF-27 to kroki systemu bez osobnego przypadku użycia (rozdział 3, „Decyzje modelowe”).
+Każde wymaganie ma przypadek użycia i metodę, która je realizuje. WF-07 i WF-27 to kroki systemu bez osobnego przypadku użycia (rozdział 3, „Decyzje modelowe”). Uruchamia je zdarzenie wizyty, a nie bezpośrednie wywołanie.
 
 | Wymaganie | Przypadek użycia | Klasa i metoda |
 |---|---|---|
-| WF-01 Rezerwacja wizyty | UC-03 | `Salon.wolneTerminy()`, `Klient.zarezerwuj()`, `Wizyta.kolidujeZ()`, `ZasadyOdwolan.zastosujDo()`, `Platnosc.pobierz()` |
+| WF-01 Rezerwacja wizyty | UC-03 | `Salon.wolneTerminy()`, `Klient.zarezerwuj()`, `Klient.minimalnyZadatek()`, `Wizyta.kolidujeZ()`, `ZasadyOdwolan.zastosujDo()`, `Platnosc.pobierz()`; 6a: `ListaOczekujacych.poZmianie(UTWORZONA)`, `ZwolnionyTermin.zarejestrujWizyte()` |
 | WF-02 Odwołanie wizyty | UC-04 | `Wizyta.czyWDarmowymCzasie()`, `Wizyta.odwolajPrzezKlienta()`, `Platnosc.zwroc()` |
-| WF-03 Zapis na listę | UC-06 | `Klient.zapiszNaListe()`, `ListaOczekujacych.zapisz()`, `ListaOczekujacych.aktywneWpisy()` |
+| WF-03 Zapis na listę | UC-06 | `ListaOczekujacych.zapisz()`, `ListaOczekujacych.aktywneWpisy()`, `WpisNaLiscie.oznaczGotowy()` |
 | WF-04 Wysłanie oferty | UC-14 | `ZwolnionyTermin.zaproponujKolejnej()`, `ListaOczekujacych.kolejnyPasujacy()`, `ZwolnionyTermin.czasNaDecyzje()`, `OfertaTerminu.wygas()` |
 | WF-05 Przyjęcie oferty | UC-07 | `OfertaTerminu.przyjmij()`, `ZwolnionyTermin.przejmij()`, `OfertaTerminu.odrzuc()` |
 | WF-06 Potwierdzenie „Będę” | UC-08 | `Wizyta.potwierdz()` |
-| WF-07 Kupon za przejęty termin | krok systemu w UC-04 | `ZwolnionyTermin.czyPrzejetyWPolowie()`, `Zadatek.rozliczPoOdwolaniu()`, `Zadatek.zamienNaKupon()` |
-| WF-08 Wykorzystanie kuponu | UC-09 | `Klient.aktywneKupony()`, `Kupon.czyWazny()`, `Kupon.wykorzystaj()`, `Kupon.przywroc()` |
+| WF-07 Kupon za przejęty termin | krok systemu w UC-04 | `ZwolnionyTermin.czyPrzejetyWPolowie()`, `Zadatek.rozliczPoOdwolaniu()`, `Kupon.zZadatku()` |
+| WF-08 Wykorzystanie kuponu | UC-09 | `Kupon.aktywneDla()`, `Kupon.czyWazny()`, `Kupon.wykorzystaj()`, `Kupon.przywroc()` |
 | WF-09 Usługi i cennik | UC-20 | `Salon.dodajUsluge()`, `Usluga.zmienCene()`, `Usluga.zmienCzasTrwania()` |
 | WF-10 Grafik pracownika | UC-16 | `Grafik.ustawGodziny()`, `Grafik.dodajNieobecnosc()`, `Grafik.kolizje()` |
-| WF-11 Zakończenie wizyty | UC-18 | `Wizyta.oznaczOdbyta()`, `Wizyta.oznaczNieobecnosc()`, `Prowizja.naliczJesliNalezy()` |
+| WF-11 Zakończenie wizyty | UC-18 | `Wizyta.oznaczOdbyta()`, `Wizyta.oznaczNieobecnosc()`, `Wizyta.zamknijJesliNieoznaczona()`, `Abonament.poZmianie(ODBYTA)`, `Prowizja.naliczJesliNalezy()` |
 | WF-12 Wyszukiwanie salonów | UC-02 | `Salon.czyWidoczny()`, zapis `Wyszukiwanie`, `Wyszukiwanie.minutyDo()` |
 | WF-13 Abonament i prowizje | UC-25 | `Abonament.wlacz()`, `Abonament.naliczMiesiac()`, `OplataMiesieczna.ponowProbe()`, `Abonament.zrezygnuj()` |
 | WF-14 Odwołanie przez salon | UC-17 | `Wizyta.odwolajPrzezSalon()` |
-| WF-15 Przełożenie wizyty | UC-05 | `Wizyta.przeloz()` |
-| WF-16 Podważenie prowizji | UC-26, UC-28 | `Wlasciciel.podwazProwizje()`, `Prowizja.czyMoznaPodwazyc()`, `ZgloszeniePodwazenia.uznaj()` / `odrzuc()`, `Prowizja.cofnij()` |
+| WF-15 Przełożenie wizyty | UC-05 | `Wizyta.przeloz()`, `Platnosc.pobierz()`, `ListaOczekujacych.poZmianie(PRZELOZONA)` |
+| WF-16 Podważenie prowizji | UC-26, UC-28 | `Prowizja.podwaz()`, `Prowizja.czyMoznaPodwazyc()`, `ZgloszeniePodwazenia.uznaj()` / `odrzuc()`, `Prowizja.cofnij()` |
 | WF-17 Zasady odwołań | UC-21 | `ZasadyOdwolan.zmien()` |
 | WF-18 Konta pracowników | UC-22 | `Wlasciciel.zalozKontoPracownika()` |
 | WF-19 Import bazy klientów | UC-23 | `Wlasciciel.zaimportujKlientow()`, `Salon.czyKlientZnany()` |
@@ -254,12 +265,13 @@ Każde wymaganie ma przypadek użycia i metodę, która je realizuje. WF-07 i WF
 | WF-22 Przeglądanie wizyt | UC-13 | `Klient.mojeWizyty()`, `Pracownik.mojeWizyty()` |
 | WF-23 Uprawnienia i konfiguracja | UC-29, UC-30 | `Administrator.nadajRole()`, `Administrator.odbierzRole()`, `KonfiguracjaSystemu.zmien()` |
 | WF-24 Pytanie przed wizytą | UC-08 | `Wizyta.potwierdz()`; „Nie dam rady” prowadzi do `Wizyta.odwolajPrzezKlienta()` |
-| WF-25 Kod QR | UC-10 | `Wizyta.zeskanujKod()`, `KodQRSalonu.pasuje()` |
-| WF-26 Sprzeciw „Byłem” | UC-11 | `Wizyta.zglosSprzeciw()`, `LicznikNieobecnosci.mozeZglosicSprzeciw()` |
-| WF-27 Licznik nieobecności | krok systemu w UC-18 | `LicznikNieobecnosci.zarejestruj()`, `nieobecnosciZ6Miesiecy()`, `wymaganyZadatek()` |
+| WF-25 Kod QR | UC-10 | `PotwierdzenieObecnosci.zeskanuj()`, `KodQRSalonu.pasuje()`, `Wizyta.potwierdzObecnosc()` |
+| WF-26 Sprzeciw „Byłem” | UC-11 | `Sprzeciw.zglos()`, `LicznikNieobecnosci.mozeZglosicSprzeciw()` |
+| WF-27 Licznik nieobecności | krok systemu w UC-18 | `LicznikNieobecnosci.poZmianie(NIEOBECNOSC)`, `zarejestruj()`, `nieobecnosciZ6Miesiecy()`, `Klient.wymagajZadatku()` |
 | WF-28 Kod QR salonu | UC-24 | `KodQRSalonu.plikDoDruku()`, `KodQRSalonu.generujNowy()` |
-| WF-29 Ocena wizyty | UC-12 | `Wizyta.ocen()` |
+| WF-29 Ocena wizyty | UC-12 | `Ocena.wystaw()` |
 | WF-30 Konto klienta | UC-01 | utworzenie `Uzytkownik` i `Uzytkownik.dodajRole(Klient)` |
+| WF-31 Oznaczenie przygotowania | UC-18 | `OplataZaPrzygotowanie.oznaczPraceWykonana()`, `WpisNaLiscie.oznaczGotowy()` |
 | wiele | UC-15 | `Powiadomienie.wyslij()` przez `DostawcaPowiadomien` |
 
 ### Czego nie ma w modelu
@@ -293,7 +305,7 @@ Model danych to decyzja trudno odwracalna. Rollback kodu trwa minuty, ale migrac
 
 Wizyt i płatności nie usuwamy fizycznie, bo są potrzebne do rozliczeń (NF-06). Zmieniamy im status, a przy usunięciu konta anonimizujemy dane osobowe (NF-10). Dlatego `wizyty.klient_id` nie ma `ON DELETE CASCADE`.
 
-Przykład: oferta terminu jako klasa asocjacyjna i ograniczenie RB-10 w bazie.
+Przykład: oferta terminu jako klasa asocjacyjna oraz ograniczenia RB-10 i RB-08 w bazie.
 
 ```sql
 CREATE TABLE oferty_terminu (
@@ -306,9 +318,13 @@ CREATE TABLE oferty_terminu (
   status     status_oferty NOT NULL DEFAULT 'WYSLANA'
 );
 
--- RB-10: zwolniony termin może przejąć najwyżej jedna nowa wizyta
-ALTER TABLE zwolnione_terminy
-  ADD COLUMN przejety_przez UUID UNIQUE REFERENCES wizyty(id);
+-- RB-10: ofertę danego terminu może przyjąć najwyżej jedna osoba
+CREATE UNIQUE INDEX jedna_przyjeta_oferta
+  ON oferty_terminu (termin_id) WHERE status = 'PRZYJETA';
+
+-- RB-08: termin mogą wypełnić łącznie dwie krótsze wizyty, więc bez UNIQUE
+ALTER TABLE wizyty
+  ADD COLUMN wypelnia_termin_id UUID REFERENCES zwolnione_terminy(id);
 ```
 
 **Przyszła zmiana bez przestoju.** Załóżmy, że sieć salonów chce, żeby kupon działał we wszystkich jej salonach. Dziś `kupony.salon_id` wskazuje jeden salon (RB-12). Zmianę robimy metodą expand → migrate → contract:
@@ -335,7 +351,7 @@ Z systemu korzystają trzy grupy osób: klient (aplikacja mobilna), personel sal
 
 ![C4: diagram kontenerów](diagramy/c4_2_kontenery.png)
 
-Kontener to coś, co trzeba uruchomić, żeby system działał. API zawiera model klas z tego rozdziału i wszystkie reguły biznesowe. Worker wykonuje zadania z terminem: wygaszanie ofert po 15 lub 5 minutach (RB-06), przypomnienia 24 h i 2 h przed wizytą (WF-06, WF-24), wstrzymanie ofert w ciszy nocnej (RB-18) i miesięczne pobranie abonamentu (WF-13). Kolejka zadań pozwala spełnić NF-02 (oferta w mniej niż 60 s) i NF-04 (wygaśnięcie najpóźniej 30 s po czasie). Wybór technologii opisuje [ADR-005](adr/005-kontenery-i-technologie.md).
+Kontener to coś, co trzeba uruchomić, żeby system działał. API zawiera model klas z tego rozdziału i wszystkie reguły biznesowe. Worker wykonuje zadania z terminem: wygaszanie ofert po 15 lub 5 minutach (RB-06), przypomnienia 24 h i 2 h przed wizytą (WF-06, WF-24), wstrzymanie ofert w ciszy nocnej (RB-18), zamknięcie nieoznaczonych wizyt po 24 h (RB-33) i miesięczne pobranie abonamentu (WF-13). Kolejka zadań pozwala spełnić NF-02 (oferta w mniej niż 60 s) i NF-04 (wygaśnięcie najpóźniej 30 s po czasie). Wybór technologii opisuje [ADR-005](adr/005-kontenery-i-technologie.md).
 
 ---
 
@@ -347,9 +363,9 @@ Diagram przekłada się bezpośrednio na kod w TypeScript. Enum z diagramu staje
 type StatusOferty = "WYSLANA" | "PRZYJETA" | "ODRZUCONA" | "WYGASLA";
 
 class Prowizja {
-  // RB-21: 10% ceny netto, najmniej 5 zł, najwyżej 30 zł; kwoty w groszach (ADR-004)
-  static oblicz(cenaNetto: Kwota, k: KonfiguracjaSystemu): Kwota {
-    const procent = Math.round((cenaNetto * k.prowizjaProcent) / 100);
+  // RB-21: 10% ceny z cennika, najmniej 5 zł, najwyżej 30 zł netto; kwoty w groszach (ADR-004)
+  static oblicz(cena: Kwota, k: KonfiguracjaSystemu): Kwota {
+    const procent = Math.round((cena * k.prowizjaProcent) / 100);
     return Math.min(k.prowizjaMax, Math.max(k.prowizjaMin, procent));
   }
 }
@@ -383,7 +399,8 @@ Pierwszy szkic klas przygotowaliśmy z pomocą AI na podstawie wymagań z rozdzi
 | Czy klasy wynikają z wymagań? | każda klasa ma w opisie numer WF albo RB; klasy bez źródła usunęliśmy |
 | Czy metody są w klasach, których dane zmieniają? | np. zatwierdzenie zmienia status salonu, więc to `Salon.zatwierdz()`, a nie metoda administratora |
 | Czy krotności zgadzają się z regułami? | tabela „Krotności i reguły biznesowe” |
-| Czy model wytrzyma przewidywane zmiany? | zmiana roli bez migracji (ADR-002), zmiana cennika bez wpływu na wizyty (ADR-001), kupon dla sieci salonów (punkt 4.2) |
+| Czy model wytrzyma przewidywane zmiany? | zmiana roli bez migracji (ADR-002), zmiana cennika bez wpływu na wizyty (ADR-001), kupon dla sieci salonów (punkt 4.2), nowe usprawnienie jako kolejny obserwator wizyty (ADR-006) |
+| Czy pakiety nie tworzą cyklu? | przegląd relacji każdej klasy podstawy: żadna nie wskazuje klasy z pakietów 4–6 (ADR-006) |
 | Czy model zgadza się z rozdziałem 3? | tabela „Spójność z rozdziałami 2 i 3”: każdy UC ma metodę |
 
 ---
@@ -392,8 +409,9 @@ Pierwszy szkic klas przygotowaliśmy z pomocą AI na podstawie wymagań z rozdzi
 
 | Usprawnienie | Klasy | Najważniejsze metody |
 |---|---|---|
-| Szybka Zamiana: kolejka | `ListaOczekujacych`, `WpisNaLiscie`, `ZwolnionyTermin`, `OfertaTerminu` | `zaproponujKolejnej()`, `czasNaDecyzje()`, `przyjmij()` |
-| Szybka Zamiana: kupon | `Kupon` | `Zadatek.zamienNaKupon()`, `Kupon.wykorzystaj()`, `Kupon.przywroc()` |
-| Zaliczka za projekt | `OplataZaPrzygotowanie` | `oznaczPraceWykonana()`, `czyZostajeUSalonu()` |
-| Prowizja z limitem i dowodem | `Prowizja`, `DowodProwizji`, `Wyszukiwanie`, `ZgloszeniePodwazenia`, `ImportowanyKlient` | `naliczJesliNalezy()`, `oblicz()`, `czyMoznaPodwazyc()` |
-| Potwierdzona obecność | `KodQRSalonu`, `PotwierdzenieObecnosci`, `Sprzeciw`, `LicznikNieobecnosci` | `zeskanujKod()`, `zglosSprzeciw()`, `wymaganyZadatek()` |
+| Szybka Zamiana: kolejka | `ListaOczekujacych`, `WpisNaLiscie`, `ZwolnionyTermin`, `OfertaTerminu` | `poZmianie()`, `zaproponujKolejnej()`, `czasNaDecyzje()`, `przyjmij()` |
+| Szybka Zamiana: kupon | `Kupon` | `zarejestrujWizyte()`, `Kupon.zZadatku()`, `Kupon.wykorzystaj()`, `Kupon.przywroc()` |
+| Szybka Zamiana: Zaliczka za projekt | `OplataZaPrzygotowanie` | `oznaczPraceWykonana()`, `czyZostajeUSalonu()` |
+| Prowizja z limitem i dowodem | `Prowizja`, `DowodProwizji`, `Wyszukiwanie`, `ZgloszeniePodwazenia`, `ImportowanyKlient` | `naliczJesliNalezy()`, `oblicz()`, `podwaz()` |
+| Potwierdzona obecność | `KodQRSalonu`, `PotwierdzenieObecnosci`, `Sprzeciw`, `LicznikNieobecnosci` | `zeskanuj()`, `Sprzeciw.zglos()`, `Klient.wymagajZadatku()` |
+| wszystkie | `ObserwatorWizyty`, `ZdarzenieWizyty` | `Wizyta.powiadom()`, `poZmianie()` |

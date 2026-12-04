@@ -1,6 +1,6 @@
 # Rozdział 3. Przypadki użycia i diagram aktywności
 
-> Stan na 19.11.2026. Rozdział opisuje zachowanie aplikacji Zwolnione z rozdziału 2: kto z niej korzysta, co może w niej zrobić i jak przebiegają dwa najważniejsze procesy. Przypadki użycia wynikają z wymagań WF-01 do WF-30.
+> Stan na 04.12.2026. Rozdział opisuje zachowanie aplikacji Zwolnione z rozdziału 2: kto z niej korzysta, co może w niej zrobić i jak przebiegają dwa najważniejsze procesy. Przypadki użycia wynikają z wymagań WF-01 do WF-31.
 
 ## Spis treści
 
@@ -34,7 +34,7 @@
 | **Pracownik** | usługodawca | widzi swoje wizyty i grafik, oznacza przebieg wizyty, w razie potrzeby odwołuje wizytę | UC-13, UC-16, UC-17, UC-18 |
 | **Właściciel** | usługodawca | rejestruje salon, ustala usługi, ceny i zasady odwołań, zakłada konta pracowników, importuje bazę klientów, płaci abonament i może podważyć prowizję | UC-16, UC-17, UC-19 do UC-26 |
 | **Administrator** | moderacja | zatwierdza salony, rozpatruje zgłoszenia prowizji, zarządza uprawnieniami i konfiguracją systemu | UC-27 do UC-30 |
-| **Bramka płatności** | system zewnętrzny | pobiera zadatki i abonament, zwraca pieniądze | UC-03, UC-04, UC-07, UC-17, UC-25 |
+| **Bramka płatności** | system zewnętrzny | pobiera zadatki i abonament, zwraca pieniądze | UC-03, UC-04, UC-05, UC-07, UC-17, UC-25 |
 | **Dostawca powiadomień** | system zewnętrzny | dostarcza SMS i powiadomienia push | UC-15 |
 
 Pracownik i Właściciel nie dziedziczą po sobie. Przypadki, które wykonują obaj (UC-16 i UC-17), mają po prostu dwie linie, po jednej do każdego aktora.
@@ -56,7 +56,7 @@ Przypadków jest 30, więc dzielimy je na sześć diagramów tematycznych i map�
 | UC-02 | Wyszukaj salon | WF-12 | Klient | 1 |
 | UC-03 | Zarezerwuj wizytę | WF-01 | Klient, Bramka | 1 |
 | UC-04 | Odwołaj wizytę | WF-02 | Klient, Bramka | 2 |
-| UC-05 | Przełóż wizytę | WF-15 | Klient | 2 |
+| UC-05 | Przełóż wizytę | WF-15 | Klient, Bramka | 2 |
 | UC-06 | Zapisz się na listę oczekujących | WF-03 | Klient, przez «extend» z UC-03 | 1 |
 | UC-07 | Przyjmij ofertę terminu | WF-05 | Klient, Bramka | 1 |
 | UC-08 | Potwierdź wizytę | WF-06, WF-24 | Klient | 2 |
@@ -69,7 +69,7 @@ Przypadków jest 30, więc dzielimy je na sześć diagramów tematycznych i map�
 | UC-15 | Wyślij powiadomienie | wiele | Dostawca powiadomień | 1, 2, 4, 6 |
 | UC-16 | Prowadź grafik | WF-10 | Pracownik, Właściciel | 4 |
 | UC-17 | Odwołaj wizytę jako salon | WF-14 | Pracownik, Właściciel, Bramka | 4 |
-| UC-18 | Oznacz przebieg wizyty | WF-11 | Pracownik | 4 |
+| UC-18 | Oznacz przebieg wizyty | WF-11, WF-31 | Pracownik | 4 |
 | UC-19 | Zarejestruj salon | WF-21 | Właściciel | 5 |
 | UC-20 | Ustal usługi i cennik | WF-09 | Właściciel | 5 |
 | UC-21 | Ustal zasady odwołań | WF-17 | Właściciel | 5 |
@@ -108,7 +108,7 @@ Klient wyszukuje salon (UC-02) i rezerwuje wizytę (UC-03). Jeśli nie ma wolneg
 
 ![Diagram przypadków użycia: odwołanie i potwierdzanie](diagramy/uc_2_odwolanie.png)
 
-Dzień przed wizytą klient potwierdza, że przyjdzie (UC-08). Jeśli wybierze „Nie przyjdę”, system przechodzi do odwołania (UC-04). Odwołanie zwraca zadatek przez Bramkę płatności, jeśli klient zdążył w darmowym czasie. Zarówno odwołanie, jak i przełożenie wizyty (UC-05) zwalniają termin, więc zawsze uruchamiają propozycję dla kolejki (UC-14). Ta z kolei wysyła ofertę przez UC-15.
+Dzień przed wizytą klient potwierdza, że przyjdzie (UC-08). Jeśli wybierze „Nie przyjdę”, system przechodzi do odwołania (UC-04). Odwołanie zwraca zadatek przez Bramkę płatności, jeśli klient zdążył w darmowym czasie. Przełożenie wizyty (UC-05) po czasie darmowego odwołania pobiera przez Bramkę nowy zadatek, a wizytę można przełożyć najwyżej 2 razy. Linia do Bramki obchodzi Dostawcę powiadomień, żeby nie przeciąć innych linii. Zarówno odwołanie, jak i przełożenie zwalniają termin, więc zawsze uruchamiają propozycję dla kolejki (UC-14). Ta z kolei wysyła ofertę przez UC-15.
 
 ### Diagram 3. Konto, obecność i ocena
 
@@ -120,7 +120,7 @@ Klient zakłada konto (UC-01) i przegląda swoje wizyty (UC-13). Pozostałe trzy
 
 ![Diagram przypadków użycia: praca salonu](diagramy/uc_4_salon.png)
 
-Pracownik przegląda swoje wizyty (UC-13) i po wizycie oznacza, czy się odbyła (UC-18). Grafik (UC-16) i odwołanie wizyty przez salon (UC-17) mogą wykonać zarówno Pracownik, jak i Właściciel. Przy odwołaniu przez salon klient wybiera zwrot pieniędzy przez Bramkę płatności albo nowy termin, a system zawsze wysyła mu powiadomienie. Takie odwołanie nie uruchamia kolejki, bo WF-14 tego nie przewiduje: salon odwołuje zwykle wtedy, gdy nie może wykonać usługi w tym terminie.
+Pracownik przegląda swoje wizyty (UC-13) i po wizycie oznacza, czy się odbyła (UC-18). W tym samym przypadku przed wizytą oznacza wykonane przygotowanie, np. gotowy projekt (WF-31). Gdy nie oznaczy wizyty do 24 h po jej końcu, system zamyka ją jako odbytą (RB-33). Grafik (UC-16) i odwołanie wizyty przez salon (UC-17) mogą wykonać zarówno Pracownik, jak i Właściciel. Przy odwołaniu przez salon klient wybiera zwrot pieniędzy przez Bramkę płatności albo nowy termin, a system zawsze wysyła mu powiadomienie. Takie odwołanie nie uruchamia kolejki, bo WF-14 tego nie przewiduje: salon odwołuje zwykle wtedy, gdy nie może wykonać usługi w tym terminie.
 
 ### Diagram 5. Uruchomienie salonu
 
@@ -146,14 +146,14 @@ Pełne scenariusze z przebiegami alternatywnymi są w rozdziale 2. Poniżej najw
 
 **UC-08 Potwierdź wizytę (WF-06, WF-24).** Na 24 h przed wizytą system prosi o potwierdzenie „Będę”, a 2 h przed pyta jeszcze raz. Kliknięcie „Nie przyjdę” prowadzi do odwołania. Wizyta bez zadatku i bez potwierdzenia trafia do kolejki, ale klient traci ją dopiero wtedy, gdy ktoś przyjmie ofertę.
 
-**UC-10 Zeskanuj kod QR (WF-25).** W salonie klient skanuje kod QR. System sprawdza kod, czas i odległość od salonu, a potem zapisuje obecność. Dzięki temu salon nie może oznaczyć klienta jako nieobecnego, żeby uniknąć prowizji.
+**UC-10 Zeskanuj kod QR (WF-25).** W salonie klient skanuje kod QR, od 30 minut przed do 15 minut po planowanym początku wizyty. System sprawdza kod, czas i odległość od salonu, a potem zapisuje obecność. Dzięki temu salon nie może oznaczyć klienta jako nieobecnego, żeby uniknąć prowizji.
 
-**UC-26 i UC-28 Podważ prowizję i rozpatrz zgłoszenie (WF-16).** Właściciel widzi przy każdej prowizji dowód, za co ją naliczono. Jeśli klient był już wcześniej w salonie, właściciel zgłasza prowizję i wskazuje tę wizytę, najpóźniej 30 dni od naliczenia. Administrator sprawdza zgłoszenie. Gdy je uzna, system cofa prowizję, a gdy odrzuci, właściciel widzi powód.
+**UC-26 i UC-28 Podważ prowizję i rozpatrz zgłoszenie (WF-16).** Właściciel widzi przy każdej prowizji dowód, za co ją naliczono. Jeśli klient był już wcześniej w salonie, właściciel zgłasza prowizję najpóźniej 30 dni od naliczenia. Dołącza dowód spoza systemu, np. zrzut z poprzedniego kalendarza, albo wskazuje wizytę w systemie na innym koncie klienta. Administrator sprawdza zgłoszenie. Gdy je uzna, system cofa prowizję, a gdy odrzuci, właściciel widzi powód.
 
 ### Decyzje modelowe
 
 - Aktorów jest sześciu, tak jak w rozdziale 2. CEIDG i KRS nie są aktorami, bo dane salonu sprawdza Administrator (WF-20).
-- WF-07 (utworzenie kuponu) i WF-27 (licznik nieobecności) to kroki, które system wykonuje sam, bez udziału aktora. Nie są więc przypadkami użycia. Kupon widać na diagramie aktywności 3.2b.
+- WF-07 (utworzenie kuponu) i WF-27 (licznik nieobecności) to kroki, które system wykonuje sam, bez udziału aktora. Nie są więc przypadkami użycia. Kupon widać na diagramie aktywności 3.2b. Uruchamia go przyjęcie oferty (UC-07) albo zwykła rezerwacja (UC-03), która zajmie termin oddany do puli.
 - WF-06 i WF-24 to jeden przypadek „Potwierdź wizytę”, bo w obu klient odpowiada na to samo pytanie. WF-16 i WF-23 dzielimy na dwa przypadki, bo wykonują je różni aktorzy albo dotyczą różnych rzeczy.
 - Bramka płatności łączy się bezpośrednio z przypadkami, które pobierają albo zwracają pieniądze.
 - Logowania nie modelujemy. To krok techniczny, który poprzedza prawie każdy przypadek i niczego nie wnosi do diagramu.
@@ -188,18 +188,19 @@ Klient wybiera salon, usługę i pracownika, a System pokazuje wolne terminy na 
 
 **Tory:** Klient odwołujący, System, Osoba z listy oczekujących, Bramka płatności.
 
-Klient odwołuje wizytę, a System pokazuje mu skutki: zwrot, kupon albo utratę zadatku. Jeśli klient zdążył w darmowym czasie, Bramka płatności zwraca zadatek. Potem System zwalnia termin i sprawdza, czy ktoś na niego czeka. Jeśli tak, blokuje termin dla pierwszej pasującej osoby i wysyła jej ofertę z czasem na decyzję. Gdy osoba odrzuci ofertę albo minie czas, System wraca do kolejki i wybiera następną osobę. Gdy kolejka się skończy, termin wraca do puli wolnych. Jeśli osoba przyjmie ofertę i zapłaci, System tworzy jej wizytę. Odwołujący po czasie dostaje kupon o wartości swojego zadatku, ważny 3 miesiące.
+Klient odwołuje wizytę, a System pokazuje mu skutki: zwrot, kupon albo utratę zadatku. Jeśli klient zdążył w darmowym czasie, Bramka płatności zwraca zadatek. Potem System zwalnia termin i sprawdza, czy ktoś na niego czeka. Jeśli tak, blokuje termin dla pierwszej pasującej osoby i wysyła jej ofertę z czasem na decyzję. Gdy osoba odrzuci ofertę albo minie czas, System wraca do kolejki i wybiera następną osobę. Jeśli osoba przyjmie ofertę i zapłaci, System tworzy jej wizytę. Gdy kolejka się skończy, termin wraca do puli i czeka na zwykłą rezerwację aż do swojego rozpoczęcia. Jeśli nikt go nie zarezerwuje, zadatek zostaje u salonu. Gdy nowa wizyta zajmie termin, z kolejki albo ze zwykłej rezerwacji, odwołujący po czasie dostaje kupon o wartości swojego zadatku, ważny 3 miesiące.
 
 | Decyzja | Warunki | Co dalej |
 |---|---|---|
 | potwierdza? | [tak] / [nie] | odwołanie / koniec, wizyta bez zmian |
 | w darmowym czasie? | [tak] / [nie] | zwrot zadatku / zadatek czeka na wynik kolejki |
 | czy ktoś czeka? | [tak] / [nie] | oferta dla następnej osoby / termin wraca do puli |
+| zarezerwowany przed startem? | [tak] / [nie] | sprawdzenie kuponu jak po przyjęciu oferty / koniec, zadatek dla salonu |
 | odpowiedź na ofertę? | [przyjmuje] / [odrzuca / minął czas] | płatność / powrót do kolejki |
 | płatność udana? | [tak] / [nie, oferta trwa] | utworzenie wizyty / ponowna próba w czasie oferty |
 | odwołanie po czasie? | [tak] / [nie] | kupon dla odwołującego / bez kuponu, zadatek już zwrócono |
 
-**Przebiegi bez powodzenia:** klient rezygnuje z odwołania, nikt z listy nie przyjmuje terminu, płatność osoby z listy się nie udaje.
+**Przebiegi bez powodzenia:** klient rezygnuje z odwołania, nikt z listy nie przyjmuje terminu i nikt nie rezerwuje go przed rozpoczęciem, płatność osoby z listy się nie udaje.
 
 Czas na decyzję zależy od tego, ile zostało do wizyty: ponad 6 h to 15 minut, od 2 do 6 h to 5 minut. Gdy zostało mniej niż 2 h, oferta idzie do wszystkich naraz i wygrywa pierwsza osoba (WF-04, 3a). Ten wariant pomijamy na diagramie, żeby go nie zagęszczać.
 
@@ -209,6 +210,7 @@ Czas na decyzję zależy od tego, ile zostało do wizyty: ponad 6 h to 15 minut,
 
 | Usprawnienie | Przypadki użycia | Diagram aktywności |
 |---|---|---|
-| Szybka Zamiana | UC-05, UC-06, UC-07, UC-08, UC-09, UC-14 | 3.2a: zapis na listę i prośba „Będę”; 3.2b: skutki odwołania, kolejka, oferta, kupon |
+| Szybka Zamiana | UC-05, UC-06, UC-07, UC-08, UC-09, UC-14 | 3.2a: zapis na listę i prośba „Będę”; 3.2b: skutki odwołania, kolejka, oferta, pula, kupon |
+| Szybka Zamiana: Zaliczka za projekt | UC-18 (oznaczenie przygotowania), UC-21 (wysokość opłaty) | nie dotyczy |
 | Prowizja z limitem i dowodem | UC-23, UC-25, UC-26, UC-28 | nie dotyczy |
 | Potwierdzona obecność | UC-10, UC-11, UC-12, UC-24 | nie dotyczy |

@@ -12,6 +12,8 @@ Pełna analiza jest w [rozdziale 1](01_analiza_i_usprawnienia.md), a dokładne z
 >
 > Salon ma pełny grafik i niższe rachunki, a Ty nie tracisz pieniędzy za termin, który ktoś przejął.
 
+**Wspólna myśl:** dziś o pieniądzach w sporze decyduje jedno kliknięcie jednej strony. U nas decyduje to, co zapisał system: przejęty termin (kupon), droga klienta z wyszukiwarki (prowizja) i skan kodu w salonie (obecność).
+
 ## Jaki problem rozwiązujemy
 
 | Kto | Problem | Dowód | Co z tym robimy |
@@ -20,11 +22,13 @@ Pełna analiza jest w [rozdziale 1](01_analiza_i_usprawnienia.md), a dokładne z
 | Klient | Salon może oznaczyć go jako nieobecnego, co blokuje opinię. | 22 opinie, w tym 12 z Polski | Potwierdzona obecność |
 | Salon | Oddaje prowizję za nowych klientów i nie może łatwo udowodnić, skąd przyszli. | największa skarga salonów (77 opinii, w tym 48 z Polski) | Prowizja z limitem i dowodem |
 | Salon | Późne odwołania i nieobecności zostawiają pustą godzinę. | lista oczekujących w Booksy nie trzyma terminu dla nikogo | Szybka Zamiana i Potwierdzona obecność |
-| Salon | Praca przed wizytą, np. projekt tatuażu, nie mieści się w zwykłym zadatku. | przykładowe zasady studia tatuażu, a nie skargi z naszej próby | Zaliczka za projekt |
+| Salon | Praca przed wizytą, np. projekt tatuażu, nie mieści się w zwykłym zadatku. | przykładowe zasady studia tatuażu, a nie skargi z naszej próby | Szybka Zamiana, wariant: Zaliczka za projekt |
 
 Booksy sam pisze salonom, że przy późnym odwołaniu i zapełnieniu terminu z listy *„Zarabiasz dwukrotnie!”*. To dobrze pokazuje, po czyjej stronie jest dziś ten mechanizm.
 
 ## Co byśmy zrobili
+
+Trzy usprawnienia, a do pierwszego wariant płatności dla salonów, które pracują przed wizytą.
 
 ### 1. Szybka Zamiana
 
@@ -49,7 +53,7 @@ Między 22:00 a 7:00 nie wysyłamy ofert. Kolejka rusza o 7:00.
 
 **Czym to się różni od Booksy:** Booksy wysyła SMS do wszystkich od razu, termin na nikogo nie czeka, a o zwrocie zadatku decyduje salon. Samo proponowanie po kolei mają też inne systemy, np. Fresha, Vagaro i Zenoti. Naszym rozwiązaniem jest połączenie kolejki z potwierdzeniem i kuponem na kolejną wizytę.
 
-### 2. Zaliczka za projekt
+### Wariant Szybkiej Zamiany: Zaliczka za projekt
 
 Tatuażysta rysuje projekt przed wizytą, więc część pracy jest już wykonana. Zwykły zadatek tego nie opisuje, dlatego płatność z góry można podzielić na dwie części:
 
@@ -58,7 +62,7 @@ Tatuażysta rysuje projekt przed wizytą, więc część pracy jest już wykonan
 | **Opłata za przygotowanie** | praca przed wizytą, np. projekt | zostaje u salonu, jeśli praca jest wykonana |
 | **Zadatek za termin** | ochrona przed pustym terminem | zamienia się w kupon, jeśli ktoś przejmie termin |
 
-Obie części są odliczane od ceny, jeśli wizyta się odbędzie. Fryzjer czy barber ustawia tylko zadatek za termin. Salon sam decyduje, czy używa opłaty za przygotowanie.
+Obie części są odliczane od ceny, jeśli wizyta się odbędzie. Fryzjer czy barber ustawia tylko zadatek za termin. Opłatę za przygotowanie salon może ustawić tylko przy usługach, które jej wymagają, np. tatuaż z projektem.
 
 **Przykład:** Ola wpłaca 200 zł za projekt i 100 zł za termin przy tatuażu za 800 zł.
 
@@ -74,7 +78,7 @@ Obie części są odliczane od ceny, jeśli wizyta się odbędzie. Fryzjer czy b
 
 Nazywamy to opłatą, a nie zaliczką, bo zaliczka co do zasady podlega zwrotowi.
 
-### 3. Prowizja z limitem i dowodem
+### 2. Prowizja z limitem i dowodem
 
 Salon płaci mniej niż w Booksy, a prowizję oddaje tylko wtedy, gdy naprawdę przyprowadziliśmy mu nowego klienta.
 
@@ -98,12 +102,12 @@ Przy każdej prowizji salon widzi dowód: datę, czego klient szukał i jak dosz
 
 W wyszukiwarce nadal nie ma płatnej promocji. Wyniki zależą od usługi, odległości, wolnych terminów i oceny. Opłaty operatora płatności zostają, bo to koszt bramki, a nie nasza prowizja.
 
-### 4. Potwierdzona obecność
+### 3. Potwierdzona obecność
 
 Jeden przycisk „nieobecny” decyduje dziś o zadatku, prowizji i prawie do oceny. Dlatego dodajemy cztery zasady:
 
 1. **Pytanie przed wizytą.** 2 godziny przed wizytą klient dostaje pytanie „Nadal będziesz?”. Opcja „Nie dam rady” działa jak zwykłe odwołanie, według zasad salonu, a termin od razu trafia do kolejki.
-2. **Kod QR w salonie.** Klient skanuje go po przyjściu. Skan jest ważny od 30 minut przed wizytą do jej końca i tylko do 200 m od salonu.
+2. **Kod QR w salonie.** Klient skanuje go po przyjściu. Skan jest ważny od 30 minut przed wizytą do 15 minut po jej rozpoczęciu i tylko do 200 m od salonu.
 3. **Sprzeciw „Byłem”.** Klient bez skanu, oznaczony jako nieobecny, ma 48 h na sprzeciw. Dzięki temu ta nieobecność nie liczy się do licznika.
 4. **Licznik nieobecności.** Po 2 nieobecnościach w ciągu 6 miesięcy klient przez 3 miesiące wpłaca przy każdej rezerwacji zadatek w wysokości 20% ceny.
 
@@ -136,16 +140,22 @@ Po 3 miesiącach wygasa i pieniądze zostają u salonu.
 Nie. Działa tylko dla tego klienta i w tym salonie.
 
 **Co jeśli termin przejmie ktoś spoza listy?**
-Działa tak samo. Liczy się to, że termin został zapełniony.
+Działa tak samo, także gdy termin wrócił do puli i ktoś zarezerwował go zwyczajnie przed jego rozpoczęciem. Liczy się to, że termin został zapełniony.
 
 **Co jeśli nowa wizyta jest krótsza?**
-Termin uznajemy za przejęty, gdy nowa wizyta zajmuje co najmniej połowę zwolnionego czasu.
+Termin uznajemy za przejęty, gdy nowe wizyty zajmują łącznie co najmniej połowę zwolnionego czasu. Dwie krótsze wizyty też się liczą.
 
 **Co jeśli nowa osoba przyjmie termin, a potem nie przyjdzie?**
 Odwołujący zachowuje kupon, bo termin został przejęty. Nowa osoba traci własny zadatek na zwykłych zasadach.
 
 **Co jeśli klient odwoła wizytę opłaconą kuponem?**
-W darmowym czasie kupon wraca z pierwotną datą ważności. Po czasie działa jak zwykły zadatek.
+W darmowym czasie kupon wraca z pierwotną datą ważności. Po czasie działa jak zwykły zadatek, ale nowy kupon dostaje datę ważności starego, więc odwoływaniem nie da się przedłużać kuponu.
+
+**Co jeśli kupon jest wyższy niż cena kolejnej wizyty?**
+Reszta zostaje na kuponie do końca jego ważności.
+
+**Co jeśli salon odwoła wizytę opłaconą kuponem?**
+Gotówka wraca przez bramkę płatności, a kupon wraca jako kupon, z ważnością dłuższą o 30 dni.
 
 **Co jeśli salon się zamknie, a klient ma niewykorzystany kupon?**
 Tego nie modelujemy. Kupon jest zobowiązaniem salonu, więc prawdziwy produkt potrzebowałby tu regulaminu.
@@ -154,7 +164,7 @@ Tego nie modelujemy. Kupon jest zobowiązaniem salonu, więc prawdziwy produkt p
 Tak. Zadatek wpłaca się normalnie, a kupon jest zapisany w aplikacji.
 
 **Czy salon musi brać zadatki?**
-Nie. Bez zadatku działają potwierdzenie i kolejka. Wyjątkiem jest klient z licznikiem nieobecności, który wpłaca zadatek także wtedy.
+Nie. Bez zadatku działają potwierdzenie i kolejka. Wyjątkiem jest klient z licznikiem nieobecności, który wpłaca zadatek także wtedy. Tego zadatku nie da się opłacić kuponem i nie chroni on wizyty przed oddaniem kolejce, gdy klient nie kliknie „Będę”.
 
 ### Kolejka
 
@@ -162,10 +172,10 @@ Nie. Bez zadatku działają potwierdzenie i kolejka. Wyjątkiem jest klient z li
 Termin dostaje tylko pierwsza. Druga widzi, że termin jest już zajęty.
 
 **Co jeśli ktoś zignoruje ofertę?**
-Oferta wygasa i idzie do następnej osoby. Po 3 zignorowanych ofertach z rzędu wpis zostaje wyłączony, a klient może zapisać się ponownie.
+Oferta wygasa i idzie do następnej osoby. Po 3 zignorowanych ofertach z rzędu wpis zostaje wyłączony, a klient może zapisać się ponownie po 7 dniach.
 
 **Co jeśli klient dostanie ofertę w nocy?**
-Nie dostanie. Oferty czekają do 7:00.
+Nie dostanie. Oferty czekają do 7:00. Gdy kolejka miałaby ruszyć w nocy, bo klient bez zadatku nie potwierdził porannej wizyty, rusza o 21:00 poprzedniego dnia.
 
 **Czy można zapisać się na wiele list „na zapas”?**
 Najwyżej 3 aktywne wpisy na klienta.
@@ -193,7 +203,7 @@ Klient dostaje pełny zwrot płatności z góry albo przenosi je na nowy termin.
 Salon oznacza pracę jako wykonaną przed odwołaniem, a klient widzi ten status. Bez oznaczenia opłata wraca. Nie sprawdzamy jakości projektu.
 
 **Kto może przejąć termin u tatuażysty?**
-Tylko ktoś z gotowym projektem albo usługą, która mieści się w tym czasie. Dlatego w tej branży przejęcia będą rzadsze niż u fryzjera.
+Ofertę dostaje tylko osoba z listy, której wpis salon oznaczył jako gotowy do przejęcia, np. ma już gotowy projekt. Dlatego w tej branży przejęcia będą rzadsze niż u fryzjera.
 
 **Co przy tatuażu na kilka sesji?**
 Opłatę za projekt płaci się raz. Zadatek za termin dotyczy każdej sesji osobno.
@@ -202,7 +212,7 @@ Opłatę za projekt płaci się raz. Zadatek za termin dotyczy każdej sesji oso
 Salon może ustawić nową opłatę za przygotowanie. Poprzednia zostaje, jeśli praca była wykonana.
 
 **Czy klient może przełożyć wizytę zamiast ją odwołać?**
-W darmowym czasie pieniądze przechodzą na nowy termin. Po czasie zadatek traktujemy jak przy późnym odwołaniu, a opłata za przygotowanie przechodzi na nowy termin.
+W darmowym czasie pieniądze przechodzą na nowy termin. Po czasie zadatek za stary termin traktujemy jak przy późnym odwołaniu, za nowy termin klient wpłaca nowy zadatek, a opłata za przygotowanie przechodzi na nowy termin. Wizytę można przełożyć najwyżej 2 razy.
 
 ### Prowizja i abonament
 
@@ -222,13 +232,16 @@ System zapisuje drogę klienta od wyników do rezerwacji. Nie pytamy klienta o t
 Prowizji nie ma. Liczy się tylko przejście z wyników prosto do rezerwacji, w czasie do 60 minut.
 
 **Co jeśli stały klient salonu znajdzie go w wyszukiwarce?**
-Prowizji nie ma, jeśli jego numer telefonu jest w bazie salonu albo miał tam wcześniej wizytę. Salon może zaimportować bazę klientów przed startem.
+Prowizji nie ma, jeśli jego numer telefonu jest w bazie salonu albo miał tam wcześniej wizytę. Import chroni tylko rezerwacje zrobione po nim, więc salon importuje bazę przed startem, a nie dopiero wtedy, gdy przyjdzie prowizja.
 
 **Co jeśli salon uważa, że prowizja jest niesłuszna?**
-Ma 30 dni na zgłoszenie. Administrator sprawdza sprawę, a gdy salon wykaże wcześniejszą wizytę klienta, prowizja wraca.
+Ma 30 dni na zgłoszenie. Może dołączyć dowód spoza aplikacji, np. zrzut z poprzedniego kalendarza. Administrator sprawdza sprawę, a gdy salon wykaże, że klient już u niego był, prowizja wraca.
 
 **Czy płaci się za klienta z listy oczekujących?**
-Nie. Taki termin zapełnia kolejka, a nie wyszukiwarka.
+Nie, nawet jeśli na listę trafił z wyszukiwarki. Termin zapełnia kolejka, a prowizję daje tylko przejście z wyników prosto do rezerwacji.
+
+**Od jakiej ceny liczymy 10%?**
+Od ceny z cennika, którą widzi klient, przed odliczeniem kuponu. Sama prowizja jest kwotą netto, jak abonament.
 
 **Czy prowizja rośnie, jeśli klient dokupi coś na miejscu?**
 Nie. Liczymy ją od ceny z chwili rezerwacji, więc zmiana wizyty po fakcie nic nie daje.
@@ -260,7 +273,10 @@ Nie, bo aplikacja sprawdza, czy klient jest do 200 m od salonu.
 Nie. Sprawdzamy ją tylko w chwili skanu i zapisujemy sam wynik: tak albo nie.
 
 **Co jeśli klient spóźni się na wizytę?**
-Skan działa do końca planowanej wizyty, nawet jeśli salon oznaczył już nieobecność. Czy salon wtedy obsłuży klienta, zależy od salonu.
+Skan działa do 15 minut po planowanym początku wizyty i wtedy wygrywa także z oznaczoną już nieobecnością. Później spóźniony klient nie cofnie nieobecności skanem. Jeśli salon go obsłuży, pracownik oznacza wizytę jako odbytą.
+
+**Co jeśli pracownik w ogóle nie oznaczy wizyty?**
+Po 24 h od planowanego końca system zamyka ją jako odbytą. Niezamykanie wizyt nie pomaga więc uniknąć prowizji.
 
 **Co daje „Byłem” bez skanu?**
 Tylko to, że nieobecność nie liczy się do licznika. Zadatek zostaje u salonu, a klient nie może wystawić oceny, bo nie da się ustalić, kto ma rację.

@@ -1,6 +1,6 @@
 from cdgen import Diagram
 
-d = Diagram(2000, 1120)
+d = Diagram(2000, 1140)
 
 d.cls("Wlasciciel", 60, 110, "Wlasciciel", ref="diagram 1")
 sw, sh = d.cls("Salon", 520, 60, "Salon", attrs=[
@@ -11,14 +11,16 @@ sw, sh = d.cls("Salon", 520, 60, "Salon", attrs=[
     "- polozenie: Wspolrzedne",
     "- status: StatusSalonu",
     "- powodOdrzucenia: string [0..1]",
+    "- oplaconyDo: Date [0..1]",
 ], methods=[
     "+ zatwierdz(): void",
     "+ odrzuc(powod: string): void",
     "+ poprawZgloszenie(dane: DaneSalonu): void",
-    "+ czyWidoczny(): boolean",
+    "+ czyWidoczny(dzis: Date): boolean",
+    "+ ustawOplaconyDo(data: Date): void",
     "+ dodajUsluge(nazwa: string, cena: Kwota, minuty: int): Usluga",
     "+ wolneTerminy(usluga: Usluga, od: Date, dni: int): Termin[]",
-    "+ czyKlientZnany(telefon: string): boolean",
+    "+ czyKlientZnany(telefon: string, przed: DateTime): boolean",
 ])
 
 d.cls("Zasady", 1300, 60, "ZasadyOdwolan", attrs=[
@@ -46,6 +48,7 @@ uw, uh = d.cls("Usluga", 1300, 800, "Usluga", attrs=[
     "- nazwa: string",
     "- cena: Kwota",
     "- czasTrwania: int",
+    "- wymagaPrzygotowania: boolean",
     "- aktywna: boolean",
 ], methods=[
     "+ zmienCene(cena: Kwota): void",
@@ -99,5 +102,5 @@ d.comp(("Pracownik", "l", 0.5), ("Grafik", "b", 0.75), mw="1", mp="1",
 d.comp(("Grafik", "b", 0.3), ("Przedzial", "t", 0.3 * gw / d.nodes["Przedzial"][2]),
        mw="1", mp="0..*")
 
-d.legend(60, 1080, kinds=("assoc", "comp", "aggr"))
+d.legend(60, 1100, kinds=("assoc", "comp", "aggr"))
 d.save_png("cd_2_salon.png")

@@ -13,7 +13,9 @@ aw, ah = d.cls("Abonament", 420, 60, "Abonament", attrs=[
     "+ naliczMiesiac(stawki: KonfiguracjaSystemu): OplataMiesieczna",
     "+ zrezygnuj(): void",
     "+ czyAktywny(dzis: Date): boolean",
+    "+ poZmianie(w: Wizyta, z: ZdarzenieWizyty): void",
 ])
+d.cls("Obserwator", 60, 300, "ObserwatorWizyty", ref="diagram 3", stereotype="interface")
 kw, kh = d.cls("Konfig", 1150, 60, "KonfiguracjaSystemu", attrs=[
     "- abonamentNetto: Kwota",
     "- zaPracownikaNetto: Kwota",
@@ -40,9 +42,12 @@ pw, ph = d.cls("Prowizja", 980, 430, "Prowizja", improved=True, attrs=[
     "- naliczono: DateTime",
     "- status: StatusProwizji",
 ], methods=[
-    "_+ oblicz(cenaNetto: Kwota, k: KonfiguracjaSystemu): Kwota",
+    "_+ oblicz(cena: Kwota, k: KonfiguracjaSystemu): Kwota",
     "_+ naliczJesliNalezy(w: Wizyta): Prowizja [0..1]",
     "+ czyMoznaPodwazyc(dzis: Date): boolean",
+    "+ podwaz(przez: Wlasciciel, uzasadnienie: string,",
+    "      dowod: Plik [0..1], wczesniejsza: Wizyta [0..1]):",
+    "      ZgloszeniePodwazenia",
     "+ cofnij(): void",
 ])
 vw, vh = d.cls("Wizyta", 1700, 520, "Wizyta", ref="diagram 3", min_w=140)
@@ -62,6 +67,7 @@ yw, yh = d.cls("Wyszukiwanie", 420, 850, "Wyszukiwanie", improved=True, attrs=[
 gw, gh = d.cls("Zgloszenie", 1610, 820, "ZgloszeniePodwazenia", improved=True, attrs=[
     "- zlozono: DateTime",
     "- uzasadnienie: string",
+    "- dowodZewnetrzny: Plik [0..1]",
     "- status: StatusZgloszenia",
     "- powodDecyzji: string [0..1]",
 ], methods=[
@@ -76,7 +82,9 @@ d.cls("StatusZgloszenia", 60, 900, "StatusZgloszenia", stereotype="enumeration",
 ])
 
 y_s = 120 + sh / 2
-d.comp(("Salon", "r", 0.5), ("Abonament", "l", (y_s - 60) / ah), mw="1", mp="0..1")
+d.assoc(("Abonament", "l", (y_s - 60) / ah), ("Salon", "r", 0.5), ma="0..1", mb="1", nav=True)
+ox_, oy_, ow2, oh2 = d.nodes["Obserwator"]
+d.realize(("Abonament", "l", (oy_ + oh2 / 2 - 60) / ah), ("Obserwator", "r", 0.5))
 d.dep(("Abonament", "r", (y_s - 60) / ah), ("Konfig", "l", (y_s - 60) / kh), "«use» stawki", ldy=-14)
 x_a = 420 + 120
 d.assoc(("Abonament", "b", 120 / aw), ("Oplata", "t", 120 / mw_), "rozliczany przez", ma="1",
@@ -90,7 +98,7 @@ x_k = 980 + pw * 0.85
 d.dep(("Prowizja", "t", 0.85), ("Konfig", "b", (x_k - 1150) / kw), "«use» stawki", ldx=-60)
 y_v = 520 + vh / 2
 d.assoc(("Prowizja", "r", (y_v - 430) / ph), ("Wizyta", "l", 0.5), "za pierwszą wizytę", ma="0..1",
-        mb="1", arrow="r", ldy=-14)
+        mb="1", arrow="r", ldy=-14, nav=True)
 x_d = 980 + dw * 0.4
 d.comp(("Prowizja", "b", (x_d - 980) / pw), ("Dowod", "t", 0.4), mw="1", mp="1", sa=-1, sb=-1)
 y_d = 850 + dh * 0.5
@@ -99,9 +107,9 @@ d.assoc(("Dowod", "l", 0.5), ("Wyszukiwanie", "r", (y_d - 850) / yh), "wskazuje"
 d.comp(("Prowizja", "b", 0.6), ("Zgloszenie", "l", 0.3), "podważona przez", mw="1", mp="0..1",
        via=[(980 + pw * 0.6, 820 + gh * 0.3)], at=1.5, ldy=-14, sa=-1)
 x_v = 1700 + vw / 2
-d.assoc(("Zgloszenie", "t", (x_v - 1610) / gw), ("Wizyta", "b", 0.5), "wskazuje wcześniejszą",
-        ma="0..*", mb="1", arrow="u", ldx=-100, sa=-1, sb=1)
+d.assoc(("Zgloszenie", "t", (x_v - 1610) / gw), ("Wizyta", "b", 0.5), "wskazuje wcześniejszą\n(np. z innego konta)",
+        ma="0..*", mb="0..1", arrow="u", ldx=-120, sa=-1, sb=1, nav=True)
 
-d.legend(60, 1110, kinds=("assoc", "inherit", "comp", "aggr", "dep"),
+d.legend(60, 1110, kinds=("assoc", "nav", "inherit", "realize", "comp", "aggr", "dep"),
          extra=("podkreślenie = metoda statyczna",))
 d.save_png("cd_5_prowizja.png")

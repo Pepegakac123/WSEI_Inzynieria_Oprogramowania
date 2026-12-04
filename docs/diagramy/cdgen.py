@@ -297,14 +297,17 @@ class Diagram:
 
     # ---------------------------------------------------------------- relacje
     def assoc(self, a, b, label=None, ma=None, mb=None, via=(), arrow=None, at=0.5,
-              ldx=0, ldy=0, sa=1, sb=-1):
+              ldx=0, ldy=0, sa=1, sb=-1, nav=False):
         """Asocjacja: zwykła linia, krotności ma (przy a) i mb (przy b).
 
         arrow: kierunek czytania podpisu (r, l, u, d). sa/sb: strona krotności (+1/-1).
+        nav=True: asocjacja skierowana, otwarty grot przy b (a zna b, b nie zna a).
         Zwraca ścieżkę, żeby dało się podpiąć klasę asocjacyjną.
         """
         pts = self._path(a, b, via)
         self._line(pts)
+        if nav:
+            self.back.append(self._head(pts, "open"))
         self._mult(pts, False, ma, sa)
         self._mult(pts, True, mb, sb)
         self._label(pts, label, at, ldx, ldy, arrow)
@@ -381,6 +384,7 @@ class Diagram:
 
         names = {
             "assoc": ("asocjacja", None, False),
+            "nav": ("asocjacja skierowana", "open", False),
             "inherit": ("dziedziczenie", "triangle", False),
             "comp": ("kompozycja", "diamond", False),
             "aggr": ("agregacja", "diamond_open", False),

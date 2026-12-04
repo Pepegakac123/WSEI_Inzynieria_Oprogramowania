@@ -59,6 +59,8 @@ Pułapka: gdy dwa przypadki łączą się z tymi samymi trzema elementami (np. U
 
 Na mapie Bramka i Dostawca łączą się z ramką systemu, a nie z każdym obszarem, z tego samego powodu. Pod nazwą jest dopisek, których obszarów dotyczą.
 
+Na diagramie 2 linia UC-05 → Bramka (dodana 04.12.2026, WF-15 pobiera nowy zadatek) obchodzi dół ramki i prawą stronę Dostawcy. Prosta linia przecięłaby `include` UC-04 → UC-14 i UC-04 → UC-15.
+
 ## Podział na diagramy
 
 | # | Diagram | Przypadki | Aktorzy |
@@ -80,7 +82,7 @@ Mapa całości pokazuje tylko aktorów i sześć obszarów, bez `include` i `ext
 | UC-02 | Wyszukaj salon | WF-12 | Klient |
 | UC-03 | Zarezerwuj wizytę | WF-01 | Klient, Bramka |
 | UC-04 | Odwołaj wizytę | WF-02 | Klient, Bramka |
-| UC-05 | Przełóż wizytę | WF-15 | Klient |
+| UC-05 | Przełóż wizytę | WF-15 | Klient, Bramka |
 | UC-06 | Zapisz się na listę oczekujących | WF-03 | przez `extend` z UC-03 |
 | UC-07 | Przyjmij ofertę terminu | WF-05 | Klient, Bramka |
 | UC-08 | Potwierdź wizytę | WF-06, WF-24 | Klient |
@@ -93,7 +95,7 @@ Mapa całości pokazuje tylko aktorów i sześć obszarów, bez `include` i `ext
 | UC-15 | Wyślij powiadomienie | wiele | Dostawca powiadomień |
 | UC-16 | Prowadź grafik | WF-10 | Pracownik, Właściciel |
 | UC-17 | Odwołaj wizytę jako salon | WF-14 | Pracownik, Właściciel, Bramka |
-| UC-18 | Oznacz przebieg wizyty | WF-11 | Pracownik |
+| UC-18 | Oznacz przebieg wizyty | WF-11, WF-31 | Pracownik |
 | UC-19 | Zarejestruj salon | WF-21 | Właściciel |
 | UC-20 | Ustal usługi i cennik | WF-09 | Właściciel |
 | UC-21 | Ustal zasady odwołań | WF-17 | Właściciel |
@@ -128,7 +130,9 @@ Mapa całości pokazuje tylko aktorów i sześć obszarów, bez `include` i `ext
 
 ## Rozdział 4: diagramy klas (`cdgen.py`)
 
-Stan na 02.12.2026. Tekst w `docs/04_diagram_klas.md`, decyzje w `docs/adr/`.
+Stan na 04.12.2026. Tekst w `docs/04_diagram_klas.md`, decyzje w `docs/adr/`.
+
+Od 04.12.2026 pakiety 1–3 nie znają klas z pakietów 4–6 (ADR-006). Relacje z klas usprawnień do podstawy rysujemy jako asocjacje skierowane (`nav=True`), a obserwatorów wizyty jako realizację `ObserwatorWizyty` (szara ramka `ref="diagram 3"`). Dodając relację, sprawdź kierunek: klasa podstawy nie może wskazywać klasy usprawnienia.
 
 | Plik | Diagram |
 |---|---|
@@ -149,7 +153,7 @@ Renderowanie: `for f in cd_*.py c4_*.py; do python3 $f; done`.
 - `d.cls(klucz, x, y, "Nazwa", attrs=[...], methods=[...])`: klasa, (x, y) to lewy górny róg; zwraca `(szerokość, wysokość)`. Opcje: `stereotype="interface" | "enumeration" | "datatype"`, `abstract=True` (nazwa kursywą), `improved=True` (szare tło), `ref="diagram 2"` (klasa opisana gdzie indziej, przerywana ramka). Metoda zaczynająca się od `_` jest statyczna (podkreślenie).
 - `d.measure(...)`: rozmiar klasy bez rysowania, do liczenia układu.
 - Koniec relacji to klucz albo `(klucz, bok, ułamek)`, np. `("Wizyta", "r", 0.3)`. Boki: `t`, `b`, `l`, `r`. Proste linie wychodzą, gdy oba końce mają tę samą współrzędną; liczymy ją z rozmiarów zwróconych przez `cls()`.
-- `d.assoc(a, b, "podpis", ma="1", mb="0..*", arrow="r")`, `d.comp(całość, część, ...)`, `d.aggr(...)`, `d.inherit(pochodna, bazowa)`, `d.realize(impl, interfejs)`, `d.dep(src, dst, "«use»")`. `via=[(x, y), ...]` dodaje punkty załamania, `at=1.5` stawia podpis na środku drugiego odcinka, `sa`/`sb` przenoszą krotność na drugą stronę linii.
+- `d.assoc(a, b, "podpis", ma="1", mb="0..*", arrow="r", nav=True)`: `nav=True` dodaje otwarty grot przy `b` (asocjacja skierowana, w legendzie `"nav"`); `d.comp(całość, część, ...)`, `d.aggr(...)`, `d.inherit(pochodna, bazowa)`, `d.realize(impl, interfejs)`, `d.dep(src, dst, "«use»")`. `via=[(x, y), ...]` dodaje punkty załamania, `at=1.5` stawia podpis na środku drugiego odcinka, `sa`/`sb` przenoszą krotność na drugą stronę linii.
 - `d.assoc_class(klucz, pts, end=...)`: przerywana linia klasy asocjacyjnej do środka asocjacji `pts`.
 - `d.package(...)`, `d.box(...)`, `d.flow(...)`, `d.frame(...)`: pakiety i elementy C4.
 

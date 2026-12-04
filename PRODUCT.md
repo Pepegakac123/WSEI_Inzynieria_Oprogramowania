@@ -20,7 +20,7 @@ Zwolnione to projekt (nie wdrożony produkt) marketplace'u rezerwacji wizyt u fr
 
 ## Positioning
 
-„Żaden termin nie przepada.” Zwolniony termin trafia po kolei do jednej osoby z listy oczekujących, a odwołujący po czasie dostaje kupon o wartości zadatku, jeśli ktoś przejmie termin. Do tego prowizja za nowego klienta najwyżej 30 zł z widocznym dowodem źródła i potwierdzona obecność przez skan kodu QR. Zespół nie twierdzi, że wymyślił kolejkę: nowe jest połączenie kolejki, potwierdzenia „Będę” i kuponu.
+„Żaden termin nie przepada.” Zwolniony termin trafia po kolei do jednej osoby z listy oczekujących, a odwołujący po czasie dostaje kupon o wartości zadatku, jeśli ktoś przejmie termin. Do tego prowizja za nowego klienta najwyżej 30 zł z widocznym dowodem źródła i potwierdzona obecność przez skan kodu QR. Teza spinająca: każde usprawnienie zastępuje jednostronną decyzję o pieniądzach dowodem zapisanym w systemie (przejęty termin, droga z wyszukiwarki, skan kodu). Zaliczka za projekt to wariant płatności w Szybkiej Zamianie, nie czwarte usprawnienie. Zespół nie twierdzi, że wymyślił kolejkę: nowe jest połączenie kolejki, potwierdzenia „Będę” i kuponu.
 
 ## Operating Context
 
@@ -40,9 +40,9 @@ Nazwa robocza **Zwolnione**, slogan „Żaden termin nie przepada”. Konwencja 
 ## Evidence on Hand
 
 - Analiza 509 opinii (App Store, Google Play, Trustpilot) i ok. 6 wątków z Reddita: `research/`, rozdział 1.
-- 30 WF, 32 reguły biznesowe, 14 NF z liczbami: `docs/02_wymagania.md`.
+- 31 WF, 33 reguły biznesowe, 14 NF z liczbami: `docs/02_wymagania.md`.
 - 30 przypadków użycia, mapa + 6 diagramów, 2 diagramy aktywności: `docs/diagramy/uc_*.png`, `ad_*.png`.
-- 37 klas i interfejsów, 12 enumów, 6 diagramów klas, C4 poziom 1–2, 5 ADR: `docs/diagramy/cd_*.png`, `c4_*.png`, `docs/adr/`.
+- 38 klas i interfejsów, 13 enumów, 6 diagramów klas bez cyklu zależności pakietów (Observer), C4 poziom 1–2, 6 ADR: `docs/diagramy/cd_*.png`, `c4_*.png`, `docs/adr/`.
 - Przykłady liczbowe: Kamil (30 zł zadatku → kupon), Ania (prowizja 30 zł zamiast 105–135 zł), Ola (tatuaż 200 + 100 zł).
 - Brak: prawdziwych użytkowników, wdrożenia, ekranów aplikacji. Stawki abonamentu i prowizji to założenia zespołu. Nie wolno pokazywać wymyślonych ekranów jako istniejącej aplikacji ani wymyślonych wyników badań.
 

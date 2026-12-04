@@ -1,6 +1,6 @@
 from cdgen import Diagram
 
-d = Diagram(2000, 930)
+d = Diagram(2000, 970)
 W, H = 470, 180
 
 d.package("P1", 120, 40, W, H, "1. Konta i role",
@@ -8,7 +8,7 @@ d.package("P1", 120, 40, W, H, "1. Konta i role",
 d.package("P2", 1300, 40, W, H, "2. Salon",
           "Salon, Usluga, ZasadyOdwolan\nGrafik, PrzedzialPracy\nKodQRSalonu*\nImportowanyKlient*")
 d.package("P3", 710, 320, W, H, "3. Rezerwacje i płatności",
-          "Wizyta, Platnosc, Zadatek\nOplataZaPrzygotowanie*\nBramkaPlatnosci, AdapterBramki")
+          "Wizyta, ObserwatorWizyty\nPlatnosc, Zadatek\nOplataZaPrzygotowanie*\nBramkaPlatnosci, AdapterBramki")
 d.package("P4", 120, 600, W, H, "4. Szybka Zamiana", 
           "ListaOczekujacych, WpisNaLiscie\nZwolnionyTermin, OfertaTerminu\nKupon", improved=True)
 d.package("P5", 710, 600, W, H, "5. Prowizja i abonament",
@@ -31,6 +31,8 @@ d.dep(("P6", "t", 0.25), ("P3", "r", 0.6), "«use»", via=[(1300 + W * 0.25, 320
 d.dep(("P6", "t", 0.75), ("P2", "b", 0.75), "«use»", ldx=36)
 
 d.note(120, 840, "* klasa wynikająca z usprawnienia w pakiecie, który poza tym należy do podstawy systemu."
-       "  Pełna lista zależności między pakietami jest w tabeli pod diagramem.", size=15)
-d.legend(120, 890, kinds=("dep",), extra=())
+       "  Pełna lista zależności jest w tabeli pod diagramem.", size=15)
+d.note(120, 868, "Zależności biegną tylko od usprawnień do podstawy: pakiety 1–3 nie znają klas z pakietów 4–6."
+       " Wizyta powiadamia je przez interfejs ObserwatorWizyty (wzorzec Observer).", size=15)
+d.legend(120, 925, kinds=("dep",), extra=())
 d.save_png("cd_0_pakiety.png")

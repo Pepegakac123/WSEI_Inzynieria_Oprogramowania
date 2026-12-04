@@ -19,11 +19,13 @@ rw, rh = d.cls("Rola", 800, 100, "Rola", abstract=True, attrs=[
     "+ dezaktywuj(): void",
 ])
 
-d.cls("Klient", 60, 440, "Klient", methods=[
-    "+ zarezerwuj(termin: Termin, kupon: Kupon [0..1]): Wizyta",
-    "+ zapiszNaListe(usluga: Usluga, okno: OknoCzasowe): WpisNaLiscie",
+d.cls("Klient", 60, 440, "Klient", attrs=[
+    "- zadatekObowiazkowyDo: Date [0..1]",
+], methods=[
+    "+ zarezerwuj(termin: Termin): Wizyta",
     "+ mojeWizyty(): Wizyta[]",
-    "+ aktywneKupony(salon: Salon): Kupon[]",
+    "+ wymagajZadatku(do: Date): void",
+    "+ minimalnyZadatek(cena: Kwota, dzis: Date): Kwota",
 ])
 d.cls("Pracownik", 680, 440, "Pracownik", attrs=[
     "- wyswietlanaNazwa: string",
@@ -34,7 +36,6 @@ d.cls("Wlasciciel", 1040, 440, "Wlasciciel", methods=[
     "+ zarejestrujSalon(dane: DaneSalonu): Salon",
     "+ zalozKontoPracownika(salon: Salon, telefon: string): Pracownik",
     "+ zaimportujKlientow(salon: Salon, telefony: string[]): int",
-    "+ podwazProwizje(p: Prowizja, wczesniejsza: Wizyta): ZgloszeniePodwazenia",
 ])
 d.cls("Administrator", 1660, 300, "Administrator", methods=[
     "+ nadajRole(u: Uzytkownik, r: Rola): void",

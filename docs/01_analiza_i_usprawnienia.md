@@ -102,7 +102,7 @@ W Booksy to salon oznacza nieobecność. Klienci piszą, że w ten sposób bloku
 
 ## 1.4. Co byśmy zrobili
 
-Budujemy własną aplikację do rezerwacji, podobną do Booksy. Roboczo nazywamy ją **Zwolnione** (punkt 1.7). Dodalibyśmy trzy usprawnienia:
+Budujemy własną aplikację do rezerwacji, podobną do Booksy. Roboczo nazywamy ją **Zwolnione** (punkt 1.7). Dodalibyśmy trzy usprawnienia. Zaliczka za projekt nie jest czwartym, tylko wariantem płatności w Szybkiej Zamianie:
 
 | Usprawnienie | Jaki problem rozwiązuje | Kierunek z zadania | Kogo dotyczy |
 |---|---|---|---|
@@ -265,7 +265,7 @@ Dziś jeden przycisk „nieobecny” decyduje o trzech rzeczach: czy zadatek prz
 
 **2. Kod QR w salonie**
 
-Każdy salon ma wydrukowany kod QR. Klient skanuje go w aplikacji po przyjściu. Skan jest ważny od 30 minut przed wizytą do jej końca i tylko w odległości do 200 m od salonu, więc zdjęcie kodu zrobione wcześniej nie pomoże w domu. Aplikacja sprawdza lokalizację tylko w chwili skanu i jej nie zapisuje.
+Każdy salon ma wydrukowany kod QR. Klient skanuje go w aplikacji po przyjściu. Skan jest ważny od 30 minut przed wizytą do 15 minut po jej rozpoczęciu i tylko w odległości do 200 m od salonu, więc zdjęcie kodu zrobione wcześniej nie pomoże w domu, a mocno spóźniony klient nie cofnie nim nieobecności. Aplikacja sprawdza lokalizację tylko w chwili skanu i jej nie zapisuje.
 
 Skan nie zależy od dobrej woli salonu, bo klient robi go sam. Nie jest też obowiązkowy: klient z rozładowanym telefonem normalnie skorzysta z usługi.
 
@@ -335,14 +335,16 @@ Klient może kliknąć „Będę” i mimo to nie przyjść. Pytanie 2 godziny p
 | 2. Wymagania | potwierdzanie wizyty, lista oczekujących z oknem czasowym, oferty z czasem zależnym od pory, kupon na kolejną wizytę, abonament, prowizja z limitem, dowód źródła klienta, podważenie prowizji, wyszukiwanie bez płatnej promocji, pytanie przed wizytą, kod QR, sprzeciw „Byłem”, licznik nieobecności, ocena wizyty |
 | 3.1 Przypadki użycia | „Potwierdź wizytę”, „Zapisz się na listę oczekujących”, „Przyjmij ofertę terminu”, „Odwołaj wizytę”, „Wykorzystaj kupon”, „Podważ prowizję”, „Zeskanuj kod QR”, „Zgłoś sprzeciw” |
 | 3.2 Diagram aktywności | rozgałęzienie: *czy ktoś czeka?* → oferta → *przyjął / minął czas?* → następna osoba / termin wraca do puli |
-| 4. Diagram klas | klasy `ListaOczekujacych`, `WpisNaLiscie`, `OfertaTerminu`, `PolitykaOdwolania`, `Platnosc`, `KuponNaWizyte`, `Abonament`, `Prowizja`, `DowodZrodla`, `KodQR`, `PotwierdzenieObecnosci`, `Sprzeciw`, `LicznikNieobecnosci` |
+| 4. Diagram klas | klasy `ListaOczekujacych`, `WpisNaLiscie`, `OfertaTerminu`, `ZasadyOdwolan`, `Platnosc`, `Kupon`, `Abonament`, `Prowizja`, `DowodProwizji`, `KodQRSalonu`, `PotwierdzenieObecnosci`, `Sprzeciw`, `LicznikNieobecnosci` |
 | 5. Ryzyka | dwie osoby akceptują w tej samej sekundzie, za dużo powiadomień, zapisywanie się „na zapas”, salony niechętne kuponom, przychody niepokrywające kosztów, omijanie prowizji przez oznaczanie nieobecności, skanowanie kodu bez wejścia do salonu, ukrywanie kodu przez salon |
-| 6. Wzorce | **Observer** (zwolnienie terminu uruchamia kolejkę), **State** (oferta i wizyta), **Strategy** (zasady odwołania, czas oferty, naliczanie prowizji) |
+| 6. Wzorce | **Observer** (zmiana stanu wizyty powiadamia kolejkę, prowizję i licznik nieobecności), **State** (oferta i wizyta), **Strategy** (zasady odwołania, czas oferty, naliczanie prowizji) |
 | 6.2 Testy | „oferta wygasła → aplikacja wysyła ją następnej osobie”; test błędu: „dwie osoby przyjmują ten sam termin” |
 
 ---
 
 ## 1.5. Dlaczego te usprawnienia
+
+**Wspólna myśl:** w Booksy o pieniądzach w sporze decyduje jednostronna decyzja: salon klika „nieobecny”, salon decyduje o zadatku, klient sam wskazuje, skąd przyszedł. Nasze usprawnienia zastępują taką decyzję dowodem zapisanym w systemie: przejęciem terminu (kupon), drogą klienta z wyszukiwarki (prowizja) i skanem kodu w salonie (obecność).
 
 1. **Odpowiadają na najczęstsze skargi:** prowizja to największa skarga salonów, a zadatki to największa skarga klientów. Salonom przeszkadza nie tylko jej wysokość, ale też brak dowodu, skąd przyszedł klient, dlatego rozwiązujemy obie sprawy. Kod QR odpowiada też na skargi na blokowanie opinii.
 2. **Pomagają obu stronom:** żadne nie opiera się na zabraniu pieniędzy jednej stronie, żeby dać je drugiej. Salon płaci mniej, a my nadal zarabiamy na klientach, których mu przyprowadzamy.

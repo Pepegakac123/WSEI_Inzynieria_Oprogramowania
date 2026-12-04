@@ -9,3 +9,4 @@ Diagram klas pokazuje, jak jest. ADR zapisuje, dlaczego tak jest. Jeden krótki 
 | [ADR-003](003-uslugi-wlasne-salonu.md) | Usługi należą do salonu, bez wspólnego katalogu | przyjęta | 4 |
 | [ADR-004](004-kwoty-w-groszach.md) | Kwoty w groszach jako liczba całkowita | przyjęta | 4 |
 | [ADR-005](005-kontenery-i-technologie.md) | Kontenery i technologie: TypeScript, PostgreSQL, kolejka zadań | przyjęta | 4 |
+| [ADR-006](006-zdarzenia-wizyty.md) | Wizyta powiadamia usprawnienia zdarzeniami (Observer) | przyjęta | 4 |
