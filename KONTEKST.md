@@ -71,5 +71,5 @@ TypeScript wszędzie. Aplikacja mobilna w React Native (klient), web w React (sa
 ## Co dalej
 
 - **Decyzja MVP (05.12):** dokumenty 1–4 opisują pełną wizję z 3 usprawnieniami. Szacujemy i planujemy **MVP = podstawa (pakiety 1–3) + Szybka Zamiana (pakiet 4)**. Prowizja z dowodem i Potwierdzona obecność to wersja 2. Rozdział 1 i `00_krotko` skrócone 05.12; rozdziały 2–4 bez zmian (już zwięzłe, spięte identyfikatorami).
-- **Rozdz. 5** (zajęcia 05.12): COCOMO II dla MVP, etapy z osobnym etapem Szybkiej Zamiany, Gantt w Mermaid, rejestr ryzyk w formacie przyczyna → zdarzenie → skutek.
+- **Rozdz. 5 gotowy:** MVP 6 / 10 / 17 KSLOC; parametry PREC L, FLEX H, RESL L, TEAM H, RELY H, CPLX H, APEX L, TOOL H; wynik realistyczny 47,7 osobomiesiąca (181,3 osobotygodnia), 12,6 miesiąca, 3,8 osoby; 8 etapów (etap 7 Szybka Zamiana) = 55 tygodni; ryzyka R-01 do R-06.
 - **Rozdz. 6** (19.12): min. 2 wzorce. Zapowiedziane w rozdz. 1–4: Observer (już w ADR-006), State (statusy wizyty i oferty), Strategy (zasady odwołań). Pseudokod. Piramida testów.

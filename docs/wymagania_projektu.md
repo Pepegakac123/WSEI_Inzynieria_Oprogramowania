@@ -86,6 +86,18 @@ Zewnętrzny przegląd usprawnień (Gemini, raport tylko lokalnie w `research/`) 
 
 Jak w rozdziale 3, model jest podzielony na kilka diagramów. Warto zapytać prowadzącego, czy podział mu odpowiada.
 
+## Zgodność rozdziału 5
+
+| Wymaganie z PDF-a i slajdu 59 | Gdzie to mamy | Stan |
+|---|---|---|
+| COCOMO II: parametry, wynik z kalkulatora, osobotygodnie, czas, zespół | punkt 5.4: 47,7 osobomiesiąca, 181,3 osobotygodnia, 12,6 miesiąca, 3,8 osoby, przedział 6–17 KSLOC | spełnione |
+| jedno zdanie uzasadnienia na parametr | punkt 5.4, tabela parametrów (8 parametrów, reszta Nominal) | spełnione |
+| etapy: nazwa, czas, produkty; usprawnienie jako osobny etap | punkt 5.5, etap 7 Szybka Zamiana | spełnione |
+| Gantt zgodny z szacowaniem | punkt 5.6: 55 tygodni = 12,6 miesiąca, ścieżka krytyczna | spełnione |
+| ryzyka: poziom, redukcja, przyczyna → zdarzenie → skutek, ryzyko usprawnienia | punkt 5.7: R-01 do R-06, w tym R-01 i R-02 dla usprawnienia, R-06 dla AI | spełnione |
+
+Szacujemy MVP (podstawa + Szybka Zamiana), a nie pełny zakres z rozdziałów 1–4 (punkt 5.1). Warto potwierdzić u prowadzącego, że to podejście mu odpowiada.
+
 ## Terminy
 
 | # | Rozdział | Zajęcia |
