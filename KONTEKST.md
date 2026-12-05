@@ -68,6 +68,25 @@ TypeScript wszędzie. Aplikacja mobilna w React Native (klient), web w React (sa
 - Po rozdziale: status w `README.md`, tabela zgodności w `docs/wymagania_projektu.md`, slajdy 16–17 prezentacji.
 - Commity: polskie opisy, bez wzmianki o Claude, push na `main`.
 
+## Gdzie jesteśmy (stan na 05.12.2026)
+
+| Rozdział | Status |
+|---|---|
+| 1. Analiza i usprawnienia | ✅ gotowy, skrócony 05.12 |
+| 2. Wymagania | ✅ gotowy |
+| 3. Przypadki użycia i aktywność | ✅ gotowy |
+| 4. Diagram klas | ✅ gotowy |
+| 5. Harmonogram i ryzyka | ✅ napisany, do sprawdzenia (lista niżej) |
+| 6. Wzorce i testy | ⏳ zajęcia 19.12 |
+| 7. Prezentacja | ⏳ slajdy 16–17 czekają na rozdziały 5 i 6 |
+
+**Otwarte zadania:**
+1. Wpisać parametry z punktu 5.4 do kalkulatora softwarecost.org/tools/COCOMO i porównać wynik (oczekiwane: 47,7 PM, 12,6 mies. dla 10 000 SLOC).
+2. Sprawdzić na GitHubie, czy wykres Gantta (Mermaid, punkt 5.6) się renderuje.
+3. Zapytać prowadzącego, czy szacowanie samego MVP mu odpowiada (oraz czy podział diagramów z rozdz. 3 i 4 jest OK).
+4. Uzupełnić slajdy 16–17 prezentacji o wynik rozdziału 5.
+5. Rozdział 6 na 19.12.
+
 ## Co dalej
 
 - **Decyzja MVP (05.12):** dokumenty 1–4 opisują pełną wizję z 3 usprawnieniami. Szacujemy i planujemy **MVP = podstawa (pakiety 1–3) + Szybka Zamiana (pakiet 4)**. Prowizja z dowodem i Potwierdzona obecność to wersja 2. Rozdział 1 i `00_krotko` skrócone 05.12; rozdziały 2–4 bez zmian (już zwięzłe, spięte identyfikatorami).
