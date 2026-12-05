@@ -1,0 +1,75 @@
+# Kontekst projektu w pigułce
+
+> Stan na 05.12.2026, po rozdziałach 1–4. Plik roboczy: wystarczy go przeczytać, żeby pisać rozdziały 5 i 6 bez czytania 2000 linii dokumentu.
+
+## Projekt
+
+- Przedmiot: Inżynieria Oprogramowania, WSEI 2026/27. **Zespół: 2 osoby.** Oddanie całości i prezentacja (10–12 min): 16.01.2027.
+- Produkt: **Zwolnione**, slogan „Żaden termin nie przepada”. Marketplace rezerwacji wizyt (fryzjer, barber, kosmetyczka, fizjo, groomer, tatuaż), wzorzec: Booksy. Tylko Polska.
+- **Wspólna myśl:** o pieniądzach w sporze decyduje to, co zapisał system (przejęty termin → kupon, droga z wyszukiwarki → prowizja, skan QR → obecność), a nie jedno kliknięcie jednej strony.
+
+## Trzy usprawnienia
+
+| Usprawnienie | Jak działa w jednym zdaniu | Kluczowe liczby |
+|---|---|---|
+| **Szybka Zamiana** (główne) | „Będę” dzień przed wizytą; zwolniony termin dostaje po kolei jedna osoba z listy oczekujących; jeśli ktoś przejmie termin po późnym odwołaniu, odwołujący dostaje kupon o wartości zadatku | wyłączność 15 min (>6 h do wizyty), 5 min (2–6 h), <2 h: wszyscy naraz; cisza nocna 22–7; kupon ważny 3 mies.; max 3 wpisy na klienta |
+| wariant: Zaliczka za projekt | płatność z góry = opłata za przygotowanie (zostaje u salonu) + zadatek za termin (może stać się kuponem) | tylko usługi z pracą przed wizytą, np. tatuaż |
+| **Prowizja z limitem i dowodem** | prowizja tylko za nowego klienta z naszej wyszukiwarki, z zapisanym dowodem drogi; salon może ją podważyć | 10% ceny, min 5 zł, max 30 zł; abonament 119 zł + 25 zł/pracownik; podważenie do 30 dni |
+| **Potwierdzona obecność** | pytanie 2 h przed, skan QR w salonie wygrywa z „nieobecny”, sprzeciw „Byłem”, licznik nieobecności | skan od −30 do +15 min, do 200 m; 2 nieobecności/6 mies. → zadatek 20% przez 3 mies. |
+
+## Co pomijamy (rozdz. 1.6)
+
+Szczegóły płatności (bramka zewnętrzna: tylko „pobierz/zwróć”), faktury, POS/magazyn/raporty, marketing i lojalność, social media, moderacja opinii, wiele krajów, szczegóły prawne.
+
+## Rozmiar systemu (ważne do COCOMO)
+
+| Element | Liczba | Gdzie |
+|---|---|---|
+| Aktorzy | 6: Klient, Pracownik, Właściciel, Administrator, Bramka płatności, Dostawca powiadomień | rozdz. 2 i 3 |
+| Wymagania funkcjonalne | WF-01 … WF-31 | rozdz. 2.1 |
+| Reguły biznesowe | RB-01 … RB-33 | rozdz. 2.1 |
+| Wymagania niefunkcjonalne | NF-01 … NF-14 | rozdz. 2.2 |
+| Przypadki użycia | UC-01 … UC-30, 6 diagramów + mapa | rozdz. 3 |
+| Diagramy aktywności | 3.2a rezerwacja, 3.2b odwołanie + Szybka Zamiana | rozdz. 3 |
+| Klasy | 38 klas i interfejsów, 13 enumów, 6 pakietów | rozdz. 4 |
+| Decyzje architektoniczne | ADR-001 … ADR-006 | `docs/adr` |
+
+**Pakiety (= naturalne moduły i etapy):**
+1. Konta i role · 2. Salon · 3. Rezerwacje i płatności. To **podstawa**, która nie zna usprawnień.
+4. Szybka Zamiana · 5. Prowizja i abonament · 6. Potwierdzona obecność. To **usprawnienia**, które podpinają się przez Observer (`ObserwatorWizyty`, ADR-006).
+
+**UC wg obszarów:**
+- konto i wyszukiwanie: UC-01, 02, 13
+- rezerwacja: UC-03, 09
+- odwołanie i przełożenie: UC-04, 05, 17
+- Szybka Zamiana: UC-06, 07, 08, 14
+- powiadomienia: UC-15
+- grafik i praca salonu: UC-16, 18
+- uruchomienie salonu: UC-19–24
+- obecność i ocena: UC-10, 11, 12
+- rozliczenia i admin: UC-25–30
+
+## Technologia (ADR-005)
+
+TypeScript wszędzie. Aplikacja mobilna w React Native (klient), web w React (salon i admin), API i **worker** w Node.js, baza PostgreSQL (blokada wiersza daje NF-03), kolejka Redis + BullMQ (oferty, wygaszanie, przypomnienia, cisza nocna, abonament). Bramka płatności i SMS/push są zewnętrzne, za interfejsami.
+
+## WNF, które generują pracę w harmonogramie
+
+- **Wydajność i obciążenie:** NF-01 (wolne terminy <500 ms p95), NF-02 (oferta <60 s), NF-11 (1000 użytkowników), NF-14 (skan QR <2 s). Potrzebny test obciążeniowy.
+- **Współbieżność:** NF-03 (0 podwójnych rezerwacji przy 100 równoczesnych próbach), NF-04 (wygaśnięcie oferty ≤30 s). Potrzebny test współbieżności.
+- **Dane i RODO:** NF-08 (0 zapisanych kart), NF-10 (usunięcie danych ≤30 dni), NF-13 (0 zapisanych lokalizacji). Potrzebny przegląd bezpieczeństwa.
+- **Pieniądze:** NF-06 (kupony 100% zgodne z bramką), NF-09 (100% prowizji z dowodem).
+- **Jakość:** NF-12 (80% pokrycia testami dla rezerwacji i rozliczeń).
+
+## Konwencje pisania
+
+- Po polsku, prostym językiem, z przykładami. **Rozdziały 5 i 6 piszemy zwięźle**: tabele zamiast opisów, bez szczegółów na poziomie rozdziału 2.
+- Usprawnienie musi być widoczne w każdym rozdziale (w rozdz. 5: osobny etap + ryzyko).
+- Po rozdziale: status w `README.md`, tabela zgodności w `docs/wymagania_projektu.md`, slajdy 16–17 prezentacji.
+- Commity: polskie opisy, bez wzmianki o Claude, push na `main`.
+
+## Co dalej
+
+- **Decyzja MVP (05.12):** dokumenty 1–4 opisują pełną wizję z 3 usprawnieniami. Szacujemy i planujemy **MVP = podstawa (pakiety 1–3) + Szybka Zamiana (pakiet 4)**. Prowizja z dowodem i Potwierdzona obecność to wersja 2. Rozdział 1 i `00_krotko` skrócone 05.12; rozdziały 2–4 bez zmian (już zwięzłe, spięte identyfikatorami).
+- **Rozdz. 5** (zajęcia 05.12): COCOMO II dla MVP, etapy z osobnym etapem Szybkiej Zamiany, Gantt w Mermaid, rejestr ryzyk w formacie przyczyna → zdarzenie → skutek.
+- **Rozdz. 6** (19.12): min. 2 wzorce. Zapowiedziane w rozdz. 1–4: Observer (już w ADR-006), State (statusy wizyty i oferty), Strategy (zasady odwołań). Pseudokod. Piramida testów.
