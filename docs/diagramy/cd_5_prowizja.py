@@ -15,15 +15,13 @@ aw, ah = d.cls("Abonament", 420, 60, "Abonament", attrs=[
     "+ czyAktywny(dzis: Date): boolean",
     "+ poZmianie(w: Wizyta, z: ZdarzenieWizyty): void",
 ])
-d.cls("Obserwator", 60, 300, "ObserwatorWizyty", ref="diagram 3", stereotype="interface")
+d.cls("Obserwator", 60, 245, "ObserwatorWizyty", ref="diagram 3", stereotype="interface")
 kw, kh = d.cls("Konfig", 1150, 60, "KonfiguracjaSystemu", attrs=[
     "- abonamentNetto: Kwota",
     "- zaPracownikaNetto: Kwota",
     "- prowizjaProcent: int",
     "- prowizjaMin: Kwota",
     "- prowizjaMax: Kwota",
-    "- ciszaNocnaOd: Time",
-    "- ciszaNocnaDo: Time",
 ], methods=[
     "+ zmien(zmiany: ZmianaKonfiguracji): void",
 ])
@@ -39,7 +37,6 @@ mw_, mh = d.cls("Oplata", 420, 470, "OplataMiesieczna", attrs=[
 d.cls("Platnosc", 60, 520, "Platnosc", ref="diagram 3", min_w=130)
 pw, ph = d.cls("Prowizja", 980, 430, "Prowizja", improved=True, attrs=[
     "- kwota: Kwota",
-    "- naliczono: DateTime",
     "- status: StatusProwizji",
 ], methods=[
     "_+ oblicz(cena: Kwota, k: KonfiguracjaSystemu): Kwota",
@@ -69,7 +66,6 @@ gw, gh = d.cls("Zgloszenie", 1610, 820, "ZgloszeniePodwazenia", improved=True, a
     "- uzasadnienie: string",
     "- dowodZewnetrzny: Plik [0..1]",
     "- status: StatusZgloszenia",
-    "- powodDecyzji: string [0..1]",
 ], methods=[
     "+ uznaj(): void",
     "+ odrzuc(powod: string): void",

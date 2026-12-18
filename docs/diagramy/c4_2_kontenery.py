@@ -1,24 +1,26 @@
-from cdgen import Diagram, IMPROVED_FILL
+from cdgen import Diagram
+
+CONTAINER = "#dcf3f1"
 
 d = Diagram(2000, 1160)
-PERSON = "#eef0f3"
+PERSON = "#ffffff"
 d.box("Klient", 160, 60, 330, 100, "Klient", "osoba", fill=PERSON, person=True, rx=18)
 d.box("Salon", 800, 60, 330, 100, "Personel salonu", "osoba", fill=PERSON, person=True, rx=18)
 d.box("Admin", 1180, 60, 330, 100, "Administrator", "osoba", fill=PERSON, person=True, rx=18)
 
 d.frame(100, 220, 1440, 880, "Zwolnione [system]")
 d.box("Mobile", 160, 270, 380, 150, "Aplikacja mobilna", "React Native, TypeScript",
-      "rezerwacje, oferty z kolejki,\nskan kodu QR", fill=IMPROVED_FILL)
+      "rezerwacje, oferty z kolejki,\nskan kodu QR", fill=CONTAINER)
 d.box("Web", 940, 270, 380, 150, "Aplikacja web", "React, TypeScript",
-      "panel salonu\ni panel administratora", fill=IMPROVED_FILL)
+      "panel salonu\ni panel administratora", fill=CONTAINER)
 d.box("API", 560, 520, 400, 150, "API", "Node.js, TypeScript, REST",
-      "reguły biznesowe, model klas\nz rozdziału 4", fill=IMPROVED_FILL)
+      "reguły biznesowe, model klas\nz rozdziału 4", fill=CONTAINER)
 d.box("DB", 160, 790, 360, 150, "Baza danych", "PostgreSQL", "wizyty, kolejka, kupony,\nprowizje z dowodem",
-      fill=IMPROVED_FILL)
+      fill=CONTAINER)
 d.box("Queue", 600, 790, 320, 150, "Kolejka zadań", "Redis, BullMQ", "zadania z terminem:\nwygaśnięcie oferty, przypomnienia",
-      fill=IMPROVED_FILL)
+      fill=CONTAINER)
 d.box("Worker", 1010, 790, 380, 150, "Worker", "Node.js, TypeScript",
-      "oferty, przypomnienia 24 h i 2 h,\nabonamenty, cisza nocna", fill=IMPROVED_FILL)
+      "oferty, przypomnienia 24 h i 2 h,\nabonamenty, cisza nocna", fill=CONTAINER)
 
 d.box("Bramka", 1640, 520, 320, 150, "Bramka płatności", "system zewnętrzny", dashed=True)
 d.box("Dostawca", 1640, 790, 320, 150, "Dostawca powiadomień", "system zewnętrzny", dashed=True)

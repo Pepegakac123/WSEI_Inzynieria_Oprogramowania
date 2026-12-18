@@ -3,7 +3,7 @@ from ucgen import Diagram
 d = Diagram(1700, 770)
 d.boundary(200, 30, 1090, 640, "Zwolnione: rezerwacja")
 
-C1, C2 = 440, 1010
+C1, C2 = 420, 1030
 d.usecase("UC02", C1, 140, "UC-02", "Wyszukaj salon")
 d.usecase("UC03", C1, 320, "UC-03", "Zarezerwuj wizytę")
 d.usecase("UC07", C1, 590, "UC-07", "Przyjmij ofertę terminu", improved=True)
@@ -22,8 +22,8 @@ d.assoc("UC15", "Dostawca")
 d.assoc("UC03", "Bramka", via=[(1250, 370), (1500, 370)])
 d.assoc("UC07", "Bramka", via=[(1250, 590), (1500, 590)])
 
-d.dep("UC09", "UC03", "extend", "tylko gdy klient ma ważny kupon", label_at=0.45)
-d.dep("UC06", "UC03", "extend", "tylko gdy brak wolnych terminów", label_at=0.55)
+d.dep("UC09", "UC03", "extend", "gdy klient ma ważny kupon", label_at=0.45)
+d.dep("UC06", "UC03", "extend", "gdy brak wolnych terminów", label_at=0.55)
 d.dep("UC03", "UC15", "include", label_at=0.55)
 d.dep("UC07", "UC15", "include", label_at=0.5)
 

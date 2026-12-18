@@ -6,6 +6,7 @@ podajemy sami (tor + wysokość), a linie prowadzimy przez punkty pośrednie.
 import math
 from xml.sax.saxutils import escape
 
+from styl import ACCENT
 from ucgen import INK, MUTED, IMPROVED_FILL, Diagram, text_width
 
 
@@ -28,10 +29,10 @@ class Activity(Diagram):
             x = left + i * lane_w
             self.parts.append(
                 f'<rect x="{x}" y="{y0}" width="{lane_w}" height="{body_h}" fill="none" '
-                f'stroke="{INK}" stroke-width="1.6"/>'
-                f'<rect x="{x}" y="{y0}" width="{lane_w}" height="{header}" fill="#f2f2f4" '
-                f'stroke="{INK}" stroke-width="1.6"/>'
-                f'<text x="{x + lane_w / 2}" y="{y0 + 36}" text-anchor="middle" font-size="19" '
+                f'stroke="#799aa4" stroke-width="1.5"/>'
+                f'<rect x="{x}" y="{y0}" width="{lane_w}" height="{header}" fill="#dcf3f1" '
+                f'stroke="#799aa4" stroke-width="1.5"/>'
+                f'<text x="{x + lane_w / 2}" y="{y0 + 36}" text-anchor="middle" font-size="22" '
                 f'font-weight="bold" fill="{INK}">{escape(name)}</text>')
         self.body_bottom = y0 + body_h
 
@@ -54,7 +55,7 @@ class Activity(Diagram):
             self.note(x, y + 42, label, size=15)
         self.nodes[key] = ("circle", x, y, 17, 17)
 
-    def action(self, key, lane, y, text, dx=0, improved=False, size=17, w=None):
+    def action(self, key, lane, y, text, dx=0, improved=False, size=19, w=None):
         x = self.lx(lane, dx)
         lines = text.split("\n")
         tw = max(text_width(l, size) for l in lines)
@@ -88,7 +89,7 @@ class Activity(Diagram):
             ty = y - b - 10 - (len(lines) - 1) * 19 if side == "top" else y - 16 - (len(lines) - 1) * 9
             for i, l in enumerate(lines):
                 self.parts.append(f'<text x="{tx}" y="{ty + i * 19:.1f}" text-anchor="{anchor}" '
-                                  f'font-size="15" font-style="italic" fill="{MUTED}">'
+                                  f'font-size="17" font-style="italic" fill="{MUTED}">'
                                   f'{escape(l)}</text>')
         self.nodes[key] = ("diamond", x, y, a, b)
 
@@ -114,15 +115,17 @@ class Activity(Diagram):
         początku stoi warunek; gdx/gdy przesuwają etykietę.
         """
         pts = self._path(src, dst, via)
-        out = [f'<path d="{self._d(pts, radius=18)}" fill="none" stroke="{INK}" '
-               f'stroke-width="2"/>']
+        secondary = (guard or "").startswith(("[nie", "[odrzuca")) or src in {"lista", "pula", "rez"}
+        color = MUTED if secondary else ACCENT
+        out = [f'<path d="{self._d(pts, radius=18)}" fill="none" stroke="{color}" '
+               f'stroke-width="{2 if secondary else 3.5}"/>']
         (x1, y1), (x2, y2) = pts[-2], pts[-1]
         ang = math.atan2(y2 - y1, x2 - x1)
         L, s = 14, 0.42
         out.append(f'<polygon points="{x2},{y2} '
                    f'{x2 - L * math.cos(ang + s):.1f},{y2 - L * math.sin(ang + s):.1f} '
                    f'{x2 - L * math.cos(ang - s):.1f},{y2 - L * math.sin(ang - s):.1f}" '
-                   f'fill="{INK}"/>')
+                   f'fill="{color}"/>')
         if guard:
             (ax, ay) = pts[guard_at]
             gx, gy = ax + gdx, ay + gdy
@@ -149,7 +152,7 @@ class Activity(Diagram):
                      f'stroke-width="2"/><circle cx="{cx + 10}" cy="{y}" r="5.5" fill="{INK}"/>')
         cx = label("koniec", cx + 28)
         items.append(f'<polygon points="{cx + 12},{y - 12} {cx + 24},{y} {cx + 12},{y + 12} '
-                     f'{cx},{y}" fill="#fff" stroke="{INK}" stroke-width="1.6"/>')
+                     f'{cx},{y}" fill="#fff" stroke="#799aa4" stroke-width="1.5"/>')
         cx = label("decyzja, warunki w [ ]", cx + 32)
         if improved:
             items.append(f'<rect x="{cx}" y="{y - 11}" width="40" height="22" rx="8" '

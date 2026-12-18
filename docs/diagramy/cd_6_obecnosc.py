@@ -33,7 +33,6 @@ sw, sh = d.cls("Sprzeciw", 560, 760, "Sprzeciw", improved=True, attrs=[
 ow, oh = d.cls("Ocena", 1100, 760, "Ocena", attrs=[
     "- gwiazdki: int",
     "- komentarz: string",
-    "- wystawiono: DateTime",
 ], methods=[
     "_+ wystaw(w: Wizyta, gwiazdki: int, komentarz: string): Ocena",
 ])

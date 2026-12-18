@@ -119,5 +119,5 @@ Wybrany kierunek: każdy slajd to arkusz dokumentacji technicznej. Kontrakt kier
 ### Jak powstanie
 
 1. HTML/CSS: jeden plik `docs/prezentacja/index.html`, slajd 1920×1080 na stronę, czcionki dołączone lokalnie, bez internetu.
-2. Wycinki diagramów (`img/`) przez `magick -crop` z PNG w `docs/diagramy/`: `ad2_petla` 2000x1450+730+1480, `cd4_oferta` 1500x1350+70+820 z zamalowanymi etykietami spoza wycinka, `uc2_odwolanie` 3260x1420+100+40, `cd0_pakiety` 3330x1520+230+60. Po zmianie diagramu wyciąć ponownie i sprawdzić chmurki (pozycje w % w `index.html`).
+2. W katalogu `docs/diagramy/` po wygenerowaniu PNG uruchom `uv run --with pillow python slajdy.py`. Skrypt zapisuje w `../prezentacja/img/` pętlę kolejki, pakiety, klasę asocjacyjną, widok UC bez legendy oraz kopie mapy i kontenerów. Pliki mają nazwy z `index.html`. Po zmianie geometrii sprawdź pozycje `.ball` i `.rev` w procentach.
 3. Eksport do `docs/prezentacja/Zwolnione.pdf` przez Chromium (Playwright), sprawdzenie każdej strony na zrzutach.

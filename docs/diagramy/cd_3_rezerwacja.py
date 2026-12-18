@@ -8,15 +8,12 @@ d.cls("Usluga", 1200, 142, "Usluga", ref="diagram 2")
 d.cls("Zasady", 1200, 222, "ZasadyOdwolan", ref="diagram 2")
 
 vw, vh = d.cls("Wizyta", 520, 120, "Wizyta", attrs=[
-    "- id: UUID",
     "- poczatek: DateTime",
     "- koniec: DateTime",
     "- status: StatusWizyty",
-    "- cenaPrzyRezerwacji: Kwota",
     "- wymaganyZadatek: Kwota",
     "- oplataZaPrzygotowanie: Kwota",
     "- darmoweOdwolanieDo: DateTime",
-    "- liczbaPrzelozen: int",
     "- obecnoscPotwierdzona: boolean",
 ], methods=[
     "+ potwierdz(): void",
@@ -24,11 +21,8 @@ vw, vh = d.cls("Wizyta", 520, 120, "Wizyta", attrs=[
     "+ odwolajPrzezKlienta(chwila: DateTime): SkutekOdwolania",
     "+ odwolajPrzezSalon(powod: string): void",
     "+ przeloz(nowy: Termin, chwila: DateTime): SkutekOdwolania",
-    "+ oznaczOdbyta(): void",
     "+ oznaczNieobecnosc(): void",
     "+ potwierdzObecnosc(): void",
-    "+ zamknijJesliNieoznaczona(teraz: DateTime): void",
-    "+ kolidujeZ(inna: Wizyta): boolean",
     "- powiadom(z: ZdarzenieWizyty): void",
 ])
 ow_, oh_ = d.cls("Obserwator", 560, 700, "ObserwatorWizyty", stereotype="interface", methods=[
@@ -72,7 +66,7 @@ d.cls("StatusWizyty", 60, 800, "StatusWizyty", stereotype="enumeration", attrs=[
     "ZAREZERWOWANA", "POTWIERDZONA", "NIEPOTWIERDZONA", "ODBYTA", "NIEOBECNOSC",
     "ODWOLANA_PRZEZ_KLIENTA", "ODWOLANA_PRZEZ_SALON",
 ])
-d.cls("Skutek", 390, 800, "SkutekOdwolania", stereotype="enumeration", attrs=[
+d.cls("Skutek", 390, 860, "SkutekOdwolania", stereotype="enumeration", attrs=[
     "ZWROT_ZADATKU", "KUPON_GDY_TERMIN_PRZEJETY", "ZADATEK_DLA_SALONU",
 ])
 d.cls("StatusPlatnosci", 700, 900, "StatusPlatnosci", stereotype="enumeration", attrs=[

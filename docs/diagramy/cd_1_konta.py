@@ -1,12 +1,11 @@
 from cdgen import Diagram
 
-d = Diagram(2000, 960)
+d = Diagram(2040, 960)
 
 uw, uh = d.cls("Uzytkownik", 60, 70, "Uzytkownik", attrs=[
     "- id: UUID",
     "- imie: string",
     "- telefon: string",
-    "- utworzono: DateTime",
 ], methods=[
     "+ dodajRole(rola: Rola): void",
     "+ odbierzRole(rola: Rola): void",
@@ -16,14 +15,12 @@ rw, rh = d.cls("Rola", 800, 100, "Rola", abstract=True, attrs=[
     "# aktywnaOd: DateTime",
     "# aktywna: boolean",
 ], methods=[
-    "+ dezaktywuj(): void",
 ])
 
 d.cls("Klient", 60, 440, "Klient", attrs=[
     "- zadatekObowiazkowyDo: Date [0..1]",
 ], methods=[
     "+ zarezerwuj(termin: Termin): Wizyta",
-    "+ mojeWizyty(): Wizyta[]",
     "+ wymagajZadatku(do: Date): void",
     "+ minimalnyZadatek(cena: Kwota, dzis: Date): Kwota",
 ])

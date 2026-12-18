@@ -6,18 +6,13 @@ d.cls("Wlasciciel", 60, 110, "Wlasciciel", ref="diagram 1")
 sw, sh = d.cls("Salon", 520, 60, "Salon", attrs=[
     "- id: UUID",
     "- nazwa: string",
-    "- adres: Adres",
     "- nip: string",
-    "- polozenie: Wspolrzedne",
     "- status: StatusSalonu",
-    "- powodOdrzucenia: string [0..1]",
     "- oplaconyDo: Date [0..1]",
 ], methods=[
     "+ zatwierdz(): void",
     "+ odrzuc(powod: string): void",
-    "+ poprawZgloszenie(dane: DaneSalonu): void",
     "+ czyWidoczny(dzis: Date): boolean",
-    "+ ustawOplaconyDo(data: Date): void",
     "+ dodajUsluge(nazwa: string, cena: Kwota, minuty: int): Usluga",
     "+ wolneTerminy(usluga: Usluga, od: Date, dni: int): Termin[]",
     "+ czyKlientZnany(telefon: string, przed: DateTime): boolean",
@@ -37,7 +32,6 @@ d.cls("KodQR", 1300, 255, "KodQRSalonu", improved=True, attrs=[
 ], methods=[
     "+ generujNowy(): void",
     "+ pasuje(token: string): boolean",
-    "+ plikDoDruku(): Plik",
 ])
 d.cls("Import", 1300, 580, "ImportowanyKlient", improved=True, attrs=[
     "- telefon: string",
@@ -52,7 +46,6 @@ uw, uh = d.cls("Usluga", 1300, 800, "Usluga", attrs=[
     "- aktywna: boolean",
 ], methods=[
     "+ zmienCene(cena: Kwota): void",
-    "+ zmienCzasTrwania(minuty: int): void",
 ])
 pw, ph = d.cls("Pracownik", 680, 840, "Pracownik", ref="diagram 1", min_w=150)
 gw, gh = d.cls("Grafik", 60, 590, "Grafik", methods=[

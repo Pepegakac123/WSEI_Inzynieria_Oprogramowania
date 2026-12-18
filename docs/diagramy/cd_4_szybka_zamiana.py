@@ -10,10 +10,8 @@ kw, kh = d.cls("Kupon", 520, 60, "Kupon", improved=True, attrs=[
     "- status: StatusKuponu",
 ], methods=[
     "_+ zZadatku(z: Zadatek, wazneDo: Date): Kupon",
-    "_+ aktywneDla(k: Klient, s: Salon): Kupon[]",
     "+ czyWazny(salon: Salon, dzis: Date): boolean",
     "+ wykorzystaj(wizyta: Wizyta): void",
-    "+ przywroc(): void",
 ])
 d.cls("Salon", 1500, 140, "Salon", ref="diagram 2")
 zw, zh = d.measure("Zadatek", ref="diagram 3")
@@ -29,9 +27,7 @@ ww, wh = d.cls("Wpis", 60, 420, "WpisNaLiscie", improved=True, attrs=[
     "- gotowyDoPrzejecia: boolean",
 ], methods=[
     "+ pasujeDo(termin: ZwolnionyTermin): boolean",
-    "+ oznaczGotowy(): void",
     "+ zanotujZignorowanie(): void",
-    "+ wylacz(): void",
 ])
 lw, lh = d.cls("Lista", 1300, 420, "ListaOczekujacych", improved=True, methods=[
     "+ zapisz(klient: Klient, usluga: Usluga,",
@@ -39,11 +35,9 @@ lw, lh = d.cls("Lista", 1300, 420, "ListaOczekujacych", improved=True, methods=[
     "+ aktywneWpisy(klient: Klient): int",
     "+ kolejnyPasujacy(termin: ZwolnionyTermin):",
     "      WpisNaLiscie [0..1]",
-    "+ wszyscyPasujacy(termin: ZwolnionyTermin):",
-    "      WpisNaLiscie[]",
     "+ poZmianie(w: Wizyta, z: ZdarzenieWizyty): void",
 ])
-d.cls("Obserwator", 1040, 330, "ObserwatorWizyty", ref="diagram 3", stereotype="interface")
+d.cls("Obserwator", 1040, 375, "ObserwatorWizyty", ref="diagram 3", stereotype="interface")
 
 tw, th = d.cls("Zwolniony", 60, 800, "ZwolnionyTermin", improved=True, attrs=[
     "- pracownik: Pracownik",
@@ -56,7 +50,6 @@ tw, th = d.cls("Zwolniony", 60, 800, "ZwolnionyTermin", improved=True, attrs=[
     "+ przejmij(wpis: WpisNaLiscie): Wizyta",
     "+ wrocDoPuli(): void",
     "+ zarejestrujWizyte(w: Wizyta): void",
-    "+ czyPrzejetyWPolowie(): boolean",
 ])
 ow, oh = d.cls("Oferta", 600, 610, "OfertaTerminu", improved=True, attrs=[
     "- wyslano: DateTime",
@@ -70,7 +63,7 @@ ow, oh = d.cls("Oferta", 600, 610, "OfertaTerminu", improved=True, attrs=[
 ])
 vw, vh = d.cls("Wizyta", 1300, 870, "Wizyta", ref="diagram 3", min_w=160)
 
-d.cls("StatusKuponu", 915, 225, "StatusKuponu", stereotype="enumeration", attrs=[
+d.cls("StatusKuponu", 950, 195, "StatusKuponu", stereotype="enumeration", attrs=[
     "OCZEKUJACY", "AKTYWNY", "WYKORZYSTANY", "WYGASLY",
 ])
 d.cls("StatusOferty", 1300, 650, "StatusOferty", stereotype="enumeration", attrs=[

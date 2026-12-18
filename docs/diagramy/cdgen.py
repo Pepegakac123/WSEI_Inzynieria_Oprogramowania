@@ -9,7 +9,6 @@ np. ("Wizyta", "t", 0.3) = punkt na górnej krawędzi, 30% od lewej.
 Boki: t (góra), b (dół), l (lewo), r (prawo).
 """
 import math
-import subprocess
 from xml.sax.saxutils import escape
 
 from PIL import ImageFont
@@ -21,13 +20,11 @@ FONTS = {
     (True, True): "/usr/share/fonts/noto/NotoSans-BoldItalic.ttf",
 }
 FAMILY = "Noto Sans"
-INK = "#1d1d1f"
-MUTED = "#55555a"
-IMPROVED_FILL = "#e4e4e7"
-REF_FILL = "#f6f6f7"
+from styl import render, INK, MUTED, ACCENT, IMPROVED_FILL
+REF_FILL = "#fff"
 
-NAME_SIZE = 18
-MEMBER_SIZE = 15
+NAME_SIZE = 20
+MEMBER_SIZE = 16
 LINE_H = 21
 PAD_X = 12
 
@@ -71,9 +68,9 @@ class Diagram:
         head = []
         if stereotype:
             head.append((f"«{stereotype}»", MEMBER_SIZE, False, False, MUTED))
-        head.append((name, NAME_SIZE, True, abstract, INK))
+        head.append((name, NAME_SIZE, True, abstract, ACCENT))
         if ref:
-            head.append((ref, 13, False, True, MUTED))
+            head.append((ref, 15, False, True, MUTED))
         widths = [text_width(t, s, b, i) for t, s, b, i, _ in head]
         widths += [text_width(m, MEMBER_SIZE) for m in attrs + methods]
         w = max(widths + [min_w]) + 2 * PAD_X
@@ -123,11 +120,11 @@ class Diagram:
         dash = ' stroke-dasharray="9 6"' if dashed else ""
         out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}" '
                f'stroke="{INK}" stroke-width="2"{dash}/>']
-        lines = [(title, 19, True, INK)]
+        lines = [(title, 22, True, ACCENT)]
         if kind:
-            lines.append((f"[{kind}]", 14, False, MUTED))
+            lines.append((f"[{kind}]", 16, False, MUTED))
         if desc:
-            lines += [(l, 15, False, INK) for l in desc.split("\n")]
+            lines += [(l, 17, False, INK) for l in desc.split("\n")]
         total = sum(s * 1.35 for _, s, *_ in lines)
         cy = y + h / 2 - total / 2
         if person:
@@ -143,14 +140,14 @@ class Diagram:
     def package(self, key, x, y, w, h, name, items, improved=False):
         """Pakiet UML (zakładka w lewym górnym rogu) z listą klas."""
         fill = IMPROVED_FILL if improved else "#fff"
-        tab_w = max(text_width(name, 17, True) + 28, 120)
+        tab_w = max(text_width(name, 20, True) + 28, 120)
         out = [f'<path d="M{x},{y} h{tab_w} v28 h{w - tab_w} v{h - 28} h{-w} Z" fill="{fill}" '
                f'stroke="{INK}" stroke-width="2"/>',
                f'<line x1="{x}" y1="{y + 28}" x2="{x + tab_w}" y2="{y + 28}" stroke="{INK}" '
                f'stroke-width="2"/>',
-               _t(x + 14, y + 21, name, 17, anchor="start", bold=True)]
+               _t(x + 14, y + 21, name, 20, anchor="start", bold=True, color=ACCENT)]
         for i, l in enumerate(items.split("\n")):
-            out.append(_t(x + 16, y + 58 + i * 21, l, 15, anchor="start", color=INK))
+            out.append(_t(x + 16, y + 58 + i * 25, l, 18, anchor="start", color=INK))
         self.parts.append("".join(out))
         self.nodes[key] = (x, y + 28, w, h - 28)
 
@@ -235,12 +232,12 @@ class Diagram:
         nx, ny = -uy * side, ux * side
         x = p[0] + ux * 24 + nx * 15
         y = p[1] + uy * 24 + ny * 15 + 5
-        w = text_width(text, 15, True) + 6
+        w = text_width(text, 17, True) + 6
         self.front.append(f'<rect x="{x - w / 2:.1f}" y="{y - 15:.1f}" width="{w:.1f}" height="19" '
                           f'fill="#fff" fill-opacity="0.9"/>'
-                          + _t(x, y, text, 15, bold=True))
+                          + _t(x, y, text, 17, bold=True, color=ACCENT))
 
-    def _label(self, pts, text, at, dx=0, dy=0, arrow=None, size=15, italic=False):
+    def _label(self, pts, text, at, dx=0, dy=0, arrow=None, size=16, italic=False):
         """Podpis relacji na odcinku: at = numer odcinka + ułamek (np. 1.5)."""
         if not text:
             return
@@ -354,7 +351,7 @@ class Diagram:
         pts = self._path(src, dst, via)
         self._line(pts, dashed=dashed)
         self.back.append(self._head(pts, "open"))
-        self._label(pts, label, at, ldx, ldy, size=14)
+        self._label(pts, label, at, ldx, ldy, size=16)
         return pts
 
     def assoc_class(self, key, pts, at=0.5, end=None):
@@ -370,7 +367,7 @@ class Diagram:
     def legend(self, x, y, kinds=("assoc", "inherit", "comp", "aggr"), improved=True,
                extra=()):
         """Legenda „Jak czytać” w jednym wierszu."""
-        items = [_t(x + 18, y + 6, "Jak czytać:", 15, anchor="start", bold=True)]
+        items = [_t(x + 18, y + 6, "Jak czytać:", 15, anchor="start", bold=True, color=ACCENT)]
         cx = x + 18 + text_width("Jak czytać:", 15, True) + 22
 
         def label(t, at):
@@ -416,5 +413,4 @@ class Diagram:
                f'viewBox="0 0 {self.w} {self.h}" font-family="{FAMILY}" xml:space="preserve">'
                f'<rect width="100%" height="100%" fill="#fff"/>'
                + "".join(self.back) + "".join(self.parts) + "".join(self.front) + "</svg>")
-        subprocess.run(["rsvg-convert", "-z", str(scale), "-o", path],
-                       input=svg.encode(), check=True)
+        render(path, svg, scale)

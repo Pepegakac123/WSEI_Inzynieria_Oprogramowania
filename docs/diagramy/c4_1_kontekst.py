@@ -1,7 +1,9 @@
-from cdgen import Diagram, IMPROVED_FILL
+from cdgen import Diagram
+
+CONTAINER = "#dcf3f1"
 
 d = Diagram(1900, 900)
-PERSON = "#eef0f3"
+PERSON = "#ffffff"
 d.box("Klient", 120, 90, 380, 130, "Klient", "osoba", "rezerwuje i odwołuje wizyty,\nczeka na zwolnione terminy",
       fill=PERSON, person=True, rx=18)
 d.box("Salon", 760, 90, 380, 130, "Personel salonu", "osoba", "właściciel i pracownicy:\ngrafik, usługi, wizyty",
@@ -9,7 +11,7 @@ d.box("Salon", 760, 90, 380, 130, "Personel salonu", "osoba", "właściciel i pr
 d.box("Admin", 1400, 90, 380, 130, "Administrator", "osoba", "zatwierdza salony,\nrozpatruje zgłoszenia prowizji",
       fill=PERSON, person=True, rx=18)
 d.box("Sys", 700, 390, 500, 170, "Zwolnione", "system", "rezerwacje, Szybka Zamiana,\nprowizja z dowodem, potwierdzona obecność",
-      fill=IMPROVED_FILL)
+      fill=CONTAINER)
 d.box("Bramka", 120, 660, 400, 140, "Bramka płatności", "system zewnętrzny",
       "pobiera i zwraca zadatki,\npobiera abonament", dashed=True)
 d.box("Dostawca", 760, 660, 380, 140, "Dostawca powiadomień", "system zewnętrzny", "SMS i push", dashed=True)

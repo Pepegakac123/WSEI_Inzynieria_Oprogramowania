@@ -4,7 +4,6 @@ Pozycje elementów podajemy sami, więc linie idą tam, gdzie chcemy.
 Wynik: PNG (SVG powstaje tylko w pamięci i trafia do rsvg-convert).
 """
 import math
-import subprocess
 from xml.sax.saxutils import escape
 
 from PIL import ImageFont
@@ -12,9 +11,7 @@ from PIL import ImageFont
 FONT_FILE = "/usr/share/fonts/noto/NotoSans-Regular.ttf"
 FONT_BOLD = "/usr/share/fonts/noto/NotoSans-Bold.ttf"
 FAMILY = "Noto Sans"
-INK = "#1d1d1f"
-MUTED = "#55555a"
-IMPROVED_FILL = "#e4e4e7"
+from styl import render, INK, MUTED, ACCENT, IMPROVED_FILL
 
 _fonts = {}
 
@@ -38,11 +35,11 @@ class Diagram:
         self.parts.append(
             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="none" '
             f'stroke="{INK}" stroke-width="2"/>'
-            f'<text x="{x + w / 2}" y="{y + 34}" text-anchor="middle" font-size="21" '
+            f'<text x="{x + w / 2}" y="{y + 34}" text-anchor="middle" font-size="25" '
             f'font-weight="bold" fill="{INK}">{escape(title)}</text>'
         )
 
-    def usecase(self, key, x, y, code, name, improved=False, size=18):
+    def usecase(self, key, x, y, code, name, improved=False, size=21):
         lines = name.split("\n")
         tw = max([text_width(code, size - 2, True)] + [text_width(l, size) for l in lines])
         th = (len(lines) + 1) * size * 1.25
@@ -51,17 +48,17 @@ class Diagram:
         self.nodes[key] = ("uc", x, y, rx, ry)
         fill = IMPROVED_FILL if improved else "#fff"
         out = [f'<ellipse cx="{x}" cy="{y}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{fill}" '
-               f'stroke="{INK}" stroke-width="2"/>']
+               f'stroke="{ACCENT}" stroke-width="2.6"/>']
         all_lines = [(code, size - 2, True)] + [(l, size, False) for l in lines]
         y0 = y - th / 2 + size * 0.95
         for i, (t, s, b) in enumerate(all_lines):
             weight = ' font-weight="bold"' if b else ""
-            color = MUTED if b else INK
+            color = ACCENT if b else INK
             out.append(f'<text x="{x}" y="{y0 + i * size * 1.25:.1f}" text-anchor="middle" '
                        f'font-size="{s}"{weight} fill="{color}">{escape(t)}</text>')
         self.parts.append("".join(out))
 
-    def actor(self, key, x, y, name, system=False, size=18):
+    def actor(self, key, x, y, name, system=False, size=21):
         # (x, y) = środek figurki
         hy = y - 30
         out = [
@@ -78,7 +75,7 @@ class Diagram:
             out.append(f'<text x="{x}" y="{ty + i * size * 1.2:.1f}" text-anchor="middle" '
                        f'font-size="{size}" fill="{INK}">{escape(l)}</text>')
         if system:
-            out.append(f'<text x="{x}" y="{hy - 20}" text-anchor="middle" font-size="14" '
+            out.append(f'<text x="{x}" y="{hy - 20}" text-anchor="middle" font-size="16" '
                        f'font-style="italic" fill="{MUTED}">«system»</text>')
         self.parts.append("".join(out))
         # kotwica linii: okolice ramion, prostokąt do przycinania
@@ -89,11 +86,11 @@ class Diagram:
         fill = IMPROVED_FILL if improved else "#fff"
         out = [f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="14" '
                f'fill="{fill}" stroke="{INK}" stroke-width="2"/>',
-               f'<text x="{x}" y="{y - h / 2 + 34}" text-anchor="middle" font-size="19" '
-               f'font-weight="bold" fill="{INK}">{escape(title)}</text>']
+               f'<text x="{x}" y="{y - h / 2 + 34}" text-anchor="middle" font-size="21" '
+               f'font-weight="bold" fill="{ACCENT}">{escape(title)}</text>']
         for i, l in enumerate(items.split("\n")):
             out.append(f'<text x="{x}" y="{y - h / 2 + 64 + i * 22}" text-anchor="middle" '
-                       f'font-size="15" fill="{MUTED}">{escape(l)}</text>')
+                       f'font-size="18" fill="{MUTED}">{escape(l)}</text>')
         self.parts.append("".join(out))
         self.nodes[key] = ("rect", x, y, w / 2, h / 2)
 
@@ -154,7 +151,7 @@ class Diagram:
     def dep(self, src, dst, kind, condition=None, via=(), label_at=0.5, label_dx=0, label_dy=0):
         """include/extend: przerywana strzałka od src do dst z etykietą."""
         pts = self._path(src, dst, via)
-        out = [f'<path d="{self._d(pts)}" fill="none" stroke="{INK}" stroke-width="1.8" '
+        out = [f'<path d="{self._d(pts)}" fill="none" stroke="{INK}" stroke-width="2.4" '
                f'stroke-dasharray="9 6"/>']
         # grot otwarty
         (x1, y1), (x2, y2) = pts[-2], pts[-1]
@@ -170,9 +167,9 @@ class Diagram:
         (ax, ay), (bx, by) = pts[seg], pts[seg + 1]
         lx = ax + (bx - ax) * frac + label_dx
         ly = ay + (by - ay) * frac + label_dy
-        lines = [(f"«{kind}»", 15, True)]
+        lines = [(f"«{kind}»", 17, True)]
         if condition:
-            lines.append((condition, 15, False))
+            lines.append((condition, 16, False))
         w = max(text_width(t, s) for t, s, _ in lines) + 16
         h = len(lines) * 20 + 8
         out.append(f'<rect x="{lx - w / 2:.1f}" y="{ly - h / 2:.1f}" width="{w:.1f}" '
@@ -198,7 +195,7 @@ class Diagram:
         cx = label(assoc_text, cx + 54)
         if deps:
             items.append(f'<line x1="{cx}" y1="{y}" x2="{cx + 44}" y2="{y}" stroke="{INK}" '
-                         f'stroke-width="1.8" stroke-dasharray="9 6"/>'
+                         f'stroke-width="2.4" stroke-dasharray="9 6"/>'
                          f'<polyline points="{cx + 34},{y - 6} {cx + 44},{y} {cx + 34},{y + 6}" '
                          f'fill="none" stroke="{INK}" stroke-width="2"/>')
             cx = label("«include» zawsze  ·  «extend» tylko gdy warunek", cx + 54)
@@ -215,5 +212,4 @@ class Diagram:
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
                f'viewBox="0 0 {self.w} {self.h}" font-family="{FAMILY}">'
                f'<rect width="100%" height="100%" fill="#fff"/>' + "".join(self.parts) + "</svg>")
-        subprocess.run(["rsvg-convert", "-z", str(scale), "-o", path],
-                       input=svg.encode(), check=True)
+        render(path, svg, scale)
