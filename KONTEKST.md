@@ -35,8 +35,8 @@ Szczegóły płatności (bramka zewnętrzna: tylko „pobierz/zwróć”), faktu
 | Decyzje architektoniczne | ADR-001 … ADR-006 | `docs/adr` |
 
 **Pakiety (= naturalne moduły i etapy):**
-1. Konta i role · 2. Salon · 3. Rezerwacje i płatności. To **podstawa**, która nie zna usprawnień.
-4. Szybka Zamiana · 5. Prowizja i abonament · 6. Potwierdzona obecność. To **usprawnienia**, które podpinają się przez Observer (`ObserwatorWizyty`, ADR-006).
+1. Konta i role · 2. Salon · 3. Rezerwacje i płatności. To podstawa, która nie zna usprawnień.
+4. Szybka Zamiana · 5. Prowizja i abonament · 6. Potwierdzona obecność. To usprawnienia, które podpinają się przez Observer (`ObserwatorWizyty`, ADR-006).
 
 **UC wg obszarów:**
 - konto i wyszukiwanie: UC-01, 02, 13
@@ -51,7 +51,7 @@ Szczegóły płatności (bramka zewnętrzna: tylko „pobierz/zwróć”), faktu
 
 ## Technologia (ADR-005)
 
-TypeScript wszędzie. Aplikacja mobilna w React Native (klient), web w React (salon i admin), API i **worker** w Node.js, baza PostgreSQL (blokada wiersza daje NF-03), kolejka Redis + BullMQ (oferty, wygaszanie, przypomnienia, cisza nocna, abonament). Bramka płatności i SMS/push są zewnętrzne, za interfejsami.
+TypeScript wszędzie. Aplikacja mobilna w React Native (klient), web w React (salon i admin), API i worker w Node.js, baza PostgreSQL (blokada wiersza daje NF-03), kolejka Redis + BullMQ (oferty, wygaszanie, przypomnienia, cisza nocna, abonament). Bramka płatności i SMS/push są zewnętrzne, za interfejsami.
 
 ## WNF, które generują pracę w harmonogramie
 
@@ -63,7 +63,7 @@ TypeScript wszędzie. Aplikacja mobilna w React Native (klient), web w React (sa
 
 ## Konwencje pisania
 
-- Po polsku, prostym językiem, z przykładami. **Rozdziały 5 i 6 piszemy zwięźle**: tabele zamiast opisów, bez szczegółów na poziomie rozdziału 2.
+- Po polsku, prostym językiem, z przykładami. Rozdziały 5 i 6 piszemy zwięźle: tabele zamiast opisów, bez szczegółów na poziomie rozdziału 2.
 - Usprawnienie musi być widoczne w każdym rozdziale (w rozdz. 5: osobny etap + ryzyko).
 - Po rozdziale: status w `README.md`, tabela zgodności w `docs/wymagania_projektu.md`, slajdy 16–17 prezentacji.
 - Commity: polskie opisy, bez wzmianki o Claude, push na `main`.
@@ -76,7 +76,7 @@ TypeScript wszędzie. Aplikacja mobilna w React Native (klient), web w React (sa
 | 6. Wzorce i testy | ✅ napisany 18.12 (Observer, State, Strategy; piramida 70/20/10) |
 | 7. Prezentacja | ✅ 12 slajdów + 15 zapasowych, PDF wyeksportowany; do próby na czas |
 
-**Zmiany reguł po przeglądach (18.12):** jeden czas na decyzję (15 min, poniżej 2 h do wszystkich), cisza nocna bez wyjątku 21:00, kupon jest oczekujący i aktywuje się w chwili rozpoczęcia terminu, jeśli wizyty zastępcze nadal pokrywają co najmniej połowę (RB-08, WF-07). Reszta pozostaje jako „wersja 2” bez przenumerowywania ID.
+**Zmiany reguł po przeglądach (18.12):** jeden czas na decyzję (15 min, poniżej 2 h do wszystkich), cisza nocna 22–7 bez wyjątku z początkiem kolejki o 21:00, kupon jest oczekujący i aktywuje się w chwili rozpoczęcia terminu, jeśli wizyty zastępcze nadal pokrywają co najmniej połowę (RB-08, WF-07). Reszta pozostaje jako „wersja 2” bez przenumerowywania ID.
 
 **Otwarte zadania:**
 1. Wpisać parametry z punktu 5.4 do kalkulatora softwarecost.org/tools/COCOMO (oczekiwane: 47,7 PM, 12,6 mies. dla 10 000 SLOC).

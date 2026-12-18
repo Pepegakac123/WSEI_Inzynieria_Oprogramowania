@@ -16,7 +16,7 @@
 
 ## 5.1. Zakres pierwszej wersji (MVP)
 
-Rozdziały 1–4 opisują cały produkt. Pierwsza wersja ma udowodnić najważniejszą rzecz: że zwolniony termin da się zapełnić z kolejki, a klient nie traci przy tym pieniędzy. Dlatego MVP to **podstawa systemu i Szybka Zamiana**.
+Rozdziały 1–4 opisują cały produkt. Pierwsza wersja ma udowodnić najważniejszą rzecz: że zwolniony termin da się zapełnić z kolejki, a klient nie traci przy tym pieniędzy. Dlatego MVP to podstawa systemu i Szybka Zamiana.
 
 | W MVP | Przypadki użycia | Pakiety klas |
 |---|---|---|
@@ -36,9 +36,9 @@ Architektura to umożliwia: pakiety 5 i 6 podpinają się do wizyty jako obserwa
 
 ## 5.2. Metodyka pracy
 
-Pracujemy w **Scrumie, w sprintach po 2 tygodnie**. Każdy sprint kończy się działającym kawałkiem systemu pokazanym na sprint review. Zakres ustala właściciel produktu, a postęp mierzymy liczbą skończonych przypadków użycia.
+Pracujemy w Scrumie, w sprintach po 2 tygodnie. Każdy sprint kończy się działającym kawałkiem systemu pokazanym na sprint review. Zakres ustala właściciel produktu, a postęp mierzymy liczbą skończonych przypadków użycia.
 
-Dzielimy pracę **pionowo**, funkcja po funkcji: każdy etap dostarcza ekran, logikę i dane naraz, więc po każdym etapie coś działa i można to pokazać.
+Dzielimy pracę pionowo, funkcja po funkcji: każdy etap dostarcza ekran, logikę i dane naraz, więc po każdym etapie coś działa i można to pokazać.
 
 ---
 
@@ -82,7 +82,7 @@ Szybka Zamiana to prawie jedna czwarta systemu, bo ma najwięcej scenariuszy alt
 
 ### Przyjęte parametry
 
-Parametry, których nie ma w tabeli, mają wartość **Nominal** (1,00, bez wpływu na koszt).
+Parametry, których nie ma w tabeli, mają wartość Nominal (1,00, bez wpływu na koszt).
 
 | Parametr | Ocena | Uzasadnienie |
 |---|---|---|
@@ -134,7 +134,7 @@ Kalkulator: [softwarecost.org/tools/COCOMO](https://softwarecost.org/tools/COCOM
 
 Osobomiesiąc w COCOMO to 152 godziny pracy, a nie miesiąc kalendarzowy. Dlatego 4 osoby przez 55 tygodni dają 220 osobotygodni, czyli z zapasem pokrywają 181,3 osobotygodnia nakładu (średnie wykorzystanie ok. 3,3 osoby).
 
-**Plan opieramy na wariancie realistycznym: 12,6 miesiąca i 4 osoby.** Nasz obecny zespół to 2 osoby. Przy tym samym nakładzie praca trwałaby ok. 24 miesięcy, dlatego do wyceny przyjmujemy zespół z modelu. Termin można skrócić dodatkowymi osobami tylko w ograniczonym stopniu, bo nowa osoba najpierw zabiera czas zespołowi.
+Plan opieramy na wariancie realistycznym: 12,6 miesiąca i 4 osoby. Nasz obecny zespół to 2 osoby. Przy tym samym nakładzie praca trwałaby ok. 24 miesięcy, dlatego do wyceny przyjmujemy zespół z modelu. Termin można skrócić dodatkowymi osobami tylko w ograniczonym stopniu, bo nowa osoba najpierw zabiera czas zespołowi.
 
 ---
 
@@ -184,13 +184,13 @@ gantt
   Wdrożenie MVP                 :milestone, m2, after testy, 0d
 ```
 
-**Ścieżka krytyczna** (czerwone paski): etapy 1 → 2 → 3 → 5 → 7 → 8. Każde opóźnienie na niej przesuwa wdrożenie. Etap 4 ma 2 tygodnie zapasu, a etap 6 ma 15 tygodni. **Szybka Zamiana leży na ścieżce krytycznej**, bo zależy od rezerwacji i odwołań. Dlatego jej najtrudniejszą część, kolejkę ofert, sprawdzamy prototypem już w etapie 1.
+**Ścieżka krytyczna** (czerwone paski): etapy 1 → 2 → 3 → 5 → 7 → 8. Każde opóźnienie na niej przesuwa wdrożenie. Etap 4 ma 2 tygodnie zapasu, a etap 6 ma 15 tygodni. Szybka Zamiana leży na ścieżce krytycznej, bo zależy od rezerwacji i odwołań. Dlatego jej najtrudniejszą część, kolejkę ofert, sprawdzamy prototypem już w etapie 1.
 
 ---
 
 ## 5.7. Ryzyka
 
-Poziom = prawdopodobieństwo × wpływ. Każde ryzyko zapisujemy jako **przyczyna → zdarzenie → skutek**.
+Poziom = prawdopodobieństwo × wpływ. Każde ryzyko zapisujemy jako przyczyna → zdarzenie → skutek.
 
 | Prawdopodobieństwo \ Wpływ | niski | średni | wysoki |
 |---|---|---|---|

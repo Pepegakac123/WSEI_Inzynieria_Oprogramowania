@@ -53,7 +53,7 @@ Pełna analiza jest w [rozdziale 1](01_analiza_i_usprawnienia.md), a dokładne z
 
 ## Czego nie obiecujemy
 
-- Nie usuwamy nieobecności, tylko je ograniczamy.
+- Ograniczamy nieobecności, ale ich nie usuwamy.
 - Kolejka nie jest naszym wynalazkiem. Nowe jest połączenie jej z „Będę” i kuponem.
 - Niska prowizja też nie jest nowa. Wyróżnia nas połączenie limitu i dowodu.
 - Korzyści dla salonu i nasze stawki to założenia do sprawdzenia na prawdziwych salonach.

@@ -136,7 +136,7 @@ Właściciel włącza abonament, który pobiera Bramka płatności (UC-25). Jeś
 
 ### Główne scenariusze
 
-Pełne scenariusze z przebiegami alternatywnymi są w rozdziale 2. Poniżej najważniejsze w skrócie.
+Pełne scenariusze z przebiegami alternatywnymi są w rozdziale 2.
 
 **UC-03 Zarezerwuj wizytę (WF-01).** Klient wybiera salon, usługę i pracownika. System pokazuje wolne terminy na 14 dni. Klient wybiera termin, widzi zasady odwołania i wpłaca zadatek, jeśli salon go wymaga. System tworzy wizytę i wysyła potwierdzenie. Gdy wolnych terminów brak, klient może zapisać się na listę oczekujących (UC-06). Przebieg pokazuje diagram aktywności 3.2a.
 

@@ -4,7 +4,7 @@ Prezentacja na zajęciach 16.01.2027. Zadanie projektowe nie podaje osobnych wym
 
 ## Założenia
 
-- **Czas:** 10–12 minut + pytania, 2 osoby. Pokaz z PDF na komputerze w sali. **12 slajdów głównych**, reszta w zapasie (Z1–Z15).
+- **Czas:** 10–12 minut + pytania, 2 osoby. Pokaz z PDF na komputerze w sali. 12 slajdów głównych, reszta w zapasie (Z1–Z15).
 - **Jedna historia.** Prowadzimy słuchacza przez jeden przypadek, odwołanie wizyty Kamila, i pokazujemy, jak przechodzi przez wymagania, diagramy, klasy, plan i testy. Tabliczka na każdym slajdzie mówi, którego rozdziału dotyczy.
 - **Na slajdzie jedna rzecz do zapamiętania:** diagram, tabela albo liczba. Resztę mówimy.
 - **Zakres:** wyceniamy i planujemy podstawę oraz Szybką Zamianę. Prowizja i potwierdzona obecność są w dokumencie jako wersja 2 i mają jeden slajd (6).
@@ -35,23 +35,23 @@ Razem ok. 11,5 min. Osoba 1 mówi ok. 3 minut (slajdy 1–3 i dwa zdania na koń
 
 **2. Historia Kamila (osoba 1).** Kamil ma w piątek o 17:00 strzyżenie i wpłacił 30 zł zadatku. W czwartek wieczorem coś mu wypada i odwołuje. Godzinę później termin bierze ktoś inny. Salon dostał pieniądze dwa razy, a Kamil stracił 30 zł. Booksy pisze salonom wprost, że w takiej sytuacji „zarabiasz dwukrotnie”. Od tego zaczęliśmy.
 
-**3. Problemy (osoba 1).** Booksy ma mocne strony: wyszukiwarkę i program dla salonu w jednym, rezerwację całą dobę i opinie tylko po prawdziwej wizycie. My szukaliśmy, co w nim boli. Klienta: utrata zadatku (35 opinii, głównie spoza Polski) i zablokowana opinia po „nieobecności”. Salon: prowizja do 45% ceny i pusta godzina po późnym odwołaniu (48 z 77 opinii o prowizji jest z Polski). To próba 509 opinii, nie badanie rynku.
+**3. Problemy (osoba 1).** Booksy ma mocne strony: wyszukiwarkę i program dla salonu w jednym miejscu, rezerwację przez całą dobę i opinie tylko po prawdziwej wizycie. Nas interesowało, co w nim boli. Klienta boli utrata zadatku (35 opinii, głównie spoza Polski) i zablokowana opinia po „nieobecności”. Salon boli prowizja do 45% ceny i pusta godzina po późnym odwołaniu (48 z 77 opinii o prowizji jest z Polski). To próba 509 opinii, nie badanie rynku.
 
 **4. Wspólna myśl (osoba 2).** We wszystkich trzech sporach decyduje dziś jedna strona jednym kliknięciem. U nas decyduje to, co zapisał system: przejęty termin, droga klienta z wyszukiwarki, skan kodu w salonie. Z tego wynikają trzy usprawnienia.
 
-**5. Szybka Zamiana (osoba 2).** To nasze główne usprawnienie i dla niego budujemy pierwszą wersję. Dzień przed wizytą klient klika „Będę”. Przy odwołaniu widzi, co się stanie z jego pieniędzmi. Termin dostaje po kolei jedna osoba z listy, z 15 minutami na decyzję. Kasia nie odpowiada, Marek przyjmuje. Kamil dostaje kupon na 30 zł, który aktywuje się, gdy w piątek termin jest faktycznie zajęty. Gdy do wizyty zostało mniej niż 2 godziny, oferta idzie do wszystkich naraz.
+**5. Szybka Zamiana (osoba 2).** To nasze główne usprawnienie i dla niego budujemy pierwszą wersję. Dzień przed wizytą klient klika „Będę”. Przy odwołaniu widzi, co się stanie z jego pieniędzmi. Zwolniony termin dostaje po kolei jedna osoba z listy i ma 15 minut na decyzję. Kasia nie odpowiada, Marek przyjmuje. Kamil dostaje kupon na 30 zł. Kupon staje się aktywny, gdy w piątek termin jest naprawdę zajęty. Gdy do wizyty zostało mniej niż 2 godziny, oferta idzie do wszystkich naraz.
 
-**6. Wersja 2 (osoba 2).** Dwa pozostałe usprawnienia są opisane w całym dokumencie, ale pierwszej wersji ich nie budujemy. Prowizja z limitem i dowodem: za koloryzację za 300 zł Booksy bierze 105–135 zł, my 30 zł, i tylko za klienta z naszej wyszukiwarki. Potwierdzona obecność: skan kodu w salonie wygrywa z oznaczeniem „nieobecny”. Zadatek za projekt (tatuaż) jest w zapasie Z1.
+**6. Wersja 2 (osoba 2).** Dwa pozostałe usprawnienia są opisane w całym dokumencie, ale pierwszej wersji ich nie budujemy. Pierwsze to prowizja z limitem i dowodem. Za koloryzację za 300 zł Booksy bierze 105–135 zł, a my 30 zł, i tylko za klienta z naszej wyszukiwarki. Drugie to potwierdzona obecność. Skan kodu w salonie wygrywa z oznaczeniem „nieobecny”. Zadatek za projekt (tatuaż) jest w zapasie Z1.
 
-**7. Wymagania (osoba 2).** 31 wymagań funkcjonalnych, 33 reguły biznesowe i 14 niefunkcjonalnych, każde z liczbą. Trzy przykłady: 0 podwójnych rezerwacji przy 100 równoczesnych próbach (NF-03), oferta wysłana w mniej niż 60 sekund (NF-02), rezerwacja w najwyżej 4 krokach (NF-07).
+**7. Wymagania (osoba 2).** Mamy 31 wymagań funkcjonalnych, 33 reguły biznesowe i 14 niefunkcjonalnych, każde z liczbą. Trzy przykłady. 0 podwójnych rezerwacji przy 100 równoczesnych próbach (NF-03). Oferta wysłana w mniej niż 60 sekund (NF-02). Rezerwacja w najwyżej 4 krokach (NF-07).
 
-**8. Diagram aktywności (osoba 2).** Pokazujemy wycinek diagramu 3.2b: pętla kolejki dla Kamila. Jeden: Kasia dostaje ofertę i 15 minut. Dwa: nie odpowiada, system pyta, czy ktoś jeszcze czeka. Trzy: Marek przyjmuje i płaci, a Kamil ma kupon oczekujący. Cztery: gdy nikt nie czeka, termin wraca do puli. Pozostałe przypadki użycia są w zapasie Z6.
+**8. Diagram aktywności (osoba 2).** Pokazujemy wycinek diagramu 3.2b, czyli pętlę kolejki dla Kamila. Najpierw Kasia dostaje ofertę i 15 minut. Nie odpowiada, więc system pyta, czy ktoś jeszcze czeka. Marek przyjmuje ofertę i płaci, a Kamil ma kupon oczekujący. Gdy nikt nie czeka, termin wraca do puli. Pozostałe przypadki użycia są w zapasie Z6.
 
-**9. Model klas (osoba 2).** 38 klas w 6 pakietach. Pakiety 1–3 to podstawa, którą miałby każdy serwis rezerwacji. Szybka Zamiana i usprawnienia z wersji 2 podpinają się przez interfejs `ObserwatorWizyty`, więc podstawa ich nie zna. To wzorzec Observer i decyzja ADR-006. Metody wynikają z wymagań, np. `OfertaTerminu.przyjmij()` to WF-05 i UC-07.
+**9. Model klas (osoba 2).** Model ma 38 klas w 6 pakietach. Pakiety 1–3 to podstawa, którą miałby każdy serwis rezerwacji. Szybka Zamiana i usprawnienia z wersji 2 podłączają się do niej przez interfejs `ObserwatorWizyty`. Dzięki temu podstawa ich nie zna. To wzorzec Observer i decyzja ADR-006. Metody wynikają z wymagań. Na przykład `OfertaTerminu.przyjmij()` to WF-05 i UC-07.
 
-**10. Harmonogram i ryzyka (osoba 2).** Szacunek COCOMO II dla MVP: 181,3 osobotygodnia, 55 tygodni, 4 osoby. Pokazujemy etapy z ścieżką krytyczną, a Szybka Zamiana leży na niej. Trzy ryzyka: dwie osoby przyjmują ofertę w tej samej sekundzie (R-01), salony nie chcą kuponów (R-02) i kod z AI bez przeglądu (R-06). Każde ma sposób redukcji.
+**10. Harmonogram i ryzyka (osoba 2).** Szacunek COCOMO II dla MVP: 181,3 osobotygodnia, 55 tygodni, 4 osoby. Pokazujemy etapy i ścieżkę krytyczną. Szybka Zamiana leży na tej ścieżce. Trzy ryzyka: dwie osoby przyjmują ofertę w tej samej sekundzie (R-01), salony nie chcą kuponów (R-02) i kod z AI bez przeglądu (R-06). Każde ma sposób redukcji.
 
-**11. Wzorce i testy (osoba 2).** Observer, State i Strategy, każdy z powodu w konkretnej funkcji. Piramida testów: 70% jednostkowych, 20% integracyjnych, 10% e2e. Najważniejszy test błędu: 100 osób przyjmuje ten sam termin naraz, powstaje 1 wizyta, reszta dostaje „termin zajęty”.
+**11. Wzorce i testy (osoba 2).** Użyliśmy trzech wzorców: Observer, State i Strategy. Każdy ma powód w konkretnej funkcji. Testy układamy w piramidę: 70% jednostkowych, 20% integracyjnych, 10% e2e. Najważniejszy test: 100 osób przyjmuje ten sam termin naraz. Powstaje 1 wizyta, a reszta dostaje komunikat „termin zajęty”.
 
 **12. Zakończenie (osoba 2, potem osoba 1).** Osoba 2: „To samo przyjęcie oferty przechodzi przez każdy rozdział: problem, wymaganie, przypadek użycia, klasa, ryzyko, test.” Osoba 1: „Pominęliśmy szczegóły płatności, faktury i marketing. Nie obiecujemy, że usuniemy nieobecności, tylko że je ograniczymy. Zwolnione, żaden termin nie przepada. Dziękujemy, pytania?”
 

@@ -11,7 +11,7 @@
 
 ## 6.1. Wzorce projektowe
 
-Wybraliśmy trzy wzorce. Każdy rozwiązuje problem, który wystąpił w naszym modelu, a nie jest dodany „dla ozdoby”.
+Wybraliśmy trzy wzorce. Każdy rozwiązuje problem, który naprawdę wystąpił w naszym modelu.
 
 | Wzorzec | Funkcja systemu, z której wynika | Gdzie w modelu |
 |---|---|---|

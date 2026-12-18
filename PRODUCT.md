@@ -24,7 +24,7 @@ Zwolnione to projekt (nie wdrożony produkt) marketplace'u rezerwacji wizyt u fr
 
 ## Operating Context
 
-Projekt powstaje rozdziałami według harmonogramu zajęć: 1. Analiza i usprawnienia, 2. Wymagania, 3. Przypadki użycia i diagram aktywności, 4. Diagram klas (+ C4, ADR), 5. Harmonogram i ryzyka (COCOMO II, Gantt), 6. Wzorce i testowanie. Rozdziały 5 i 6 jeszcze nie istnieją. Prezentują 2 osoby. Treść slajdów i skrypt: `docs/prezentacja/plan_i_skrypt.md`.
+Projekt powstaje rozdziałami według harmonogramu zajęć: 1. Analiza i usprawnienia, 2. Wymagania, 3. Przypadki użycia i diagram aktywności, 4. Diagram klas (+ C4, ADR), 5. Harmonogram i ryzyka (COCOMO II, Gantt), 6. Wzorce i testowanie. Wszystkie sześć rozdziałów jest napisanych. Prezentują 2 osoby. Treść slajdów i skrypt: `docs/prezentacja/plan_i_skrypt.md`.
 
 ## Capabilities and Constraints
 

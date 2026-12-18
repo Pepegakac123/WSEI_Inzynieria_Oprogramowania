@@ -13,5 +13,5 @@ Salon może zmienić cennik (WF-09) i zasady odwołań (WF-17) w każdej chwili.
 ## Konsekwencje
 
 - Historia wizyt i rozliczeń nie zmienia się po zmianie cennika. Prowizja (RB-21) liczy się od ceny z chwili rezerwacji.
-- Dane są zduplikowane. To świadoma cena za stabilną historię.
+- Dane są zduplikowane, i to świadomie: dzięki temu historia jest stabilna.
 - Ten sam wzorzec stosujemy dla kwoty zadatku podniesionej przez licznik nieobecności (RB-30): wysokość trafia do wizyty w chwili rezerwacji.

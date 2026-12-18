@@ -6,24 +6,24 @@
 
 ## 1.1. Czym jest Booksy
 
-Booksy to **polska aplikacja do rezerwowania wizyt** u fryzjera, barbera, kosmetyczki itp., lider w Polsce, działająca też m.in. w USA, Wielkiej Brytanii i Hiszpanii. Ma dwie aplikacje: **Booksy** dla klienta (wyszukiwanie i rezerwacja) i **Booksy Biz** dla salonu (kalendarz, baza klientów, płatności, SMS, marketing).
+Booksy to polska aplikacja do rezerwowania wizyt u fryzjera, barbera, kosmetyczki itp., lider w Polsce, działająca też m.in. w USA, Wielkiej Brytanii i Hiszpanii. Ma dwie aplikacje: Booksy dla klienta (wyszukiwanie i rezerwacja) i Booksy Biz dla salonu (kalendarz, baza klientów, płatności, SMS, marketing).
 
 **Jak zarabia:**
 - abonament: ok. 145 zł netto miesięcznie + 35 zł za każdego kolejnego pracownika;
-- **Boost**, czyli płatna promocja w wyszukiwarce: za nowego klienta salon oddaje **35–45% netto ceny pierwszej wizyty**;
+- Boost, czyli płatna promocja w wyszukiwarce: za nowego klienta salon oddaje **35–45% netto ceny pierwszej wizyty**;
 - prowizja od płatności online: ok. 1,89% + 0,49 zł.
 
-Program jest oceniany dobrze (Capterra **4,4 / 5**, głównie salony), a firma słabo (Trustpilot **2,9 / 5**, 16 590 opinii). Wniosek: **ludzie lubią aplikację, ale nie lubią tego, jak Booksy obchodzi się z ich pieniędzmi i jak działa support.**
+Program jest oceniany dobrze (Capterra **4,4 / 5**, głównie salony), a firma słabo (Trustpilot **2,9 / 5**, 16 590 opinii). Wniosek: ludzie lubią aplikację, ale nie lubią tego, jak Booksy obchodzi się z ich pieniędzmi i jak działa support.
 
 ---
 
 ## 1.2. Mocne strony Booksy
 
-1. **Wszystko w jednym miejscu.** Salon ma kalendarz, rezerwacje online i SMS-y w jednym programie, a do tego nowych klientów z wyszukiwarki. Działa efekt sieci: więcej salonów przyciąga więcej klientów i odwrotnie.
-2. **Rezerwacja przez całą dobę i przypomnienia.** Klient nie musi dzwonić, a system sam wysyła potwierdzenie i przypomnienie SMS.
-3. **Wiarygodne opinie.** Ocenę wystawia tylko ktoś, kto odbył wizytę zarezerwowaną przez Booksy.
+1. Wszystko w jednym miejscu. Salon ma kalendarz, rezerwacje online i SMS-y w jednym programie, a do tego nowych klientów z wyszukiwarki. Działa efekt sieci: więcej salonów przyciąga więcej klientów i odwrotnie.
+2. Rezerwacja przez całą dobę i przypomnienia. Klient nie musi dzwonić, a system sam wysyła potwierdzenie i przypomnienie SMS.
+3. Wiarygodne opinie. Ocenę wystawia tylko ktoś, kto odbył wizytę zarezerwowaną przez Booksy.
 
-> **Ważne:** Booksy ma już listę oczekujących, karty lojalnościowe i podarunkowe. Nasze usprawnienie nie może więc brzmieć „dodajmy listę oczekujących”, tylko musi pokazać, **co zrobimy lepiej**.
+> Booksy ma już listę oczekujących, karty lojalnościowe i podarunkowe, więc samo „dodajmy listę oczekujących” nie wystarczy. Musimy pokazać, co zrobimy lepiej.
 
 ---
 
@@ -51,7 +51,7 @@ Przejrzeliśmy **509 opinii z oceną 1–3** (App Store, Google Play, Trustpilot
 
 ## 1.4. Co byśmy zrobili
 
-Budujemy aplikację **Zwolnione** (punkt 1.7) z trzema usprawnieniami. **Szybka Zamiana** jest główna i trafia do pierwszej wersji systemu (MVP, rozdział 5).
+Budujemy aplikację **Zwolnione** (punkt 1.7) z trzema usprawnieniami. Szybka Zamiana jest główna i trafia do pierwszej wersji systemu (MVP, rozdział 5).
 
 | Usprawnienie | Jaki problem rozwiązuje | Kierunek z zadania |
 |---|---|---|
@@ -75,7 +75,7 @@ Budujemy aplikację **Zwolnione** (punkt 1.7) z trzema usprawnieniami. **Szybka 
 | ponad 2 h | 15 minut | jedna osoba |
 | mniej niż 2 h | bez wyłączności | wszyscy, wygrywa pierwszy |
 
-Między 22:00 a 7:00 oferty nie wychodzą. Klient zapisuje się na **okno czasowe** (np. „pn–śr po 16:00”) i wybranego lub dowolnego pracownika. Gdy klient bez zadatku nie kliknie „Będę”, termin trafia do kolejki 12 h przed wizytą, ale klient traci go dopiero wtedy, gdy ktoś inny go weźmie.
+Między 22:00 a 7:00 oferty nie wychodzą. Klient zapisuje się na okno czasowe (np. „pn–śr po 16:00”) i wybranego lub dowolnego pracownika. Gdy klient bez zadatku nie kliknie „Będę”, termin trafia do kolejki 12 h przed wizytą, ale klient traci go dopiero wtedy, gdy ktoś inny go weźmie.
 
 **Wariant: Zaliczka za projekt.** U tatuażysty część pracy powstaje przed wizytą, więc płatność z góry dzielimy na dwie części: **opłatę za przygotowanie** (zostaje u salonu, gdy projekt jest gotowy) i **zadatek za termin** (może stać się kuponem jak wyżej). Fryzjer czy barber ustawia tylko zadatek.
 
@@ -91,7 +91,7 @@ Między 22:00 a 7:00 oferty nie wychodzą. Klient zapisuje się na **okno czasow
 | Prowizja za nowego klienta | 35–45% pierwszej wizyty | 10% pierwszej wizyty |
 | Najmniej / najwięcej | 25 zł / 250 zł | 5 zł / 30 zł |
 
-Kwoty netto, nasze stawki to założenia zespołu. Prowizja powstaje tylko wtedy, gdy **jednocześnie**: klient przeszedł z wyników wyszukiwarki prosto do rezerwacji, nie był wcześniej klientem salonu i wizyta się odbyła. Przy każdej prowizji salon widzi dowód (data, czego klient szukał, droga do rezerwacji) i ma 30 dni na podważenie. Wyszukiwarka nie ma płatnej promocji.
+Kwoty netto, nasze stawki to założenia zespołu. Prowizja powstaje tylko wtedy, gdy jednocześnie: klient przeszedł z wyników wyszukiwarki prosto do rezerwacji, nie był wcześniej klientem salonu i wizyta się odbyła. Przy każdej prowizji salon widzi dowód (data, czego klient szukał, droga do rezerwacji) i ma 30 dni na podważenie. Wyszukiwarka nie ma płatnej promocji.
 
 **Przykład:** Ania wpisuje „koloryzacja Kraków” i z wyników rezerwuje farbowanie za 300 zł w salonie, w którym nie była. Salon oddaje nam 30 zł, a w Booksy byłoby to 105–135 zł. Za kolejne wizyty Ani i za koleżankę z Instagrama salonu nie płaci nic.
 
@@ -143,10 +143,10 @@ Samą kolejkę mają też Fresha, Vagaro i Zenoti. Nowe jest połączenie kolejk
 
 **Wspólna myśl:** w Booksy o pieniądzach w sporze decyduje jedno kliknięcie jednej strony. U nas decyduje to, co zapisał system: przejęty termin (kupon), droga klienta z wyszukiwarki (prowizja) i skan kodu w salonie (obecność).
 
-1. **Odpowiadają na największe skargi:** prowizje u salonów i zadatki u klientów.
-2. **Pomagają obu stronom:** nie zabierają pieniędzy jednej stronie, żeby dać je drugiej.
-3. **Działają z BLIK-iem i Google Pay:** kupon jest w aplikacji, nie wymaga zwrotu na kartę.
-4. **Zmieniają działanie systemu:** rezerwacje, wyszukiwanie, powiadomienia i rozliczenia.
+1. Odpowiadają na największe skargi: prowizje u salonów i zadatki u klientów.
+2. Pomagają obu stronom: nie zabierają pieniędzy jednej stronie, żeby dać je drugiej.
+3. Działają z BLIK-iem i Google Pay: kupon jest w aplikacji, nie wymaga zwrotu na kartę.
+4. Zmieniają działanie systemu: rezerwacje, wyszukiwanie, powiadomienia i rozliczenia.
 
 ---
 
