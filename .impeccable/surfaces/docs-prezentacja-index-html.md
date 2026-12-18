@@ -7,7 +7,7 @@ related_targets: []
 
 # Prezentacja Zwolnione (slajdy 16:9 → PDF)
 
-Scope: deck 16 slajdów + zapas, prezentacja 16.01.2027, 2 osoby, 10–12 min, pokaz z PDF na rzutniku w sali. Mode: Persuade (prowadzący ma uwierzyć, że projekt spełnia wymagania i jest spójny). Treść i skrypt: `docs/prezentacja/plan_i_skrypt.md`.
+Scope: deck 12 slajdów + zapas, prezentacja 16.01.2027, 2 osoby, 10–12 min, pokaz z PDF na rzutniku w sali. Mode: Persuade (prowadzący ma uwierzyć, że projekt spełnia wymagania i jest spójny). Treść i skrypt: `docs/prezentacja/plan_i_skrypt.md`.
 
 ## Direction contract
 

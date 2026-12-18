@@ -68,27 +68,20 @@ TypeScript wszędzie. Aplikacja mobilna w React Native (klient), web w React (sa
 - Po rozdziale: status w `README.md`, tabela zgodności w `docs/wymagania_projektu.md`, slajdy 16–17 prezentacji.
 - Commity: polskie opisy, bez wzmianki o Claude, push na `main`.
 
-## Gdzie jesteśmy (stan na 05.12.2026)
+## Gdzie jesteśmy (stan na 18.12.2026)
 
 | Rozdział | Status |
 |---|---|
-| 1. Analiza i usprawnienia | ✅ gotowy, skrócony 05.12 |
-| 2. Wymagania | ✅ gotowy |
-| 3. Przypadki użycia i aktywność | ✅ gotowy |
-| 4. Diagram klas | ✅ gotowy |
-| 5. Harmonogram i ryzyka | ✅ napisany, do sprawdzenia (lista niżej) |
-| 6. Wzorce i testy | ⏳ zajęcia 19.12 |
-| 7. Prezentacja | ⏳ slajdy 16–17 czekają na rozdziały 5 i 6 |
+| 1–5 | ✅ gotowe, po przeglądach (Opus, Gemini, Codex; raporty lokalnie w `research/`) |
+| 6. Wzorce i testy | ✅ napisany 18.12 (Observer, State, Strategy; piramida 70/20/10) |
+| 7. Prezentacja | ✅ 12 slajdów + 15 zapasowych, PDF wyeksportowany; do próby na czas |
+
+**Zmiany reguł po przeglądach (18.12):** jeden czas na decyzję (15 min, poniżej 2 h do wszystkich), cisza nocna bez wyjątku 21:00, kupon jest oczekujący i aktywuje się w chwili rozpoczęcia terminu, jeśli wizyty zastępcze nadal pokrywają co najmniej połowę (RB-08, WF-07). Reszta pozostaje jako „wersja 2” bez przenumerowywania ID.
 
 **Otwarte zadania:**
-1. Wpisać parametry z punktu 5.4 do kalkulatora softwarecost.org/tools/COCOMO i porównać wynik (oczekiwane: 47,7 PM, 12,6 mies. dla 10 000 SLOC).
-2. Sprawdzić na GitHubie, czy wykres Gantta (Mermaid, punkt 5.6) się renderuje.
-3. Zapytać prowadzącego, czy szacowanie samego MVP mu odpowiada (oraz czy podział diagramów z rozdz. 3 i 4 jest OK).
-4. Uzupełnić slajdy 16–17 prezentacji o wynik rozdziału 5.
-5. Rozdział 6 na 19.12.
-
-## Co dalej
-
-- **Decyzja MVP (05.12):** dokumenty 1–4 opisują pełną wizję z 3 usprawnieniami. Szacujemy i planujemy **MVP = podstawa (pakiety 1–3) + Szybka Zamiana (pakiet 4)**. Prowizja z dowodem i Potwierdzona obecność to wersja 2. Rozdział 1 i `00_krotko` skrócone 05.12; rozdziały 2–4 bez zmian (już zwięzłe, spięte identyfikatorami).
-- **Rozdz. 5 gotowy:** MVP 6 / 10 / 17 KSLOC; parametry PREC L, FLEX H, RESL L, TEAM H, RELY H, CPLX H, APEX L, TOOL H; wynik realistyczny 47,7 osobomiesiąca (181,3 osobotygodnia), 12,6 miesiąca, 3,8 osoby; 8 etapów (etap 7 Szybka Zamiana) = 55 tygodni; ryzyka R-01 do R-06.
-- **Rozdz. 6** (19.12): min. 2 wzorce. Zapowiedziane w rozdz. 1–4: Observer (już w ADR-006), State (statusy wizyty i oferty), Strategy (zasady odwołań). Pseudokod. Piramida testów.
+1. Wpisać parametry z punktu 5.4 do kalkulatora softwarecost.org/tools/COCOMO (oczekiwane: 47,7 PM, 12,6 mies. dla 10 000 SLOC).
+2. Sprawdzić na GitHubie, czy wykres Gantta (Mermaid, 5.6) się renderuje.
+3. Zapytać prowadzącego o szacowanie samego MVP i podział diagramów z rozdz. 3 i 4.
+4. Próba prezentacji ze stoperem (cel 11–12 min); osoba 1 uczy się slajdów 1–3 i końcówki.
+5. Przepuścić teksty przez plugin humanizer (po restarcie sesji).
+6. Oddanie 16.01.2027.

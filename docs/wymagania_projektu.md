@@ -127,8 +127,8 @@ Szacujemy MVP (podstawa + Szybka Zamiana), a nie pełny zakres z rozdziałów 1�
 
 | Wymaganie | Gdzie to mamy | Stan |
 |---|---|---|
-| prezentacja na zajęciach, 2 osoby | `docs/prezentacja/plan_i_skrypt.md`: podział mówienia | gotowe do próby |
-| czas 10–12 min | 19 slajdów głównych, ok. 12 min; przypadki użycia i architektura w zapasie (Z6, Z7) | do sprawdzenia na próbie |
-| usprawnienie widoczne we wszystkich rozdziałach | slajd 5 (wspólna myśl), slajdy 6–15 i ścieżka na slajdzie 18 | spełnione dla rozdziałów 1–4 |
-| rozdziały 5 i 6 | slajdy 16–17 | w trakcie przebudowy prezentacji |
+| prezentacja na zajęciach, 2 osoby | `docs/prezentacja/plan_i_skrypt.md`: osoba 1 ok. 3 min (slajdy 1–3 i zakończenie), osoba 2 reszta | gotowe do próby |
+| czas 10–12 min | 12 slajdów głównych, ok. 11,5 min; reszta w zapasie (Z1–Z15) | do sprawdzenia na próbie |
+| usprawnienie widoczne we wszystkich rozdziałach | slajd 4 (wspólna myśl), slajdy 5–11 i ścieżka na slajdzie 12 | spełnione dla rozdziałów 1–6 |
+| rozdziały 5 i 6 | slajdy 10 i 11 | spełnione: slajd 10 (harmonogram, ryzyka) i 11 (wzorce, testy) |
 | pytania prowadzącego | ściąga Q&A w `plan_i_skrypt.md` | gotowe |
