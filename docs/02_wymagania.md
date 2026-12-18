@@ -178,7 +178,7 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 - **1a. Wizyta powstała mniej niż 24 h przed terminem:** system nie prosi o potwierdzenie.
 - **2a. Klient klika „Nie przyjdę”:** system przechodzi do WF-02.
 - **2b. Brak reakcji przez 6 h:** system wysyła drugie przypomnienie.
-- **2c. Brak potwierdzenia do 12 h przed wizytą, wizyta bez zadatku salonu:** system uruchamia kolejkę (WF-04), ale wizyta klienta zostaje do czasu przyjęcia oferty. Gdy ta chwila wypada w ciszy nocnej, kolejka rusza o 21:00 poprzedniego dnia (RB-18).
+- **2c. Brak potwierdzenia do 12 h przed wizytą, wizyta bez zadatku salonu:** system uruchamia kolejkę (WF-04), ale wizyta klienta zostaje do czasu przyjęcia oferty. Gdy ta chwila wypada w ciszy nocnej, kolejka rusza o 7:00 (RB-18).
 - **2d. Ktoś przyjął ofertę z kroku 2c:** system odwołuje wizytę i powiadamia klienta.
 - **2e. Brak potwierdzenia, wizyta z zadatkiem:** wizyta zostaje, a pracownik widzi status „niepotwierdzona”.
 
@@ -191,12 +191,12 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 **Opis:** gdy termin odwołany po czasie zostanie przejęty, klient dostaje kupon o wartości swojego zadatku. Kupon to zapisana w aplikacji kwota, którą klient odlicza od ceny kolejnej wizyty w tym samym salonie.
 
 **Scenariusz podstawowy:**
-1. System wykrywa, że odwołany po czasie termin wypełniły nowe wizyty innych osób: z kolejki (WF-05) albo ze zwykłej rezerwacji (WF-01).
-2. System tworzy kupon o wartości zadatku za termin, ważny 3 miesiące.
+1. System pokazuje odwołującemu kupon jako oczekujący, gdy nowe wizyty innych osób zajmą zwolniony termin: z kolejki (WF-05) albo ze zwykłej rezerwacji (WF-01).
+2. W chwili rozpoczęcia odwołanego terminu system sprawdza, czy te wizyty nadal go wypełniają (RB-08), i aktywuje kupon o wartości zadatku za termin, ważny 3 miesiące.
 3. System powiadamia klienta o wartości kuponu i dacie ważności.
 
 **Scenariusze alternatywne:**
-- **1a. Nikt nie przejął terminu do jego rozpoczęcia:** zadatek zostaje u salonu.
+- **1a. Do rozpoczęcia terminu nikt go nie przejął albo osoby, które go przejęły, odwołały i pokrycie spadło poniżej połowy:** zadatek zostaje u salonu, a kupon oczekujący znika.
 - **2a. Płatność ma opłatę za przygotowanie za wykonaną pracę:** ta część zostaje u salonu.
 - **2b. Zadatek był opłacony kuponem:** ta część nowego kuponu zachowuje datę ważności tamtego kuponu.
 
@@ -536,9 +536,9 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 | RB-03 | Czas trwania wizyty wynika z usługi. |
 | RB-04 | Cena wizyty jest ustalana w chwili rezerwacji. Późniejsza zmiana cennika nie ma na nią wpływu. |
 | RB-05 | Zasady odwołania obowiązujące wizytę są ustalane w chwili rezerwacji. |
-| RB-06 | Czas na decyzję wynosi 15 minut, gdy do wizyty zostało ponad 6 h, oraz 5 minut przy 2–6 h. Poniżej 2 h oferta idzie do wszystkich bez wyłączności. |
+| RB-06 | Czas na decyzję wynosi 15 minut, gdy do wizyty zostało ponad 2 h. Poniżej 2 h oferta idzie do wszystkich bez wyłączności. |
 | RB-07 | Klient traci wizytę z powodu braku potwierdzenia tylko wtedy, gdy nie wpłacił zadatku i ktoś inny przyjął ofertę. Zadatek wymagany przez licznik nieobecności (RB-30) nie daje tej ochrony. |
-| RB-08 | Przy odwołaniu po czasie zadatek zamienia się w kupon tylko wtedy, gdy nowe wizyty innych osób zajmują łącznie co najmniej połowę zwolnionego czasu. Nie ma znaczenia, czy przyszły z kolejki, czy ze zwykłej rezerwacji. |
+| RB-08 | Przy odwołaniu po czasie zadatek zamienia się w kupon tylko wtedy, gdy w chwili rozpoczęcia zwolnionego terminu nowe wizyty innych osób nadal zajmują łącznie co najmniej połowę tego czasu. Liczą się tylko minuty wspólne ze zwolnionym terminem, a wizyta zastępcza odwołana wcześniej się nie liczy. Do tego momentu kupon jest oczekujący i nie można go użyć. Nie ma znaczenia, czy wizyty przyszły z kolejki, czy ze zwykłej rezerwacji. |
 | RB-09 | Klient może mieć najwyżej 3 aktywne wpisy na listach oczekujących. |
 | RB-10 | Jeden termin danego pracownika może przyjąć tylko jedna osoba. |
 | RB-11 | Osoby z listy dostają ofertę według kolejności zapisu, a oferta musi pasować do okna czasowego, pracownika i długości usługi. Przy usłudze wymagającej przygotowania ofertę dostają tylko wpisy, które salon oznaczył jako gotowe do przejęcia. |
@@ -548,7 +548,7 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 | RB-15 | Abonament wynosi 119 zł netto miesięcznie oraz 25 zł netto za każdego kolejnego pracownika. |
 | RB-16 | Gdy wizytę odwołuje salon, klient dostaje pełny zwrot płatności z góry albo przenosi je na nowy termin. Część opłacona kuponem wraca jako kupon z ważnością przedłużoną o 30 dni. |
 | RB-17 | Po 3 zignorowanych ofertach z rzędu wpis na liście oczekujących zostaje wyłączony. Ponowny zapis na tę samą listę jest możliwy po 7 dniach. |
-| RB-18 | Między 22:00 a 7:00 system nie wysyła ofert. Kolejka rusza o 7:00. Gdy próg 12 h z WF-06 (2c) wypada w tym czasie, kolejka rusza o 21:00 poprzedniego dnia. |
+| RB-18 | Między 22:00 a 7:00 system nie wysyła ofert. Kolejka rusza o 7:00, także gdy próg 12 h z WF-06 (2c) wypadł w nocy. |
 | RB-19 | Opłatę za przygotowanie można ustawić tylko przy usługach oznaczonych jako wymagające przygotowania. Zostaje u salonu tylko wtedy, gdy salon oznaczył pracę jako wykonaną przed odwołaniem. W przeciwnym razie wraca do klienta. |
 | RB-20 | Przy przełożeniu w darmowym czasie płatności przechodzą na nowy termin. Po czasie zadatek za stary termin jest rozliczany jak przy odwołaniu, klient wpłaca nowy zadatek za nowy termin, a opłata za przygotowanie przechodzi na nowy termin. Wizytę można przełożyć najwyżej 2 razy. |
 | RB-21 | Prowizja wynosi 10% ceny pierwszej wizyty z cennika, czyli ceny brutto, którą widzi klient, najmniej 5 zł i najwyżej 30 zł. Kwota prowizji jest netto, a VAT dolicza faktura. Podstawą jest cena z chwili rezerwacji, przed odliczeniem kuponu. |
@@ -572,7 +572,7 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 | ID | Co mierzymy | W jakich warunkach | Jaka wartość | Jak weryfikujemy |
 |---|---|---|---|---|
 | NF-01 | czas wyznaczenia wolnych terminów dla salonu i usługi na 14 dni | 200 równoczesnych użytkowników | poniżej 500 ms dla 95% zapytań, po stronie serwera | raport percentyli z testu obciążeniowego |
-| NF-02 | czas od zwolnienia terminu do wysłania oferty | 50 odwołań na minutę | poniżej 60 s dla 99% ofert | logi zdarzeń z testu obciążeniowego |
+| NF-02 | czas od chwili, gdy ofertę wolno wysłać (poza ciszą nocną), do jej wysłania | 50 odwołań na minutę | poniżej 60 s dla 99% ofert | logi zdarzeń z testu obciążeniowego |
 | NF-03 | liczba podwójnych rezerwacji tego samego terminu | 100 równoczesnych prób przyjęcia jednego terminu | 0, powstaje dokładnie 1 wizyta | test współbieżności przy każdym wydaniu |
 | NF-04 | dokładność wygaśnięcia oferty | 50 odwołań na minutę | oferta wygasa najpóźniej 30 s po upływie czasu | test automatyczny na zegarze testowym |
 | NF-05 | dostępność rezerwacji i odwołań | cały miesiąc, bez zaplanowanych prac | co najmniej 99,9% miesięcznie | monitoring zewnętrzny, raport miesięczny |

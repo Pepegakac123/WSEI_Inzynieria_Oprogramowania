@@ -72,8 +72,7 @@ Budujemy aplikację **Zwolnione** (punkt 1.7) z trzema usprawnieniami. **Szybka 
 
 | Do wizyty zostało | Czas na decyzję | Kto dostaje ofertę |
 |---|---|---|
-| ponad 6 h | 15 minut | jedna osoba |
-| 2–6 h | 5 minut | jedna osoba |
+| ponad 2 h | 15 minut | jedna osoba |
 | mniej niż 2 h | bez wyłączności | wszyscy, wygrywa pierwszy |
 
 Między 22:00 a 7:00 oferty nie wychodzą. Klient zapisuje się na **okno czasowe** (np. „pn–śr po 16:00”) i wybranego lub dowolnego pracownika. Gdy klient bez zadatku nie kliknie „Będę”, termin trafia do kolejki 12 h przed wizytą, ale klient traci go dopiero wtedy, gdy ktoś inny go weźmie.
@@ -88,7 +87,7 @@ Między 22:00 a 7:00 oferty nie wychodzą. Klient zapisuje się na **okno czasow
 
 | | Booksy | Zwolnione |
 |---|---|---|
-| Abonament miesięczny | 145 zł + 35 zł za pracownika | 119 zł + 25 zł za pracownika |
+| Abonament miesięczny | 145 zł + 35 zł za pracownika | 119 zł + 25 zł za każdego kolejnego pracownika |
 | Prowizja za nowego klienta | 35–45% pierwszej wizyty | 10% pierwszej wizyty |
 | Najmniej / najwięcej | 25 zł / 250 zł | 5 zł / 30 zł |
 
@@ -116,7 +115,7 @@ Dziś jeden przycisk „nieobecny” decyduje o zadatku, prowizji i prawie do oc
 | | Booksy | Zwolnione |
 |---|---|---|
 | Kto dostaje ofertę terminu | wszyscy naraz | **po kolei jedna osoba** |
-| Czy termin czeka | nie | **tak, 15 lub 5 minut** |
+| Czy termin czeka | nie | **tak, 15 minut** |
 | Zadatek odwołującego | decyduje salon | **kupon, jeśli termin przejęto** |
 | Prowizja za nowego klienta | do 45%, max 250 zł | **10%, max 30 zł, z dowodem** |
 | Kto decyduje o nieobecności | salon | **skan QR klienta ma pierwszeństwo** |
@@ -162,7 +161,7 @@ Samą kolejkę mają też Fresha, Vagaro i Zenoti. Nowe jest połączenie kolejk
 | integracje z Instagramem, Facebookiem, Google | prowizję daje tylko nasza wyszukiwarka |
 | moderacja opinii | modelujemy tylko ocenę wizyty |
 | wiele krajów, języków i walut | tylko Polska |
-| szczegóły prawne (regulamin, zadatek a zaliczka) | w prawdziwym produkcie oceniłby to prawnik |
+| szczegóły prawne (regulamin, zadatek a zaliczka, podwójny zadatek przy odwołaniu przez salon wg art. 394 KC) | w prawdziwym produkcie oceniłby to prawnik; przyjmujemy uproszczenie: salon zwraca zadatek |
 
 ---
 

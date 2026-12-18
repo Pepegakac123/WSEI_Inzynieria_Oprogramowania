@@ -142,7 +142,7 @@ Pełne scenariusze z przebiegami alternatywnymi są w rozdziale 2. Poniżej najw
 
 **UC-04 Odwołaj wizytę (WF-02).** Klient wybiera wizytę i „Odwołaj”. System pokazuje, czy klient dostanie zwrot, kupon, czy straci zadatek. Po potwierdzeniu system zwalnia termin i proponuje go kolejce (UC-14). Przebieg pokazuje diagram aktywności 3.2b.
 
-**UC-07 Przyjmij ofertę terminu (WF-05).** Osoba z listy dostaje ofertę z czasem na decyzję. Klika „Przyjmuję” i wpłaca zadatek. System tworzy wizytę, a odwołujący dostaje kupon, jeśli odwołał po czasie. Gdy oferta wygaśnie, idzie do następnej osoby.
+**UC-07 Przyjmij ofertę terminu (WF-05).** Osoba z listy dostaje ofertę z czasem na decyzję. Klika „Przyjmuję” i wpłaca zadatek. System tworzy wizytę, a odwołujący po czasie widzi kupon jako oczekujący; aktywuje się w chwili rozpoczęcia terminu, jeśli nowe wizyty nadal go wypełniają (RB-08). Gdy oferta wygaśnie, idzie do następnej osoby.
 
 **UC-08 Potwierdź wizytę (WF-06, WF-24).** Na 24 h przed wizytą system prosi o potwierdzenie „Będę”, a 2 h przed pyta jeszcze raz. Kliknięcie „Nie przyjdę” prowadzi do odwołania. Wizyta bez zadatku i bez potwierdzenia trafia do kolejki, ale klient traci ją dopiero wtedy, gdy ktoś przyjmie ofertę.
 
@@ -202,7 +202,7 @@ Klient odwołuje wizytę, a System pokazuje mu skutki: zwrot, kupon albo utratę
 
 **Przebiegi bez powodzenia:** klient rezygnuje z odwołania, nikt z listy nie przyjmuje terminu i nikt nie rezerwuje go przed rozpoczęciem, płatność osoby z listy się nie udaje.
 
-Czas na decyzję zależy od tego, ile zostało do wizyty: ponad 6 h to 15 minut, od 2 do 6 h to 5 minut. Gdy zostało mniej niż 2 h, oferta idzie do wszystkich naraz i wygrywa pierwsza osoba (WF-04, 3a). Ten wariant pomijamy na diagramie, żeby go nie zagęszczać.
+Czas na decyzję zależy od tego, ile zostało do wizyty: ponad 2 h to 15 minut. Gdy zostało mniej niż 2 h, oferta idzie do wszystkich naraz i wygrywa pierwsza osoba (WF-04, 3a). Ten wariant pomijamy na diagramie, żeby go nie zagęszczać.
 
 ---
 

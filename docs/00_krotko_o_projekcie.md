@@ -16,15 +16,15 @@ Pełna analiza jest w [rozdziale 1](01_analiza_i_usprawnienia.md), a dokładne z
 
 | Kto | Problem | Dowód z naszej próby | Usprawnienie |
 |---|---|---|---|
-| Klient | traci zadatek, choć termin od razu zajmie ktoś inny | największa kategoria skarg klientów (35 opinii) | Szybka Zamiana |
+| Klient | traci zadatek, choć termin od razu zajmie ktoś inny | największa kategoria skarg klientów (35 opinii, głównie spoza Polski) | Szybka Zamiana |
 | Klient | salon oznacza go jako nieobecnego i blokuje opinię | 22 opinie, 12 z Polski | Potwierdzona obecność |
 | Salon | wysoka prowizja za nowych klientów bez dowodu, skąd przyszli | największa skarga salonów (77 opinii, 48 z Polski) | Prowizja z limitem i dowodem |
 | Salon | późne odwołania i nieobecności zostawiają pustą godzinę | lista w Booksy nie trzyma terminu dla nikogo | Szybka Zamiana, Potwierdzona obecność |
 
 ## Usprawnienia w trzech zdaniach
 
-1. **Szybka Zamiana:** „Będę” dzień przed wizytą, zwolniony termin dostaje po kolei jedna osoba z listy (15 lub 5 minut na decyzję), a odwołujący po czasie dostaje kupon, jeśli ktoś przejmie termin. Wariant dla tatuażystów: osobna opłata za przygotowanie projektu.
-2. **Prowizja z limitem i dowodem:** abonament 119 zł + 25 zł za pracownika, za nowego klienta z wyszukiwarki 10% pierwszej wizyty (5–30 zł), zawsze z dowodem drogi klienta.
+1. **Szybka Zamiana:** „Będę” dzień przed wizytą, zwolniony termin dostaje po kolei jedna osoba z listy (15 minut na decyzję), a odwołujący po czasie dostaje kupon, jeśli ktoś przejmie termin. Wariant dla tatuażystów: osobna opłata za przygotowanie projektu.
+2. **Prowizja z limitem i dowodem:** abonament 119 zł + 25 zł za każdego kolejnego pracownika, za nowego klienta z wyszukiwarki 10% pierwszej wizyty (5–30 zł), zawsze z dowodem drogi klienta.
 3. **Potwierdzona obecność:** pytanie 2 h przed wizytą, skan kodu QR w salonie wygrywa z „nieobecny”, sprzeciw „Byłem”, a po 2 nieobecnościach w 6 miesięcy zadatek 20%.
 
 **Pierwsza wersja (MVP):** podstawa systemu i Szybka Zamiana. Prowizja z dowodem i Potwierdzona obecność wchodzą w drugiej wersji (rozdział 5).

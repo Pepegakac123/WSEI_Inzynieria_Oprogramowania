@@ -20,7 +20,7 @@ d.action("pula", S, 1195, "Zwróć termin do puli\ni czekaj na zwykłą\nrezerwa
 d.decision("rez", S, 1290, "zarezerwowany\nprzed startem?", side="left")
 d.end("koniec_pula", S, 1290, dx=125, label="zadatek\ndla salonu")
 d.action("wybierz", S, 940, "Wybierz pierwszą\npasującą osobę i zablokuj\ndla niej termin", improved=True)
-d.action("oferta", S, 1060, "Wyślij ofertę: 15 min\nna decyzję (5 min, gdy\ndo wizyty < 6 h)", improved=True)
+d.action("oferta", S, 1060, "Wyślij ofertę: 15 min\nna decyzję (gdy do\nwizyty > 2 h)", improved=True)
 d.decision("odpowiedz", O, 1060, "odpowiedź\nna ofertę?")
 d.action("przyjmij", O, 1170, "Przyjmij ofertę", improved=True)
 d.action("pobierz", B, 1170, "Pobierz zadatek\n(jeśli salon wymaga)")

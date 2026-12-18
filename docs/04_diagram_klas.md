@@ -351,7 +351,7 @@ Z systemu korzystają trzy grupy osób: klient (aplikacja mobilna), personel sal
 
 ![C4: diagram kontenerów](diagramy/c4_2_kontenery.png)
 
-Kontener to coś, co trzeba uruchomić, żeby system działał. API zawiera model klas z tego rozdziału i wszystkie reguły biznesowe. Worker wykonuje zadania z terminem: wygaszanie ofert po 15 lub 5 minutach (RB-06), przypomnienia 24 h i 2 h przed wizytą (WF-06, WF-24), wstrzymanie ofert w ciszy nocnej (RB-18), zamknięcie nieoznaczonych wizyt po 24 h (RB-33) i miesięczne pobranie abonamentu (WF-13). Kolejka zadań pozwala spełnić NF-02 (oferta w mniej niż 60 s) i NF-04 (wygaśnięcie najpóźniej 30 s po czasie). Wybór technologii opisuje [ADR-005](adr/005-kontenery-i-technologie.md).
+Kontener to coś, co trzeba uruchomić, żeby system działał. API zawiera model klas z tego rozdziału i wszystkie reguły biznesowe. Worker wykonuje zadania z terminem: wygaszanie ofert po 15 minutach (RB-06), przypomnienia 24 h i 2 h przed wizytą (WF-06, WF-24), wstrzymanie ofert w ciszy nocnej (RB-18), zamknięcie nieoznaczonych wizyt po 24 h (RB-33) i miesięczne pobranie abonamentu (WF-13). Kolejka zadań pozwala spełnić NF-02 (oferta w mniej niż 60 s) i NF-04 (wygaśnięcie najpóźniej 30 s po czasie). Wybór technologii opisuje [ADR-005](adr/005-kontenery-i-technologie.md).
 
 ---
 
