@@ -74,14 +74,24 @@ TypeScript wszędzie. Aplikacja mobilna w React Native (klient), web w React (sa
 |---|---|
 | 1–5 | ✅ gotowe, po przeglądach (Opus, Gemini, Codex; raporty lokalnie w `research/`) |
 | 6. Wzorce i testy | ✅ napisany 18.12 (Observer, State, Strategy; piramida 70/20/10) |
-| 7. Prezentacja | ✅ 12 slajdów + 15 zapasowych, PDF wyeksportowany; do próby na czas |
+| 7. Prezentacja | roboczy szkic: 12 slajdów + 15 zapasowych (PDF), **do przebudowy razem z użytkownikiem** (plan niżej) |
 
 **Zmiany reguł po przeglądach (18.12):** jeden czas na decyzję (15 min, poniżej 2 h do wszystkich), cisza nocna 22–7 bez wyjątku z początkiem kolejki o 21:00, kupon jest oczekujący i aktywuje się w chwili rozpoczęcia terminu, jeśli wizyty zastępcze nadal pokrywają co najmniej połowę (RB-08, WF-07). Reszta pozostaje jako „wersja 2” bez przenumerowywania ID.
 
+## Plan na dalej: wspólna przebudowa i nauka (ustalone 18.12)
+
+Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez całość razem z użytkownikiem, tak żeby on wszystko rozumiał, bo uczy się trudniejszych slajdów, a kolega (mało zaangażowany) ma krótki, prosty początek.
+
+1. **Po kolei, od rozdziału 1 i od wymagań.** Zaczynamy od tego, co najważniejsze. Przy każdym rozdziale lekko poprawiamy projekt, jeśli coś jest niejasne lub za ciężkie.
+2. **Slajdy powstają razem ze skryptem i tłumaczeniem.** Dla każdego slajdu: (a) treść na slajdzie, (b) tekst do mówienia, prosty i krótki, (c) wyjaśnienie dla użytkownika „dlaczego tak i co to znaczy” oraz możliwe pytania prowadzącego.
+3. **Przebudowujemy całą prezentację**, nie tylko poprawiamy obecną. Obecne 12 slajdów to materiał wyjściowy. Zasada: jedna rzecz na slajdzie, kolega mówi slajdy 1–3 i dwa zdania na końcu.
+4. Po każdym rozdziale: aktualizacja `plan_i_skrypt.md`, `index.html` i PDF (Playwright z `preferCSSPageSize`, 1920×1080).
+
 **Otwarte zadania:**
+0. Zdecydować, czy przywrócić na diagramach klas cztery metody, które usunął Codex (`Kupon.aktywneDla()`, `Kupon.przywroc()`, `ListaOczekujacych.wszyscyPasujacy()`, `ZwolnionyTermin.czyPrzejetyWPolowie()`; lista w `docs/diagramy/raport/skladowe.md`) i co robi diagram 3.2b, gdy oferta wygaśnie w trakcie płatności.
 1. Wpisać parametry z punktu 5.4 do kalkulatora softwarecost.org/tools/COCOMO (oczekiwane: 47,7 PM, 12,6 mies. dla 10 000 SLOC).
 2. Sprawdzić na GitHubie, czy wykres Gantta (Mermaid, 5.6) się renderuje.
 3. Zapytać prowadzącego o szacowanie samego MVP i podział diagramów z rozdz. 3 i 4.
 4. Próba prezentacji ze stoperem (cel 11–12 min); osoba 1 uczy się slajdów 1–3 i końcówki.
-5. Przepuścić teksty przez plugin humanizer (po restarcie sesji).
+5. Po zmianach tekstów przepuścić je ponownie przez humanizer (pierwszy przebieg 18.12 zrobiony, zmian było mało).
 6. Oddanie 16.01.2027.
