@@ -98,6 +98,19 @@ Jak w rozdziale 3, model jest podzielony na kilka diagramów. Warto zapytać pro
 
 Szacujemy MVP (podstawa + Szybka Zamiana), a nie pełny zakres z rozdziałów 1–4 (punkt 5.1). Warto potwierdzić u prowadzącego, że to podejście mu odpowiada.
 
+## Zgodność rozdziału 6
+
+| Wymaganie z PDF-a | Gdzie to mamy | Stan |
+|---|---|---|
+| minimum 2 wzorce adekwatne do projektu | punkt 6.1: Observer, State, Strategy | spełnione |
+| powód wyboru z konkretnej funkcji | tabela na początku 6.1 i akapit „Po co” przy każdym wzorcu | spełnione |
+| implementacja w pseudokodzie | pseudokod przy każdym wzorcu | spełnione |
+| wpływ na strukturę, system bez wzorca | akapity „Bez wzorca” i tabela „Wpływ na strukturę systemu” | spełnione |
+| piramida: udział, zakres, narzędzie, kryterium akceptacji | punkt 6.2, tabela piramidy (70 / 20 / 10%) | spełnione |
+| co pokrywają testy integracyjne i e2e | tabela „Co pokrywają testy integracyjne i e2e” | spełnione |
+| przykłady jednostkowe, w tym błąd | trzy testy, trzeci to oferta po czasie (WF-05 1a) | spełnione |
+| opis narzędzi i interpretacja wyników | tabele „Narzędzia” i „Interpretacja wyników” | spełnione |
+
 ## Terminy
 
 | # | Rozdział | Zajęcia |
@@ -117,5 +130,5 @@ Szacujemy MVP (podstawa + Szybka Zamiana), a nie pełny zakres z rozdziałów 1�
 | prezentacja na zajęciach, 2 osoby | `docs/prezentacja/plan_i_skrypt.md`: podział mówienia | gotowe do próby |
 | czas 10–12 min | 19 slajdów głównych, ok. 12 min; przypadki użycia i architektura w zapasie (Z6, Z7) | do sprawdzenia na próbie |
 | usprawnienie widoczne we wszystkich rozdziałach | slajd 5 (wspólna myśl), slajdy 6–15 i ścieżka na slajdzie 18 | spełnione dla rozdziałów 1–4 |
-| rozdziały 5 i 6 | slajdy 16–17 | czekają na rozdziały |
+| rozdziały 5 i 6 | slajdy 16–17 | w trakcie przebudowy prezentacji |
 | pytania prowadzącego | ściąga Q&A w `plan_i_skrypt.md` | gotowe |

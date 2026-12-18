@@ -71,7 +71,7 @@ ow, oh = d.cls("Oferta", 600, 610, "OfertaTerminu", improved=True, attrs=[
 vw, vh = d.cls("Wizyta", 1300, 870, "Wizyta", ref="diagram 3", min_w=160)
 
 d.cls("StatusKuponu", 915, 225, "StatusKuponu", stereotype="enumeration", attrs=[
-    "AKTYWNY", "WYKORZYSTANY", "WYGASLY",
+    "OCZEKUJACY", "AKTYWNY", "WYKORZYSTANY", "WYGASLY",
 ])
 d.cls("StatusOferty", 1300, 650, "StatusOferty", stereotype="enumeration", attrs=[
     "WYSLANA", "PRZYJETA", "ODRZUCONA", "WYGASLA",
