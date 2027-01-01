@@ -1,8 +1,10 @@
 # Rozdział 2. Wymagania systemowe
 
-> Stan na 01.01.2027. Wymagania opisują aplikację z rozdziału 1, z usprawnieniami „Szybka Zamiana”, „Prowizja z limitem i dowodem” i „Potwierdzona obecność”. Wartości liczbowe to nasze założenia projektowe, które sprawdzi pilotaż.
->
-> **Zakres wersji:** pierwsza wersja (MVP) to podstawa i Szybka Zamiana. Wymagania z dopiskiem **v2** (prowizja, Potwierdzona obecność, Zaliczka za projekt) wchodzą w drugiej wersji (rozdział 5.1).
+> Stan na 01.01.2027. Pierwsza wersja (MVP) to podstawa systemu i Szybka Zamiana. Wymagania z dopiskiem **v2** (prowizja, Potwierdzona obecność, Zaliczka za projekt) wchodzą w drugiej wersji (rozdział 5.1).
+
+Wymagania funkcjonalne (WF) mówią, co system robi, a niefunkcjonalne (NF), jak dobrze ma to robić. Zasady wspólne dla kilku funkcji, np. 15 minut na decyzję, są zebrane osobno jako reguły biznesowe (RB), więc każdą zmienia się w jednym miejscu. Wartości liczbowe to nasze założenia projektowe, które sprawdziłby pilotaż.
+
+<!-- repo -->
 
 ## Spis treści
 
@@ -45,7 +47,7 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 - [2.2. Wymagania niefunkcjonalne](#22-wymagania-niefunkcjonalne)
 - [2.3. Powiązanie wymagań z usprawnieniami](#23-powiązanie-wymagań-z-usprawnieniami)
 
----
+<!-- /repo -->
 
 ## Aktorzy
 
@@ -58,9 +60,15 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 | **Bramka płatności** | zewnętrzny system, który pobiera i zwraca pieniądze |
 | **Dostawca powiadomień** | zewnętrzny system, który wysyła SMS i push |
 
+Aktor „System” przy wymaganiu oznacza, że SlotIn zaczyna działanie sam, np. po upływie czasu.
+
 ---
 
 ## 2.1. Wymagania funkcjonalne
+
+Najważniejsze momenty wizyty przy domyślnych 24 h darmowego odwołania:
+
+<!-- rysunek: os_wizyty -->
 
 ### WF-01. Rezerwacja wizyty
 
@@ -110,6 +118,8 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 
 **Aktor:** Klient
 
+**Usprawnienie:** Szybka Zamiana
+
 **Opis:** klient zapisuje się na okno czasowe, gdy nie ma pasującego terminu.
 
 **Scenariusz podstawowy:**
@@ -128,6 +138,8 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 ### WF-04. Wysłanie oferty terminu
 
 **Aktor:** System, Dostawca powiadomień
+
+**Usprawnienie:** Szybka Zamiana
 
 **Opis:** po zwolnieniu terminu system proponuje go osobom z listy oczekujących.
 
@@ -149,6 +161,8 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 
 **Aktor:** Klient
 
+**Usprawnienie:** Szybka Zamiana
+
 **Opis:** klient z listy oczekujących przyjmuje zaproponowany termin.
 
 **Scenariusz podstawowy:**
@@ -169,6 +183,8 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 ### WF-06. Potwierdzenie wizyty „Będę”
 
 **Aktor:** Klient, System
+
+**Usprawnienie:** Szybka Zamiana
 
 **Opis:** klient potwierdza, że przyjdzie na wizytę, kiedy może ją jeszcze odwołać za darmo.
 
@@ -192,6 +208,8 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 
 **Aktor:** System
 
+**Usprawnienie:** Szybka Zamiana
+
 **Opis:** gdy termin odwołany po czasie zostanie przejęty, klient dostaje kupon: za cały przejęty termin równy całemu zadatkowi, a za część terminu odpowiednią część zadatku. Kupon to zapisana w aplikacji kwota, którą klient odlicza od ceny kolejnej wizyty w tym samym salonie.
 
 **Scenariusz podstawowy:**
@@ -210,6 +228,8 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 ### WF-08. Wykorzystanie kuponu
 
 **Aktor:** Klient
+
+**Usprawnienie:** Szybka Zamiana
 
 **Opis:** klient odlicza kupon od płatności przy rezerwacji w tym samym salonie.
 
@@ -299,6 +319,8 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 
 **Aktor:** Właściciel, Bramka płatności
 
+**Usprawnienie:** Prowizja z limitem i dowodem (v2)
+
 **Opis:** salon płaci miesięczny abonament i prowizje naliczone za nowych klientów.
 
 **Scenariusz podstawowy:**
@@ -338,6 +360,8 @@ Abonament jest częścią wersji 2. W pierwszej wersji (pilotaż) salony korzyst
 
 **Aktor:** Klient, Bramka płatności
 
+**Usprawnienie:** Szybka Zamiana
+
 **Opis:** klient zmienia termin wizyty bez utraty opłaty za przygotowanie.
 
 **Scenariusz podstawowy:**
@@ -357,6 +381,8 @@ Abonament jest częścią wersji 2. W pierwszej wersji (pilotaż) salony korzyst
 ### WF-16. Podważenie prowizji
 
 **Aktor:** Właściciel, Administrator
+
+**Usprawnienie:** Prowizja z limitem i dowodem (v2)
 
 **Opis:** właściciel sprawdza dowód prowizji i może ją podważyć, gdy klient był już w salonie. Wcześniejszej wizyty zwykle nie ma w systemie, bo wtedy prowizja by nie powstała (RB-22), więc zgłoszenie przyjmuje też dowód spoza systemu.
 
@@ -389,6 +415,8 @@ Abonament jest częścią wersji 2. W pierwszej wersji (pilotaż) salony korzyst
 ### WF-19. Import bazy klientów
 
 **Aktor:** Właściciel
+
+**Usprawnienie:** Prowizja z limitem i dowodem (v2)
 
 **Opis:** właściciel wczytuje numery telefonów swoich klientów, a system nie nalicza za nich prowizji. Numer chroni przed prowizją tylko rezerwacje zrobione po jego zaimportowaniu.
 
@@ -436,6 +464,8 @@ Abonament jest częścią wersji 2. W pierwszej wersji (pilotaż) salony korzyst
 
 **Aktor:** Klient, System
 
+**Usprawnienie:** Potwierdzona obecność (v2)
+
 **Opis:** 2 godziny przed wizytą system pyta klienta, czy nadal przyjdzie.
 
 **Scenariusz podstawowy:**
@@ -453,6 +483,8 @@ Abonament jest częścią wersji 2. W pierwszej wersji (pilotaż) salony korzyst
 ### WF-25. Potwierdzenie obecności kodem QR
 
 **Aktor:** Klient
+
+**Usprawnienie:** Potwierdzona obecność (v2)
 
 **Opis:** klient skanuje kod QR w salonie, a system zapisuje, że klient był na miejscu.
 
@@ -474,6 +506,8 @@ Abonament jest częścią wersji 2. W pierwszej wersji (pilotaż) salony korzyst
 
 **Aktor:** Klient
 
+**Usprawnienie:** Potwierdzona obecność (v2)
+
 **Opis:** klient bez skanu sprzeciwia się oznaczeniu go jako nieobecnego.
 
 **Scenariusz podstawowy:**
@@ -490,6 +524,8 @@ Abonament jest częścią wersji 2. W pierwszej wersji (pilotaż) salony korzyst
 ### WF-27. Licznik nieobecności
 
 **Aktor:** System
+
+**Usprawnienie:** Potwierdzona obecność (v2)
 
 **Opis:** system liczy nieobecności klienta i po przekroczeniu progu wymaga od niego zadatku.
 
@@ -508,11 +544,15 @@ Abonament jest częścią wersji 2. W pierwszej wersji (pilotaż) salony korzyst
 
 **Aktor:** Właściciel
 
+**Usprawnienie:** Potwierdzona obecność (v2)
+
 **Opis:** właściciel pobiera kod QR swojego salonu i umieszcza go w widocznym miejscu.
 
 ### WF-29. Ocena wizyty
 
 **Aktor:** Klient
+
+**Usprawnienie:** Potwierdzona obecność (v2)
 
 **Opis:** klient ocenia wizytę, która się odbyła.
 
@@ -527,6 +567,8 @@ Abonament jest częścią wersji 2. W pierwszej wersji (pilotaż) salony korzyst
 ### WF-31. Oznaczenie przygotowania
 
 **Aktor:** Pracownik
+
+**Usprawnienie:** Zaliczka za projekt (v2)
 
 **Opis:** przed wizytą z opłatą za przygotowanie pracownik oznacza, że praca jest wykonana, np. projekt tatuażu jest gotowy. Klient widzi ten status. Pracownik może też oznaczyć wpis na liście oczekujących jako gotowy do przejęcia terminu.
 
@@ -595,16 +637,7 @@ Abonament jest częścią wersji 2. W pierwszej wersji (pilotaż) salony korzyst
 | NF-13 | liczba zapisanych lokalizacji klientów | baza danych i logi po skanach kodu QR | 0 | przegląd bazy danych i logów przed wydaniem |
 | NF-14 | czas od skanu kodu QR do potwierdzenia obecności | 200 równoczesnych skanów | poniżej 2 s dla 95% skanów | raport percentyli z testu obciążeniowego |
 
-**Obszary z zadania projektowego:**
-
-| Obszar | Wymagania |
-|---|---|
-| Wydajność | NF-01, NF-02, NF-04, NF-14 |
-| Skalowalność | NF-11 |
-| Ergonomia interfejsu | NF-07 |
-| Bezpieczeństwo i dane osobowe | NF-08, NF-10, NF-13 |
-| Niezawodność | NF-03, NF-05, NF-06, NF-09 |
-| Standardy jakości | NF-12 |
+Wymagania obejmują wszystkie obszary z zadania: wydajność (NF-01, NF-02, NF-04, NF-14), skalowalność (NF-11), ergonomię interfejsu (NF-07), bezpieczeństwo i dane osobowe (NF-08, NF-10, NF-13), niezawodność (NF-03, NF-05, NF-06, NF-09) i standardy jakości (NF-12).
 
 ---
 

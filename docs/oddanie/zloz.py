@@ -10,7 +10,7 @@ from markdown_it import MarkdownIt
 
 TU = Path(__file__).resolve().parent
 # Kolejne rozdziały dopisujemy po przejściu ich z użytkownikiem.
-ROZDZIALY = ["01_analiza_i_usprawnienia.md"]
+ROZDZIALY = ["01_analiza_i_usprawnienia.md", "02_wymagania.md"]
 
 TYTUL = """<section class="tytul">
 <div class="slot" style="top:30mm"></div><div class="slot" style="top:73mm"></div>
@@ -24,6 +24,20 @@ TYTUL = """<section class="tytul">
 </section>"""
 
 
+def wymaganie(m):
+    """Układa WF zwarcie: metryka w jednym wierszu, scenariusze obok siebie."""
+    h = m[0]
+    h = re.sub(r"<p>(<strong>(?:Aktor|Usprawnienie):</strong>.*?)</p>\s*", r'<span class="meta">\1</span> ', h)
+    h = re.sub(r"<p><strong>Opis:</strong> (.)", lambda o: "<p>" + o[1].upper(), h)
+    h = re.sub(
+        r"<p><strong>Scenariusz podstawowy:</strong></p>(.*?</ol>)\s*<p><strong>Scenariusze alternatywne:</strong></p>(.*?</ul>)",
+        r'<div class="scen"><div><b>Scenariusz podstawowy</b>\1</div><div><b>Scenariusze alternatywne</b>\2</div></div>', h, flags=re.S)
+    h = re.sub(r"<p><strong>Warunki poprawności:</strong>", '<p class="reguly">Reguły:', h)
+    h = re.sub(r"^(<h3>.*?</h3>.*?<p>.*?</p>)", r'<div class="glowa">\1</div>', h, flags=re.S)
+    dlugi = len(re.sub(r"<[^>]+>", "", h)) > 1300  # tylko długie wymagania dzielimy między strony
+    return f'<section class="wf{" dlugi" if dlugi else ""}">{h}</section>'
+
+
 def rozdzial(plik):
     md = (TU.parent / plik).read_text()
     md = re.sub(r"<!-- repo -->.*?<!-- /repo -->", "", md, flags=re.S)
@@ -35,6 +49,8 @@ def rozdzial(plik):
     html = re.sub(r"(<h2>Źródła</h2>.*)", r'<div class="zrodla">\1</div>', html, flags=re.S)
     html = re.sub(r"(?<=[\s(>])([aiouwzAIOUWZ]) ", r"\1&nbsp;", html)  # bez spójników na końcu wiersza
     html = re.sub(r"(\d) (zł|min|h|m|mies)\b", r"\1&nbsp;\2", html)
+    html = re.sub(r"<h3>WF-.*?(?=<h[23]>)", wymaganie, html, flags=re.S)
+    html = re.sub(r"\b((?:WF|RB|NF|UC)-\d\d)\b(?![^<]*>)", r'<span class="id">\1</span>', html)
     # krótkich tabel nie dzielimy między strony
     html = re.sub(r"<table>.*?</table>", lambda m: m[0].replace("<table>", '<table class="krotka">') if m[0].count("<tr>") < 12 else m[0], html, flags=re.S)
     assert "<!-- " not in html and '.md"' not in html, f"{plik}: nierozwinięty znacznik albo link do .md"

@@ -36,3 +36,11 @@ dt{color:#3f564d}dd{margin:0;font-weight:600}
 .slot{position:absolute;left:140mm;width:80mm;height:38mm;border-radius:3mm;background:#dfeae5}
 .slot.gap{border:1mm dashed #00704a;background:#fff}
 .slot.go{left:151mm;height:32mm;background:#00704a;color:#fff;font-size:18pt;font-weight:700;padding:11mm 6mm}
+.id{white-space:nowrap}
+.wf{margin-bottom:3mm;padding-top:2mm;border-top:.3mm solid #c3d4cc}
+.wf h3{display:inline-block;margin:0 5mm 1mm 0;font-size:12pt}.wf:not(.dlugi),.glowa{break-inside:avoid}.glowa{break-after:avoid}.scen>div>b{display:block;break-after:avoid}.reguly{break-before:avoid}.wf p{margin-bottom:1.5mm}
+.meta{display:inline-block;white-space:nowrap;margin-right:5mm;font:9pt Bricolage,sans-serif;color:#3f564d}.meta strong{font-weight:500}
+.scen{display:grid;grid-template-columns:4fr 5fr;gap:6mm;font-size:9pt;line-height:1.36}
+.scen b{font-family:Bricolage,sans-serif}.scen li b,.scen strong{font-family:inherit}
+.scen ol,.scen ul{margin:1mm 0 1.5mm;padding-left:4.5mm}
+.reguly{font-size:8.5pt;color:#3f564d}

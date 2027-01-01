@@ -110,7 +110,7 @@ Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez ca�
 3. Wspólna decyzja, czy coś z rozdziału trafia do prezentacji. Domyślnie nie: zostaje 7 slajdów, na końcu tylko szlif.
 4. Ta część PDF-a do oddania: studencka praca z punktami po kolei, ładnie sformatowana i przyjemna do czytania.
 
-Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: kroki 1–4 zrobione 01.01.2027, wygląd PDF-a zaakceptowany, rozdział skrócony do 6 stron + tytułowa i po humanizerze. Rozdział 2: trwa krok 1–2 (tłumaczenie i pytania).
+Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: kroki 1–4 zrobione 01.01.2027, wygląd PDF-a zaakceptowany, rozdział skrócony do 6 stron + tytułowa i po humanizerze. Rozdział 2: kroki 1–4 zrobione 01.01.2027 (bez zmian w slajdach), czeka na akceptację PDF-a. Następny: rozdział 3 od kroku 1.
 
 **Ustalenia z rozdziału 1:** za klienta z Instagrama nadal nie ma prowizji (system opłaca abonament). Nie dokładamy slajdu, doszło jedno zdanie w scenariuszu przy slajdzie 3.
 
