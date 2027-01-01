@@ -44,7 +44,7 @@ Pracownik i Właściciel nie dziedziczą po sobie. Przypadki, które wykonują o
 - **Linia ciągła** łączy aktora z przypadkiem, w którym bierze udział.
 - **«include»** oznacza krok, który przypadek wykonuje zawsze. Przykład: odwołanie wizyty zawsze wysyła powiadomienie.
 - **«extend»** oznacza krok dodatkowy, który zachodzi tylko przy spełnionym warunku. Warunek jest zapisany przy strzałce słowami „tylko gdy…”.
-- **Szare tło** mają przypadki, które wynikają z naszych usprawnień: Szybkiej Zamiany, Prowizji z limitem i dowodem oraz Potwierdzonej obecności. Białe przypadki to podstawa, którą ma każda aplikacja rezerwacyjna.
+- **Zielone tło** mają przypadki, które wynikają z naszych usprawnień: Szybkiej Zamiany, Prowizji z limitem i dowodem oraz Potwierdzonej obecności. Białe przypadki to podstawa, którą ma każda aplikacja rezerwacyjna.
 
 Przypadków jest 30, więc dzielimy je na sześć diagramów tematycznych i mapę całości. Na jednym diagramie jest najwyżej 7 przypadków, a linie się nie przecinają. Diagramy rysuje skrypt w Pythonie z katalogu `docs/diagramy`, opisany w `docs/diagramy/NOTATKI.md`.
 

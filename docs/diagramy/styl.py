@@ -1,8 +1,8 @@
 """Paleta diagramów SlotIn."""
-INK = "#122c3b"
-MUTED = "#405766"
-ACCENT = "#006c70"
-IMPROVED_FILL = "#d8d8d8"
+INK = "#06261b"
+MUTED = "#4a6158"
+ACCENT = "#00704a"
+IMPROVED_FILL = "#bfe3d0"
 
 
 def render(path, svg, scale=2):

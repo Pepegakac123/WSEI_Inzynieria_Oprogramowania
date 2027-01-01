@@ -44,7 +44,7 @@ PlantUML i D2 same układają elementy, więc linie się wyginają, przecinają 
 5. W elipsie numer przypadku pogrubiony, pod nim cel.
 6. Na każdym diagramie legenda „Jak czytać”.
 7. Warunek przy `extend` prostymi słowami: „tylko gdy…”.
-8. Przypadki z usprawnień mają szare tło, a podstawowe białe.
+8. Przypadki i kroki z usprawnień mają zielone tło, a podstawowe białe.
 9. Pod każdym diagramem w dokumencie krótki opis zdaniami, zrozumiały bez znajomości UML.
 
 ## Jak ułożyć diagram w `ucgen.py`

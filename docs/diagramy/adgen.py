@@ -11,14 +11,15 @@ from ucgen import INK, MUTED, IMPROVED_FILL, Diagram, text_width
 
 
 class Activity(Diagram):
-    def __init__(self, lanes, lane_w=340, top=110, height=1400, left=20, title=None):
+    def __init__(self, lanes, lane_w=340, top=110, height=1400, left=20, title=None,
+                 header=56, small=15, phases=()):
         self.lanes = lanes
         self.lane_w = lane_w
         self.left = left
         self.top = top
-        width = left * 2 + lane_w * len(lanes)
+        self.small = small
+        width = left + lane_w * len(lanes) + 20
         super().__init__(width, height)
-        header = 56
         y0 = top - header
         if title:
             self.parts.append(f'<text x="{width / 2}" y="{y0 - 22}" text-anchor="middle" '
@@ -29,11 +30,24 @@ class Activity(Diagram):
             x = left + i * lane_w
             self.parts.append(
                 f'<rect x="{x}" y="{y0}" width="{lane_w}" height="{body_h}" fill="none" '
-                f'stroke="#799aa4" stroke-width="1.5"/>'
-                f'<rect x="{x}" y="{y0}" width="{lane_w}" height="{header}" fill="#dcf3f1" '
-                f'stroke="#799aa4" stroke-width="1.5"/>'
+                f'stroke="#8fb3a3" stroke-width="1.5"/>'
+                f'<rect x="{x}" y="{y0}" width="{lane_w}" height="{header}" fill="#dfeae5" '
+                f'stroke="#8fb3a3" stroke-width="1.5"/>'
                 f'<text x="{x + lane_w / 2}" y="{y0 + 36}" text-anchor="middle" font-size="22" '
-                f'font-weight="bold" fill="{INK}">{escape(name)}</text>')
+                f'font-weight="bold" fill="{INK}">{escape(name.split(chr(10))[0])}</text>')
+            # druga linia nagłówka: kto to jest w przykładzie
+            for sub in name.split("\n")[1:]:
+                self.parts.append(f'<text x="{x + lane_w / 2}" y="{y0 + 62}" text-anchor="middle" '
+                                  f'font-size="18" fill="{MUTED}">{escape(sub)}</text>')
+        # fazy procesu: pasek z nazwą po lewej i linia przez wszystkie tory
+        for a, b, label in phases:
+            self.parts.append(
+                f'<rect x="{left - 46}" y="{a}" width="40" height="{b - a - 6}" rx="8" fill="{ACCENT}"/>'
+                f'<text transform="translate({left - 19} {(a + b) / 2 - 3}) rotate(-90)" '
+                f'text-anchor="middle" font-size="21" font-weight="bold" fill="#fff">{escape(label)}</text>')
+            if b < y0 + body_h:
+                self.parts.append(f'<line x1="{left}" y1="{b - 3}" x2="{width - 20}" y2="{b - 3}" '
+                                  f'stroke="{ACCENT}" stroke-width="2"/>')
         self.body_bottom = y0 + body_h
 
     def lx(self, lane, dx=0):
@@ -52,7 +66,7 @@ class Activity(Diagram):
         self.parts.append(f'<circle cx="{x}" cy="{y}" r="17" fill="#fff" stroke="{INK}" '
                           f'stroke-width="2.2"/><circle cx="{x}" cy="{y}" r="10" fill="{INK}"/>')
         if label:
-            self.note(x, y + 42, label, size=15)
+            self.note(x, y + 40, label, size=self.small)
         self.nodes[key] = ("circle", x, y, 17, 17)
 
     def action(self, key, lane, y, text, dx=0, improved=False, size=19, w=None):
@@ -71,6 +85,13 @@ class Activity(Diagram):
         self.parts.append("".join(out))
         self.nodes[key] = ("rect", x, y, w / 2, h / 2)
 
+    def merge(self, key, lane, y, dx=0):
+        """Scalenie przebiegów: mały pełny romb, żeby nie mylił się z decyzją."""
+        x, a = self.lx(lane, dx), 13
+        self.parts.append(f'<polygon points="{x},{y - a} {x + a},{y} {x},{y + a} {x - a},{y}" '
+                          f'fill="{ACCENT}"/>')
+        self.nodes[key] = ("diamond", x, y, a, a)
+
     def decision(self, key, lane, y, question=None, dx=0, side="right", improved=False):
         """Romb decyzji/scalenia. Pytanie stoi obok rombu, kursywą."""
         x = self.lx(lane, dx)
@@ -81,15 +102,16 @@ class Activity(Diagram):
         if question:
             lines = question.split("\n")
             if side == "right":
-                tx, anchor = x + a + 10, "start"
+                tx, anchor = x + a + 4, "start"
             elif side == "left":
-                tx, anchor = x - a - 10, "end"
+                tx, anchor = x - a - 4, "end"
             else:  # nad rombem
                 tx, anchor = x, "middle"
-            ty = y - b - 10 - (len(lines) - 1) * 19 if side == "top" else y - 16 - (len(lines) - 1) * 9
+            lh = self.small + 5
+            ty = y - b - 10 - (len(lines) - 1) * lh if side == "top" else y - 16 - (len(lines) - 1) * lh
             for i, l in enumerate(lines):
-                self.parts.append(f'<text x="{tx}" y="{ty + i * 19:.1f}" text-anchor="{anchor}" '
-                                  f'font-size="17" font-style="italic" fill="{MUTED}">'
+                self.parts.append(f'<text x="{tx}" y="{ty + i * lh:.1f}" text-anchor="{anchor}" '
+                                  f'font-size="{self.small + 2}" font-weight="bold" fill="{INK}">'
                                   f'{escape(l)}</text>')
         self.nodes[key] = ("diamond", x, y, a, b)
 
@@ -129,15 +151,15 @@ class Activity(Diagram):
         if guard:
             (ax, ay) = pts[guard_at]
             gx, gy = ax + gdx, ay + gdy
-            w = text_width(guard, 15) + 12
+            w = text_width(guard, self.small) + 12
             bx = gx - w / 2 if anchor == "middle" else (gx if anchor == "start" else gx - w)
             out.append(f'<rect x="{bx:.1f}" y="{gy - 15:.1f}" width="{w:.1f}" height="22" '
                        f'rx="4" fill="#fff"/>'
                        f'<text x="{bx + w / 2:.1f}" y="{gy + 1:.1f}" text-anchor="middle" '
-                       f'font-size="15" fill="{INK}">{escape(guard)}</text>')
+                       f'font-size="{self.small}" fill="{INK}">{escape(guard)}</text>')
         self.parts.append("".join(out))
 
-    def activity_legend(self, x, y, improved=True):
+    def activity_legend(self, x, y, improved=True, merges=False):
         items = [f'<text x="{x + 18}" y="{y + 6}" font-size="15" font-weight="bold" '
                  f'fill="{INK}">Jak czytać:</text>']
         cx = x + 18 + text_width("Jak czytać:", 15, True) + 22
@@ -152,8 +174,12 @@ class Activity(Diagram):
                      f'stroke-width="2"/><circle cx="{cx + 10}" cy="{y}" r="5.5" fill="{INK}"/>')
         cx = label("koniec", cx + 28)
         items.append(f'<polygon points="{cx + 12},{y - 12} {cx + 24},{y} {cx + 12},{y + 12} '
-                     f'{cx},{y}" fill="#fff" stroke="#799aa4" stroke-width="1.5"/>')
+                     f'{cx},{y}" fill="#fff" stroke="#8fb3a3" stroke-width="1.5"/>')
         cx = label("decyzja, warunki w [ ]", cx + 32)
+        if merges:
+            items.append(f'<polygon points="{cx + 10},{y - 10} {cx + 20},{y} {cx + 10},{y + 10} '
+                         f'{cx},{y}" fill="{ACCENT}"/>')
+            cx = label("drogi się łączą", cx + 28)
         if improved:
             items.append(f'<rect x="{cx}" y="{y - 11}" width="40" height="22" rx="8" '
                          f'fill="{IMPROVED_FILL}" stroke="{INK}" stroke-width="1.5"/>')

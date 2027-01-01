@@ -110,7 +110,9 @@ Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez ca�
 3. Wspólna decyzja, czy coś z rozdziału trafia do prezentacji. Domyślnie nie: zostaje 7 slajdów, na końcu tylko szlif.
 4. Ta część PDF-a do oddania: studencka praca z punktami po kolei, ładnie sformatowana i przyjemna do czytania.
 
-Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: kroki 1–4 zrobione 01.01.2027, wygląd PDF-a zaakceptowany, rozdział skrócony do 6 stron + tytułowa i po humanizerze. Rozdział 2: kroki 1–4 zrobione 01.01.2027 (bez zmian w slajdach), przebudowane po uwagach: najpierw szeroko funkcje z usprawnień, podstawa w tabeli, doszło NF-15 (dostępność). Następny: rozdział 3 od kroku 1.
+Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: kroki 1–4 zrobione 01.01.2027, wygląd PDF-a zaakceptowany, rozdział skrócony do 6 stron + tytułowa i po humanizerze. Rozdział 2: kroki 1–4 zrobione 01.01.2027 (bez zmian w slajdach), przebudowane po uwagach: najpierw szeroko funkcje z usprawnień, podstawa w tabeli, doszło NF-15 (dostępność). Rozdział 3: trwa krok 1–2.
+
+**Wygląd diagramów (od 01.01.2027):** paleta z PDF-a w `styl.py`, zielone pole = usprawnienie, mały pełny romb = połączenie dróg, `phases` = pasek faz po lewej. Przerobiony wzór: `ad_2_szybka_zamiana`. Czeka na akceptację; potem reszta diagramów rozdziału 3, opisy w tekście i PDF. Diagramy rozdziału 4 i `diagramy-A4.pdf` mają jeszcze stare kolory.
 
 **Zasada objętości PDF-a (prośba użytkownika, 01.01.2027):** to, co wynika z naszych usprawnień, opisujemy szeroko i na początku, resztę krótko, tyle, żeby spełnić wymagania zadania. Dotyczy też diagramów w rozdziałach 3 i 4. Źródła ze wszystkich rozdziałów są wspólne, na końcu dokumentu.
 
