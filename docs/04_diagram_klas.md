@@ -31,7 +31,7 @@
 
 ### Jak czytać diagramy
 
-Model ma 41 klas i interfejsów oraz 13 typów wyliczeniowych, więc dzielimy go na sześć diagramów tematycznych i przegląd pakietów, tak jak przypadki użycia w rozdziale 3. Każda klasa ma pełny opis tylko na jednym diagramie. Na pozostałych pojawia się jako szare pudełko z przerywaną ramką i dopiskiem, gdzie jest opisana.
+Model ma 41 klas i interfejsów oraz 13 typów wyliczeniowych, więc dzielimy go na sześć diagramów tematycznych i przegląd pakietów, tak jak przypadki użycia w rozdziale 3. Każda klasa ma pełny opis tylko na jednym diagramie. Na pozostałych pojawia się jako puste pudełko z przerywaną ramką i dopiskiem, gdzie jest opisana.
 
 | Element | Znaczenie |
 |---|---|
@@ -48,7 +48,7 @@ Model ma 41 klas i interfejsów oraz 13 typów wyliczeniowych, więc dzielimy go
 | pusty trójkąt | dziedziczenie: klasa pochodna jest rodzajem klasy bazowej |
 | przerywana linia z trójkątem | realizacja interfejsu |
 | przerywana strzałka | zależność, np. «use» albo «kopiuje przy rezerwacji» |
-| szare tło | klasa wynikająca z usprawnienia SlotIn |
+| zielone tło | klasa wynikająca z usprawnienia SlotIn |
 
 Nazwy klas i metod piszemy bez polskich znaków, bo w tej postaci trafią do kodu.
 

@@ -56,12 +56,12 @@ class Diagram:
 
     # ------------------------------------------------------------------ klasy
     def cls(self, key, x, y, name, attrs=(), methods=(), stereotype=None,
-            abstract=False, improved=False, ref=None, min_w=0):
+            abstract=False, improved=False, ref=None, min_w=0, example=None):
         """Klasa z trzema przegródkami. (x, y) = lewy górny róg.
 
         stereotype: np. "interface", "enumeration" (rysowane jako «…»).
         abstract: nazwa kursywą.
-        improved: szare tło, klasa wynikająca z usprawnienia.
+        improved: zielone tło, klasa wynikająca z usprawnienia.
         ref: klasa z innego diagramu, rysowana tylko z nazwą i dopiskiem.
         """
         attrs, methods = list(attrs), list(methods)
@@ -71,6 +71,8 @@ class Diagram:
         head.append((name, NAME_SIZE, True, abstract, ACCENT))
         if ref:
             head.append((ref, 15, False, True, MUTED))
+        if example:  # konkretny obiekt, żeby klasę dało się zrozumieć bez opisu
+            head.append((example, MEMBER_SIZE, False, True, MUTED))
         widths = [text_width(t, s, b, i) for t, s, b, i, _ in head]
         widths += [text_width(m, MEMBER_SIZE) for m in attrs + methods]
         w = max(widths + [min_w]) + 2 * PAD_X

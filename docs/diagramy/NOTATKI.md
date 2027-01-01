@@ -9,7 +9,7 @@ Stan na 19.11.2026. Rozdział 3 jest gotowy: tekst w `docs/03_przypadki_uzycia_i
 | Lista przypadków użycia i relacji | uzgodniona |
 | Narzędzie | własny generator `ucgen.py` zamiast PlantUML |
 | Diagramy 1–6 i mapa całości | gotowe, bez przecięć linii |
-| Szare tło dla usprawnień | gotowe na wszystkich diagramach |
+| Zielone tło dla usprawnień | gotowe na wszystkich diagramach |
 | Tabela aktorów, główne scenariusze, opis pod diagramami | gotowe w `docs/03_przypadki_uzycia_i_aktywnosc.md` |
 | 3.2 Diagramy aktywności | gotowe: `ad_1_rezerwacja`, `ad_2_szybka_zamiana` (generator `adgen.py`) |
 | Status rozdziału w `README.md` | zaktualizowany |

@@ -65,7 +65,7 @@ Zadanie mówi o „diagramie” przypadków użycia w liczbie pojedynczej. Warto
 | klasy z atrybutami i metodami | diagramy 1–6, 41 klas i interfejsów, 13 enumów | spełnione |
 | asocjacja, dziedziczenie, kompozycja, agregacja | wszystkie cztery, np. `Klient — Wizyta`, `Zadatek → Platnosc`, `Prowizja ◆ DowodProwizji`, `Pracownik ◇ Usluga`; do tego asocjacje skierowane i realizacja interfejsu `ObserwatorWizyty` | spełnione |
 | krotności przy każdej relacji | wszystkie relacje; tabela „Krotności i reguły biznesowe” | spełnione |
-| klasy wynikające z usprawnienia | szare tło; diagramy 4 i 6 w całości, część klas na 2, 3 i 5 | spełnione |
+| klasy wynikające z usprawnienia | zielone tło; diagramy 4 i 6 w całości, część klas na 2, 3 i 5 | spełnione |
 | metody odpowiadające działaniom systemu | tabela „Spójność z rozdziałami 2 i 3”: WF → UC → metoda | spełnione |
 | opis klas i uzasadnienie relacji | tabela relacji pod każdym diagramem | spełnione |
 | zgodność z diagramami z rozdziału 3 | każdy UC-01 do UC-30 ma metodę | spełnione |

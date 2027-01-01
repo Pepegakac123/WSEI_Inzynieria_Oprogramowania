@@ -28,6 +28,6 @@ d.flow(("Sys", "l", 0.75), ("Bramka", "t", 0.5), "zleca pobranie i zwrot\n[HTTPS
 d.flow(("Sys", "b", 0.5), ("Dostawca", "t", 0.5), "wysyła oferty\ni przypomnienia [HTTPS]")
 d.flow(("Admin", "r", 0.8), ("Rejestr", "r", 0.4), "sprawdza NIP\ni właściciela\n[przeglądarka]",
        via=[(1840, 194), (1840, 716)], at=1.5, dashed=True)
-d.note(60, 870, "Szare tło: system, który projektujemy. Linia przerywana: system poza naszą kontrolą."
+d.note(60, 870, "Zielone tło: system, który projektujemy. Linia przerywana: system poza naszą kontrolą."
        " Administrator sprawdza rejestry sam, więc SlotIn nie łączy się z CEIDG i KRS (WF-20).", size=15)
 d.save_png("c4_1_kontekst.png")
