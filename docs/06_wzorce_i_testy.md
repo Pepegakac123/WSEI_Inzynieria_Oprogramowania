@@ -47,7 +47,7 @@ class ListaOczekujacych implements ObserwatorWizyty:
             termin.zaproponujKolejnej(teraz())     // WF-04
         jeśli zdarzenie w {UTWORZONA, PRZELOZONA}:
             dla każdego termin w zwolnioneTerminyPokrywajace(wizyta):
-                termin.zarejestrujWizyte(wizyta)   // RB-08
+                termin.zarejestrujWizyte(wizyta)   // RB-08: bez odwołanych i własnych wizyt klienta
 ```
 
 **Bez wzorca.** `Wizyta` musiałaby znać listę oczekujących, prowizję i licznik nieobecności i wywoływać je po kolei. Gdybyśmy chcieli, żeby po odwołaniu fryzjer dostał SMS, trzeba by zmieniać i testować od nowa kod wizyty. Z wzorcem dopisujemy nową klasę, np. `PowiadomieniePracownika`, która słucha tych samych zdarzeń, a `Wizyta` zostaje bez zmian. Kosztem jest trudniejsze śledzenie, co po kolei się dzieje, bo nie widać tego w jednym miejscu.
@@ -74,14 +74,14 @@ class JednaOsobaPoKolei implements StrategiaOferty:
 
 class WszyscyNaraz implements StrategiaOferty:
     wyslij(termin, lista, teraz):
-        wpisy = lista.wszyscyPasujacy(termin)
+        wpisy = lista.wszyscyPasujacy(termin)      // bez osób, które już odmówiły
         jeśli wpisy puste: termin.wrocDoPuli(); zwróć
         dla każdego wpis w wpisy:                  // wygrywa pierwszy
             oferta = nowaOferta(wpis, termin, wygasa = termin.poczatek, wylaczna = false)
             powiadom(wpis.klient, oferta)
 
 ZwolnionyTermin.zaproponujKolejnej(teraz):
-    strategia = (poczatek - teraz > 2 h) ? JednaOsobaPoKolei : WszyscyNaraz
+    strategia = (poczatek - teraz >= 2 h) ? JednaOsobaPoKolei : WszyscyNaraz
     strategia.wyslij(this, listaSalonu, teraz)
 
 OfertaTerminu.odrzuc(teraz):
@@ -89,7 +89,9 @@ OfertaTerminu.odrzuc(teraz):
     jeśli wylaczna: termin.zaproponujKolejnej(teraz)
 ```
 
-**Bez wzorca.** Obie zasady byłyby w jednej metodzie z długim `if`. Każda następna, np. „najpierw stali klienci”, wydłużałaby go i mogłaby zepsuć dwie poprzednie. Z wzorcem nowa zasada to nowa klasa z własnym testem. Kosztem jest dodatkowy interfejs, choć na razie mamy tylko dwie zasady.
+Pseudokod pomija dwa przypadki. W ciszy nocnej oferty czekają do 7:00 (RB-18). Gdy zabrakło tylko kliknięcia „Będę”, a nikt nie przyjął oferty, termin nie wraca do puli, bo klient nadal ma wizytę (RB-07).
+
+**Bez wzorca.** Obie zasady byłyby w jednej metodzie z długim `if`. Każda następna, np. „najpierw stali klienci”, wydłużałaby go i mogłaby zepsuć dwie poprzednie. Z wzorcem nowa zasada to nowa klasa z własnym testem i jedna zmiana w miejscu wyboru strategii. Kosztem jest dodatkowy interfejs, choć na razie mamy tylko dwie zasady.
 
 <!-- repo -->
 
@@ -142,8 +144,8 @@ Najwięcej testów jest na dole, bo reguły (RB-06, RB-08, RB-10, RB-12) da się
 ### Przykłady testów jednostkowych
 
 ```ts
-// 1. Reguła RB-06: do wizyty ponad 2 h oferta idzie do jednej osoby na 15 minut
-test("3 h do wizyty: jedna osoba, 15 minut", () => {
+// 1. Reguła RB-06: gdy do wizyty są co najmniej 2 h, osoba ma 15 minut na decyzję
+test("3 h do wizyty: 15 minut na decyzję", () => {
   const termin = zwolnionyTermin({ poczatek: "2027-03-05T17:00" });
   const wynik = termin.czasNaDecyzje(new Date("2027-03-05T14:00"));
   expect(wynik).toBe(15);

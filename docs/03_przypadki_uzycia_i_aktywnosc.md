@@ -233,7 +233,7 @@ Na końcu rozliczamy odwołującego. Kto zdążył w darmowym czasie, ma już zw
 
 **Przebiegi bez powodzenia:** klient rezygnuje z odwołania, nikt nie zajmuje terminu przed jego rozpoczęciem, płatność osoby z listy się nie udaje.
 
-Czas na decyzję zależy od tego, ile zostało do wizyty: ponad 2 h to 15 minut. Gdy zostało mniej niż 2 h, oferta idzie do wszystkich naraz i wygrywa pierwsza osoba (WF-04, 3a). Tego wariantu nie ma na diagramie.
+Czas na decyzję zależy od tego, ile zostało do wizyty: co najmniej 2 h to 15 minut. Gdy zostało mniej niż 2 h, oferta idzie do wszystkich naraz i wygrywa pierwsza osoba (WF-04, 3a). Tego wariantu nie ma na diagramie.
 
 Diagram jest na końcu rozdziału.
 

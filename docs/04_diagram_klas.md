@@ -137,9 +137,9 @@ Każdy przypadek użycia z rozdziału 3 ma w modelu metodę, która go wykonuje.
 
 | Obszar | Przypadek użycia i metoda |
 |---|---|
-| 1. Rezerwacja | UC-02 `Salon.czyWidoczny()`, UC-03 `Klient.zarezerwuj()`, UC-06 `ListaOczekujacych.zapisz()`, UC-07 `OfertaTerminu.przyjmij()`, UC-09 `Kupon.wykorzystaj()` |
+| 1. Rezerwacja | UC-02 `Salon.czyWidoczny()` i `Salon.wolneTerminy()`, UC-03 `Klient.zarezerwuj()`, UC-06 `ListaOczekujacych.zapisz()`, UC-07 `OfertaTerminu.przyjmij()`, UC-09 `Kupon.wykorzystaj()` |
 | 2. Odwołanie i potwierdzanie | UC-04 `Wizyta.odwolajPrzezKlienta()`, UC-05 `Wizyta.przeloz()`, UC-08 `Wizyta.potwierdz()`, UC-14 `ZwolnionyTermin.zaproponujKolejnej()` |
-| 3. Konto, obecność i ocena | UC-01 `Uzytkownik.dodajRole()`, UC-10 `PotwierdzenieObecnosci.zeskanuj()`, UC-11 `Sprzeciw.zglos()`, UC-12 `Ocena.wystaw()`, UC-13 `Klient.mojeWizyty()` |
+| 3. Konto, obecność i ocena | UC-01 `Uzytkownik.dodajRole()`, UC-10 `PotwierdzenieObecnosci.zeskanuj()`, UC-11 `Sprzeciw.zglos()`, UC-12 `Ocena.wystaw()`, UC-13 `Klient.mojeWizyty()` i `Pracownik.mojeWizyty()` |
 | 4. Praca salonu | UC-16 `Grafik.ustawGodziny()`, UC-17 `Wizyta.odwolajPrzezSalon()`, UC-18 `Wizyta.oznaczOdbyta()` |
 | 5. Uruchomienie salonu | UC-19 `Wlasciciel.zarejestrujSalon()`, UC-20 `Salon.dodajUsluge()`, UC-21 `ZasadyOdwolan.zmien()`, UC-22 `Wlasciciel.zalozKontoPracownika()`, UC-23 `Wlasciciel.zaimportujKlientow()`, UC-24 `KodQRSalonu.plikDoDruku()` |
 | 6. Rozliczenia i administracja | UC-25 `Abonament.wlacz()`, UC-26 `Prowizja.podwaz()`, UC-27 `Salon.zatwierdz()`, UC-28 `ZgloszeniePodwazenia.uznaj()`, UC-29 `Administrator.nadajRole()`, UC-30 `KonfiguracjaSystemu.zmien()` |

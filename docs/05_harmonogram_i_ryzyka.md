@@ -92,7 +92,7 @@ Szybka Zamiana to prawie jedna czwarta systemu. Ma najwięcej scenariuszy altern
 
 ### Przyjęte parametry
 
-Parametry, których nie ma w tabeli, mają wartość Nominal (1,00, bez wpływu na koszt).
+Mnożniki kosztu, których nie ma w tabeli, mają ocenę Nominal (1,00, bez wpływu na koszt).
 
 | Parametr | Ocena | Uzasadnienie |
 |---|---|---|
@@ -100,6 +100,7 @@ Parametry, których nie ma w tabeli, mają wartość Nominal (1,00, bez wpływu 
 | FLEX swoboda realizacji | High | Zadanie określa tylko obszary systemu, a technologię i proces wybraliśmy sami (ADR-005). |
 | RESL rozpoznanie ryzyk | Low | Nie wybraliśmy jeszcze operatora bramki płatności ani dostawcy SMS, a kolejki nie sprawdziliśmy prototypem. |
 | TEAM współpraca zespołu | High | Zespół pracuje razem od października 2026 nad rozdziałami 1–4 we wspólnym repozytorium. |
+| PMAT dojrzałość procesu | Nominal | Proces jest ustalony (Scrum, code review, testy w CI), ale nie sprawdziliśmy go jeszcze na tym projekcie (wartość 4,68). |
 | RELY wymagana niezawodność | High | Błąd w zadatkach lub kuponach to realna strata pieniędzy klienta albo salonu (NF-03, NF-06). |
 | CPLX złożoność produktu | High | System sam wykonuje zadania z terminem (wygaszanie ofert, cisza nocna) i musi wykluczyć podwójną rezerwację przy równoczesnych próbach (NF-03, NF-04). |
 | APEX doświadczenie w domenie | Low | Zespół nie ma doświadczenia w systemach rezerwacji ani płatnościach online. |
@@ -152,7 +153,7 @@ Osobomiesiąc w COCOMO to 152 godziny pracy, czyli 3,8 tygodnia po 40 godzin. St
 
 Plan opieramy na wariancie realistycznym: 4 osoby i 55 tygodni (12,6 miesiąca). My jesteśmy we dwóch, więc ta sama praca zajęłaby nam ok. 24 miesięcy, dlatego do wyceny przyjmujemy zespół z modelu. Podwojenie zespołu nie skróciłoby projektu o połowę: nowe osoby trzeba wdrożyć, a część etapów i tak musi na siebie czekać.
 
-**Ograniczenie.** Wynik COCOMO obejmuje projektowanie i budowę. Rozpoczęcie projektu i wdrożenie kalkulator podaje osobno: 2,9 i 5,7 osobomiesiąca. Razem wychodzi 56,3 osobomiesiąca, czyli ok. 214 osobotygodni. Cztery osoby przez 55 tygodni dają 220, więc praca się mieści, ale rezerwa jest mała. Jeśli projekt zacznie się opóźniać, najpierw przesuwamy na później panel administratora, a nie testy.
+**Ograniczenie.** Wynik COCOMO obejmuje projektowanie i budowę. Rozpoczęcie projektu i wdrożenie kalkulator podaje osobno: 2,9 i 5,7 osobomiesiąca. Razem wychodzi 56,3 osobomiesiąca, czyli ok. 214 osobotygodni. Cztery osoby przez 55 tygodni dają 220, ale tylko bez urlopów i świąt. Po ich odliczeniu (152 godziny na miesiąc) zostaje ok. 50 osobomiesięcy, czyli brakuje ok. 6. Dlatego 55 tygodni to plan bez rezerwy, a realnie całość z rozpoczęciem i pilotażem może zająć ok. 6 tygodni dłużej. Przy opóźnieniu najpierw odkładamy panel administratora (etap 6), a nie testy.
 
 ### Wariant z AI
 
@@ -173,7 +174,7 @@ Zaczynamy od modelu danych, bo trudno go później zmienić, oraz od prototypu k
 | 3. Salon, usługi i grafik | 10 | rejestracja i zatwierdzenie salonu, usługi, grafik, wolne terminy, wyszukiwarka |
 | 4. Płatności i powiadomienia | 8 | pobranie i zwrot zadatku przez bramkę, SMS i push, zadania z terminem w workerze |
 | 5. Rezerwacja i odwołania | 11 | rezerwacja z zadatkiem, blokada kolizji, odwołanie, przełożenie, odwołanie przez salon, lista wizyt |
-| 6. Panel administratora | 8 | zatwierdzanie salonów, uprawnienia, konfiguracja systemu |
+| 6. Panel administratora | 8 | uprawnienia, konfiguracja systemu |
 | **7. Szybka Zamiana** | **12** | **lista oczekujących, oferty po kolei z czasem na decyzję, cisza nocna, „Będę”, kupon za przejęty termin** |
 | 8. Testy i wdrożenie | 11 | testy obciążeniowe (NF-01, NF-02, NF-11), test współbieżności (NF-03), przegląd bezpieczeństwa i RODO (NF-08, NF-10), testy akceptacyjne, pilotaż w 3 salonach, wdrożenie |
 

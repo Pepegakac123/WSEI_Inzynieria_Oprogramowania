@@ -107,7 +107,7 @@ Najpierw opisujemy funkcje z naszych usprawnień, potem podstawę systemu. Numer
 
 ### WF-05. Przyjęcie oferty terminu
 
-**Aktor:** Klient
+**Aktor:** Klient, Bramka płatności
 
 **Opis:** klient z listy oczekujących przyjmuje zaproponowany termin.
 
@@ -133,12 +133,12 @@ Najpierw opisujemy funkcje z naszych usprawnień, potem podstawę systemu. Numer
 **Opis:** klient potwierdza, że przyjdzie na wizytę, kiedy może ją jeszcze odwołać za darmo.
 
 **Scenariusz podstawowy:**
-1. Na 3 h przed końcem darmowego odwołania system wysyła prośbę o potwierdzenie. Przy domyślnych 24 h darmowego odwołania to 27 h przed wizytą.
+1. Na 3 h przed końcem darmowego odwołania system przypomina o wizycie i prosi o potwierdzenie. Przy domyślnych 24 h darmowego odwołania to 27 h przed wizytą.
 2. Klient klika „Będę”.
 3. System oznacza wizytę jako potwierdzoną i pokazuje to pracownikowi.
 
 **Scenariusze alternatywne:**
-- **1a. Wizyta powstała po chwili, w której prośba miała wyjść:** system nie prosi o potwierdzenie.
+- **1a. Wizyta powstała po chwili, w której prośba miała wyjść:** system wysyła zwykłe przypomnienie 3 h przed wizytą, bez prośby o potwierdzenie. Gdy wypada ono w nocy, wychodzi o 21:00 poprzedniego dnia.
 - **2a. Klient klika „Nie przyjdę”:** system przechodzi do WF-02.
 - **2b. Brak reakcji do 1 h przed końcem darmowego odwołania:** system wysyła drugie przypomnienie.
 - **2c. Brak potwierdzenia do końca darmowego odwołania, wizyta bez zadatku salonu:** system uruchamia kolejkę (WF-04), ale wizyta klienta zostaje do czasu przyjęcia oferty. Gdy ta chwila wypada w ciszy nocnej, kolejka rusza o 7:00 (RB-18).
@@ -361,7 +361,7 @@ Te funkcje ma każda aplikacja do rezerwacji. Rezerwację i odwołanie opisujemy
 
 ### WF-01. Rezerwacja wizyty
 
-**Aktor:** Klient
+**Aktor:** Klient, Bramka płatności
 
 **Opis:** klient rezerwuje wolny termin na wybraną usługę.
 
@@ -384,7 +384,7 @@ Te funkcje ma każda aplikacja do rezerwacji. Rezerwację i odwołanie opisujemy
 
 ### WF-02. Odwołanie wizyty
 
-**Aktor:** Klient
+**Aktor:** Klient, Bramka płatności
 
 **Opis:** klient odwołuje wizytę i przed potwierdzeniem widzi skutki finansowe.
 
@@ -429,7 +429,7 @@ Te funkcje ma każda aplikacja do rezerwacji. Rezerwację i odwołanie opisujemy
 | RB-03 | Czas trwania wizyty wynika z usługi. |
 | RB-04 | Cena wizyty jest ustalana w chwili rezerwacji. Późniejsza zmiana cennika nie ma na nią wpływu. |
 | RB-05 | Zasady odwołania obowiązujące wizytę są ustalane w chwili rezerwacji. |
-| RB-06 | Czas na decyzję wynosi 15 minut, gdy do wizyty zostało ponad 2 h. Poniżej 2 h oferta idzie do wszystkich bez wyłączności. |
+| RB-06 | Czas na decyzję wynosi 15 minut, gdy do wizyty zostały co najmniej 2 h. Poniżej 2 h oferta idzie do wszystkich bez wyłączności. |
 | RB-07 | Klient traci wizytę z powodu braku potwierdzenia tylko wtedy, gdy nie wpłacił zadatku i ktoś inny przyjął ofertę, zanim klient kliknął „Będę”. Zadatek wymagany przez licznik nieobecności (RB-30) nie daje tej ochrony. |
 | RB-08 | Przy odwołaniu po czasie zadatek zamienia się w kupon w takiej części, w jakiej zwolniony termin jest zajęty w chwili jego rozpoczęcia: cały termin to cały zadatek, połowa terminu to połowa zadatku. Reszta zostaje u salonu. Liczą się tylko minuty wspólne ze zwolnionym terminem, każda raz, zajęte przez wizyty innych osób z kolejki albo ze zwykłej rezerwacji. Wizyta zastępcza odwołana przez klienta się nie liczy, a odwołana przez salon albo taka, na którą klient nie przyszedł, liczy się nadal. Do tego momentu kupon jest oczekujący i nie można go użyć. |
 | RB-09 | Klient może mieć najwyżej 3 aktywne wpisy na listach oczekujących. |
