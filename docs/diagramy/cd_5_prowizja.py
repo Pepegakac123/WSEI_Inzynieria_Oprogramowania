@@ -22,6 +22,8 @@ kw, kh = d.cls("Konfig", 1150, 60, "KonfiguracjaSystemu", attrs=[
     "- prowizjaProcent: int",
     "- prowizjaMin: Kwota",
     "- prowizjaMax: Kwota",
+    "- ciszaNocnaOd: Time",
+    "- ciszaNocnaDo: Time",
 ], methods=[
     "+ zmien(zmiany: ZmianaKonfiguracji): void",
 ])
@@ -37,6 +39,7 @@ mw_, mh = d.cls("Oplata", 420, 470, "OplataMiesieczna", attrs=[
 d.cls("Platnosc", 60, 520, "Platnosc", ref="diagram 3", min_w=130)
 pw, ph = d.cls("Prowizja", 980, 430, "Prowizja", improved=True, attrs=[
     "- kwota: Kwota",
+    "- naliczono: DateTime",
     "- status: StatusProwizji",
 ], methods=[
     "_+ oblicz(cena: Kwota, k: KonfiguracjaSystemu): Kwota",
@@ -66,6 +69,7 @@ gw, gh = d.cls("Zgloszenie", 1610, 820, "ZgloszeniePodwazenia", improved=True, a
     "- uzasadnienie: string",
     "- dowodZewnetrzny: Plik [0..1]",
     "- status: StatusZgloszenia",
+    "- powodDecyzji: string [0..1]",
 ], methods=[
     "+ uznaj(): void",
     "+ odrzuc(powod: string): void",
@@ -100,8 +104,8 @@ d.comp(("Prowizja", "b", (x_d - 980) / pw), ("Dowod", "t", 0.4), mw="1", mp="1",
 y_d = 850 + dh * 0.5
 d.assoc(("Dowod", "l", 0.5), ("Wyszukiwanie", "r", (y_d - 850) / yh), "wskazuje", ma="0..*", mb="1",
         arrow="l", ldy=-14)
-d.comp(("Prowizja", "b", 0.6), ("Zgloszenie", "l", 0.3), "podważona przez", mw="1", mp="0..1",
-       via=[(980 + pw * 0.6, 820 + gh * 0.3)], at=1.5, ldy=-14, sa=-1)
+d.comp(("Prowizja", "b", 0.72), ("Zgloszenie", "l", 0.3), "podważona przez", mw="1", mp="0..1",
+       via=[(980 + pw * 0.72, 820 + gh * 0.3)], at=1.5, ldy=-14, sa=-1)
 x_v = 1700 + vw / 2
 d.assoc(("Zgloszenie", "t", (x_v - 1610) / gw), ("Wizyta", "b", 0.5), "wskazuje wcześniejszą\n(np. z innego konta)",
         ma="0..*", mb="0..1", arrow="u", ldx=-120, sa=-1, sb=1, nav=True)

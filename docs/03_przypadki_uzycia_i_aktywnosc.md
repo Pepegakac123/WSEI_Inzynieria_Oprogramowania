@@ -108,7 +108,7 @@ Klient wyszukuje salon (UC-02) i rezerwuje wizytę (UC-03). Jeśli nie ma wolneg
 
 ![Diagram przypadków użycia: odwołanie i potwierdzanie](diagramy/uc_2_odwolanie.png)
 
-Dzień przed wizytą klient potwierdza, że przyjdzie (UC-08). Jeśli wybierze „Nie przyjdę”, system przechodzi do odwołania (UC-04). Odwołanie zwraca zadatek przez Bramkę płatności, jeśli klient zdążył w darmowym czasie. Przełożenie wizyty (UC-05) po czasie darmowego odwołania pobiera przez Bramkę nowy zadatek, a wizytę można przełożyć najwyżej 2 razy. Linia do Bramki obchodzi Dostawcę powiadomień, żeby nie przeciąć innych linii. Zarówno odwołanie, jak i przełożenie zwalniają termin, więc zawsze uruchamiają propozycję dla kolejki (UC-14). Ta z kolei wysyła ofertę przez UC-15.
+Przed końcem darmowego odwołania klient potwierdza, że przyjdzie (UC-08). Jeśli wybierze „Nie przyjdę”, system przechodzi do odwołania (UC-04). Odwołanie zwraca zadatek przez Bramkę płatności, jeśli klient zdążył w darmowym czasie. Przełożenie wizyty (UC-05) po czasie darmowego odwołania pobiera przez Bramkę nowy zadatek, a wizytę można przełożyć najwyżej 2 razy. Linia do Bramki obchodzi Dostawcę powiadomień, żeby nie przeciąć innych linii. Zarówno odwołanie, jak i przełożenie zwalniają termin, więc zawsze uruchamiają propozycję dla kolejki (UC-14). Ta z kolei wysyła ofertę przez UC-15.
 
 ### Diagram 3. Konto, obecność i ocena
 
@@ -140,11 +140,11 @@ Pełne scenariusze z przebiegami alternatywnymi są w rozdziale 2.
 
 **UC-03 Zarezerwuj wizytę (WF-01).** Klient wybiera salon, usługę i pracownika. System pokazuje wolne terminy na 14 dni. Klient wybiera termin, widzi zasady odwołania i wpłaca zadatek, jeśli salon go wymaga. System tworzy wizytę i wysyła potwierdzenie. Gdy wolnych terminów brak, klient może zapisać się na listę oczekujących (UC-06). Przebieg pokazuje diagram aktywności 3.2a.
 
-**UC-04 Odwołaj wizytę (WF-02).** Klient wybiera wizytę i „Odwołaj”. System pokazuje, czy klient dostanie zwrot, kupon, czy straci zadatek. Po potwierdzeniu system zwalnia termin i proponuje go kolejce (UC-14). Przebieg pokazuje diagram aktywności 3.2b.
+**UC-04 Odwołaj wizytę (WF-02).** Klient wybiera wizytę i „Odwołaj”. System pokazuje, czy klient dostanie zwrot, czy kupon, jeśli ktoś przejmie termin. Po potwierdzeniu system zwalnia termin i proponuje go kolejce (UC-14). Przebieg pokazuje diagram aktywności 3.2b.
 
-**UC-07 Przyjmij ofertę terminu (WF-05).** Osoba z listy dostaje ofertę z czasem na decyzję. Klika „Przyjmuję” i wpłaca zadatek. System tworzy wizytę, a odwołujący po czasie widzi kupon jako oczekujący; aktywuje się w chwili rozpoczęcia terminu, jeśli nowe wizyty nadal go wypełniają (RB-08). Gdy oferta wygaśnie, idzie do następnej osoby.
+**UC-07 Przyjmij ofertę terminu (WF-05).** Osoba z listy dostaje ofertę z czasem na decyzję. Klika „Przyjmuję” i wpłaca zadatek. System tworzy wizytę, a odwołujący po czasie widzi kupon jako oczekujący; aktywuje się w chwili rozpoczęcia terminu w części, którą zajmują nowe wizyty (RB-08). Gdy oferta wygaśnie, idzie do następnej osoby.
 
-**UC-08 Potwierdź wizytę (WF-06, WF-24).** Na 24 h przed wizytą system prosi o potwierdzenie „Będę”, a 2 h przed pyta jeszcze raz. Kliknięcie „Nie przyjdę” prowadzi do odwołania. Wizyta bez zadatku i bez potwierdzenia trafia do kolejki, ale klient traci ją dopiero wtedy, gdy ktoś przyjmie ofertę.
+**UC-08 Potwierdź wizytę (WF-06, WF-24).** Na 3 h przed końcem darmowego odwołania system prosi o potwierdzenie „Będę”. W wersji 2 pyta jeszcze raz 2 h przed wizytą. Kliknięcie „Nie przyjdę” prowadzi do odwołania. Wizyta bez zadatku i bez potwierdzenia trafia do kolejki, ale klient traci ją dopiero wtedy, gdy ktoś przyjmie ofertę.
 
 **UC-10 Zeskanuj kod QR (WF-25).** W salonie klient skanuje kod QR, od 30 minut przed do 15 minut po planowanym początku wizyty. System sprawdza kod, czas i odległość od salonu, a potem zapisuje obecność. Dzięki temu salon nie może oznaczyć klienta jako nieobecnego, żeby uniknąć prowizji.
 
@@ -170,17 +170,18 @@ Pokazujemy dwa procesy. Zadanie zaleca rezerwację wizyty (3.2a). Nasze główne
 
 **Tory:** Klient, System, Bramka płatności.
 
-Klient wybiera salon, usługę i pracownika, a System pokazuje wolne terminy na 14 dni. Jeśli ich nie ma, klient może zapisać się na listę oczekujących i proces kończy się oczekiwaniem na ofertę. Gdy termin jest, klient go wybiera i widzi zasady odwołania oraz wymaganą płatność. Zanim system utworzy wizytę, sprawdza jeszcze raz, czy nikt nie zajął terminu w międzyczasie. Jeśli salon wymaga zadatku, pobiera go Bramka płatności. Na końcu System tworzy wizytę, wysyła potwierdzenie i planuje prośbę „Będę” na 24 h przed wizytą.
+Klient wybiera salon, usługę i pracownika, a System pokazuje wolne terminy na 14 dni. Jeśli ich nie ma, klient może zapisać się na listę oczekujących i czekać na ofertę albo zakończyć bez wizyty. Gdy termin jest, klient go wybiera i widzi zasady odwołania oraz wymaganą płatność. Zanim system utworzy wizytę, sprawdza jeszcze raz, czy nikt nie zajął terminu w międzyczasie. Jeśli wizyta wymaga zadatku, System blokuje termin na 5 minut, a zadatek pobiera Bramka płatności. Dzięki temu dwie osoby nie zapłacą za ten sam termin (RB-34). Na końcu System tworzy wizytę, wysyła potwierdzenie i planuje prośbę „Będę” na 3 h przed końcem darmowego odwołania. Zniżkę z kuponu (UC-09) pomijamy na diagramie, żeby go nie zagęszczać.
 
 | Decyzja | Warunki | Co dalej |
 |---|---|---|
-| są wolne terminy? | [tak] / [nie] | wybór terminu / zapis na listę oczekujących |
+| są wolne terminy? | [tak] / [nie] | wybór terminu / pytanie o listę oczekujących |
+| zapisać na listę? | [tak] / [nie] | oczekiwanie na ofertę / koniec bez wizyty |
 | potwierdza? | [tak] / [nie] | dalsza rezerwacja / koniec, wizyta nie powstaje |
 | termin nadal wolny? | [tak] / [nie, ktoś go zajął] | płatność / powrót do odświeżonej listy terminów |
-| salon wymaga zadatku? | [tak] / [nie] | pobranie zadatku / od razu utworzenie wizyty |
-| płatność udana? | [tak] / [nie] | utworzenie wizyty / koniec, można spróbować ponownie |
+| wymagany zadatek? | [tak] / [nie] | blokada terminu i pobranie zadatku / od razu utworzenie wizyty |
+| płatność udana w 5 min? | [tak] / [nie] | utworzenie wizyty / zdjęcie blokady i koniec, można spróbować ponownie |
 
-**Przebiegi bez powodzenia:** klient rezygnuje, termin zajmuje ktoś inny, płatność się nie udaje. W żadnym z nich wizyta nie powstaje.
+**Przebiegi bez powodzenia:** nie ma terminów, klient rezygnuje, termin zajmuje ktoś inny, płatność się nie udaje. W żadnym z nich wizyta nie powstaje.
 
 ### Diagram 3.2b. Odwołanie wizyty i Szybka Zamiana
 
@@ -188,19 +189,21 @@ Klient wybiera salon, usługę i pracownika, a System pokazuje wolne terminy na 
 
 **Tory:** Klient odwołujący, System, Osoba z listy oczekujących, Bramka płatności.
 
-Klient odwołuje wizytę, a System pokazuje mu skutki: zwrot, kupon albo utratę zadatku. Jeśli klient zdążył w darmowym czasie, Bramka płatności zwraca zadatek. Potem System zwalnia termin i sprawdza, czy ktoś na niego czeka. Jeśli tak, blokuje termin dla pierwszej pasującej osoby i wysyła jej ofertę z czasem na decyzję. Gdy osoba odrzuci ofertę albo minie czas, System wraca do kolejki i wybiera następną osobę. Jeśli osoba przyjmie ofertę i zapłaci, System tworzy jej wizytę. Gdy kolejka się skończy, termin wraca do puli i czeka na zwykłą rezerwację aż do swojego rozpoczęcia. Jeśli nikt go nie zarezerwuje, zadatek zostaje u salonu. Gdy nowa wizyta zajmie termin, z kolejki albo ze zwykłej rezerwacji, odwołujący po czasie dostaje kupon o wartości swojego zadatku, ważny 3 miesiące.
+Klient odwołuje wizytę, a System pokazuje mu skutek: zwrot albo kupon, jeśli ktoś przejmie termin. Jeśli klient zdążył w darmowym czasie, Bramka płatności zwraca zadatek. Potem System zwalnia termin i sprawdza, czy ktoś na niego czeka. Jeśli tak, blokuje termin dla następnej osoby, która nie dostała jeszcze oferty, i wysyła jej ofertę z czasem na decyzję. Gdy osoba odrzuci ofertę albo minie czas, System wraca do kolejki. Gdy osoba przyjmie ofertę, ma 5 minut na płatność. Nieudaną płatność może powtórzyć, dopóki oferta trwa. Jeśli oferta w tym czasie wygasła, System oddaje ewentualną spóźnioną wpłatę i pyta następną osobę. Gdy kolejka się skończy, termin wraca do puli i może go zająć zwykła rezerwacja.
+
+Na końcu rozliczamy odwołującego. Kto zdążył w darmowym czasie, ma już zwrot i proces się kończy. Kto odwołał po czasie, czeka do chwili rozpoczęcia terminu. Wtedy System liczy, jaką część terminu zajmują wizyty innych osób, i aktywuje kupon na taką samą część zadatku, ważny 3 miesiące (RB-08). Jeśli termin jest pusty, zadatek zostaje u salonu.
 
 | Decyzja | Warunki | Co dalej |
 |---|---|---|
 | potwierdza? | [tak] / [nie] | odwołanie / koniec, wizyta bez zmian |
-| w darmowym czasie? | [tak] / [nie] | zwrot zadatku / zadatek czeka na wynik kolejki |
+| w darmowym czasie? | [tak] / [nie] | zwrot zadatku / zadatek czeka na rozliczenie |
 | czy ktoś czeka? | [tak] / [nie] | oferta dla następnej osoby / termin wraca do puli |
-| zarezerwowany przed startem? | [tak] / [nie] | sprawdzenie kuponu jak po przyjęciu oferty / koniec, zadatek dla salonu |
 | odpowiedź na ofertę? | [przyjmuje] / [odrzuca / minął czas] | płatność / powrót do kolejki |
-| płatność udana? | [tak] / [nie, oferta trwa] | utworzenie wizyty / ponowna próba w czasie oferty |
-| odwołanie po czasie? | [tak] / [nie] | kupon dla odwołującego / bez kuponu, zadatek już zwrócono |
+| płatność udana? | [tak] / [nie, oferta trwa] / [nie, oferta wygasła] | utworzenie wizyty / ponowna próba / zwrot spóźnionej wpłaty i powrót do kolejki |
+| odwołanie po czasie? | [tak] / [nie] | rozliczenie w chwili rozpoczęcia terminu / koniec, zadatek już zwrócono |
+| ktoś zajął termin? | [tak] / [nie] | kupon za zajętą część / koniec, zadatek dla salonu |
 
-**Przebiegi bez powodzenia:** klient rezygnuje z odwołania, nikt z listy nie przyjmuje terminu i nikt nie rezerwuje go przed rozpoczęciem, płatność osoby z listy się nie udaje.
+**Przebiegi bez powodzenia:** klient rezygnuje z odwołania, nikt nie zajmuje terminu przed jego rozpoczęciem, płatność osoby z listy się nie udaje.
 
 Czas na decyzję zależy od tego, ile zostało do wizyty: ponad 2 h to 15 minut. Gdy zostało mniej niż 2 h, oferta idzie do wszystkich naraz i wygrywa pierwsza osoba (WF-04, 3a). Ten wariant pomijamy na diagramie, żeby go nie zagęszczać.
 

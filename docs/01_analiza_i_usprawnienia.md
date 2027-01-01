@@ -63,23 +63,23 @@ Budujemy aplikację **Zwolnione** (punkt 1.7) z trzema usprawnieniami. Szybka Za
 
 > **Gdy zwalnia się termin, aplikacja sama szuka na niego osoby, a zadatek odwołującego zamienia się w kupon na kolejną wizytę.**
 
-1. **„Będę”.** Dzień przed wizytą klient potwierdza, że przyjdzie.
+1. **„Będę”.** Mniej więcej dzień przed wizytą, 3 h przed końcem darmowego odwołania, klient potwierdza, że przyjdzie. Jeśli nie może, zdąży jeszcze odwołać bez straty.
 2. **Jasne skutki.** Przy odwołaniu klient widzi, co stanie się z jego zadatkiem, zanim potwierdzi.
 3. **Kolejka.** Wolny termin dostaje **po kolei jedna osoba** z listy oczekujących i termin czeka tylko na nią. Brak odpowiedzi oznacza, że oferta przechodzi do następnej osoby.
-4. **Kupon.** Gdy ktoś przejmie termin po późnym odwołaniu, odwołujący dostaje kupon o wartości zadatku, ważny 3 miesiące w tym salonie. Kupon to kwota w aplikacji, a nie zwrot gotówki. Jeśli nikt nie przejmie terminu, zadatek zostaje u salonu.
+4. **Kupon.** Gdy ktoś przejmie termin po późnym odwołaniu, odwołujący dostaje kupon o wartości zadatku, ważny 3 miesiące w tym salonie. Gdy nowa wizyta zajmie tylko część terminu, kupon jest odpowiednio mniejszy. Kupon to kwota w aplikacji, a nie zwrot gotówki. Jeśli nikt nie przejmie terminu, zadatek zostaje u salonu.
 
-**Przykład:** Kamil ma wizytę u barbera Tomka w piątek o 17:00 i wpłacił 30 zł. W czwartek wieczorem odwołuje po czasie. Kasia z listy ma 15 minut, ale nie odpowiada. Marek przyjmuje termin i wpłaca własne 30 zł. Kamil dostaje kupon na 30 zł, więc kolejne strzyżenie za 100 zł kosztuje go 70 zł.
+**Przykład:** Kamil ma wizytę u barbera Tomka w piątek o 17:00 i wpłacił 30 zł. W czwartek wieczorem odwołuje po czasie. Kasia z listy ma 15 minut, ale nie odpowiada. Marek przyjmuje termin i wpłaca własne 30 zł. W piątek o 17:00 Marek nadal ma ten termin, więc Kamil dostaje kupon na 30 zł i kolejne strzyżenie za 100 zł kosztuje go 70 zł.
 
 | Do wizyty zostało | Czas na decyzję | Kto dostaje ofertę |
 |---|---|---|
 | ponad 2 h | 15 minut | jedna osoba |
 | mniej niż 2 h | bez wyłączności | wszyscy, wygrywa pierwszy |
 
-Między 22:00 a 7:00 oferty nie wychodzą. Klient zapisuje się na okno czasowe (np. „pn–śr po 16:00”) i wybranego lub dowolnego pracownika. Gdy klient bez zadatku nie kliknie „Będę”, termin trafia do kolejki 12 h przed wizytą, ale klient traci go dopiero wtedy, gdy ktoś inny go weźmie.
+Między 22:00 a 7:00 oferty nie wychodzą. Klient zapisuje się na okno czasowe (np. „pn–śr po 16:00”) i wybranego lub dowolnego pracownika. Gdy klient bez zadatku nie kliknie „Będę”, termin trafia do kolejki, gdy minie czas darmowego odwołania, ale klient traci go dopiero wtedy, gdy ktoś inny go weźmie.
 
 **Wariant: Zaliczka za projekt.** U tatuażysty część pracy powstaje przed wizytą, więc płatność z góry dzielimy na dwie części: **opłatę za przygotowanie** (zostaje u salonu, gdy projekt jest gotowy) i **zadatek za termin** (może stać się kuponem jak wyżej). Fryzjer czy barber ustawia tylko zadatek.
 
-**Dlaczego to się opłaca:** salon niczego nie oddaje od ręki, ma pełny grafik i powracającego klienta. Klient nie traci pieniędzy za termin, który ktoś przejął. Osoba z listy ma pewność, że termin na nią czeka.
+**Dlaczego to się opłaca:** dziś klient, który minął termin darmowego odwołania, traci zadatek tak samo, gdy odwoła, i gdy po prostu nie przyjdzie. Kupon daje mu powód, żeby uprzedzić. Salon oddaje za to część podwójnego zarobku jako zniżkę na kolejną wizytę, ale zapełnia więcej terminów i zyskuje powracającego klienta. Klient może odzyskać zadatek jako zniżkę, gdy ktoś przejął termin. Osoba z listy ma pewność, że termin na nią czeka.
 
 ### Usprawnienie 2: Prowizja z limitem i dowodem
 
@@ -95,7 +95,7 @@ Kwoty netto, nasze stawki to założenia zespołu. Prowizja powstaje tylko wtedy
 
 **Przykład:** Ania wpisuje „koloryzacja Kraków” i z wyników rezerwuje farbowanie za 300 zł w salonie, w którym nie była. Salon oddaje nam 30 zł, a w Booksy byłoby to 105–135 zł. Za kolejne wizyty Ani i za koleżankę z Instagrama salonu nie płaci nic.
 
-Niską prowizję mają też inni (Fresha ok. 20%, Treatwell ok. 35% w Wielkiej Brytanii). Wyróżnia nas połączenie limitu i dowodu.
+Prowizja w Booksy dotyczy salonów, które włączyły Boost. Bez niego 3 pracowników kosztuje w Booksy 215 zł miesięcznie, a u nas 169 zł. Sama niska prowizja nie jest nowością: mają ją też inni (Fresha, Treatwell). Traktujemy ją jako uczciwszy cennik, a wyróżnia nas Szybka Zamiana.
 
 ### Usprawnienie 3: Potwierdzona obecność
 
@@ -116,8 +116,8 @@ Dziś jeden przycisk „nieobecny” decyduje o zadatku, prowizji i prawie do oc
 |---|---|---|
 | Kto dostaje ofertę terminu | wszyscy naraz | **po kolei jedna osoba** |
 | Czy termin czeka | nie | **tak, 15 minut** |
-| Zadatek odwołującego | decyduje salon | **kupon, jeśli termin przejęto** |
-| Prowizja za nowego klienta | do 45%, max 250 zł | **10%, max 30 zł, z dowodem** |
+| Zadatek odwołującego | decyduje salon | **kupon za przejętą część terminu** |
+| Prowizja za nowego klienta | do 45%, max 250 zł (z Boost) | **10%, max 30 zł, z dowodem** |
 | Kto decyduje o nieobecności | salon | **skan QR klienta ma pierwszeństwo** |
 | Płatna promocja w wyszukiwarce | Boost | **brak** |
 
@@ -135,7 +135,7 @@ Samą kolejkę mają też Fresha, Vagaro i Zenoti. Nowe jest połączenie kolejk
 | 3. Przypadki użycia i aktywność | „Zapisz się na listę”, „Przyjmij ofertę”, „Potwierdź wizytę”, „Zeskanuj kod QR”; diagram 3.2b z kolejką |
 | 4. Diagram klas | pakiety 4–6, m.in. `ListaOczekujacych`, `OfertaTerminu`, `Kupon`, `Prowizja`, `PotwierdzenieObecnosci` |
 | 5. Harmonogram i ryzyka | Szybka Zamiana jako osobny etap MVP i ryzyka z nią związane |
-| 6. Wzorce i testy | Observer, State, Strategy; test „dwie osoby przyjmują ten sam termin” |
+| 6. Wzorce i testy | Observer, Strategy; test „dwie osoby przyjmują ten sam termin” |
 
 ---
 
@@ -144,7 +144,7 @@ Samą kolejkę mają też Fresha, Vagaro i Zenoti. Nowe jest połączenie kolejk
 **Wspólna myśl:** w Booksy o pieniądzach w sporze decyduje jedno kliknięcie jednej strony. U nas decyduje to, co zapisał system: przejęty termin (kupon), droga klienta z wyszukiwarki (prowizja) i skan kodu w salonie (obecność).
 
 1. Odpowiadają na największe skargi: prowizje u salonów i zadatki u klientów.
-2. Pomagają obu stronom: nie zabierają pieniędzy jednej stronie, żeby dać je drugiej.
+2. Pomagają obu stronom: salon oddaje część podwójnego zarobku, a w zamian klienci uprzedzają, że nie przyjdą, i termin można zapełnić.
 3. Działają z BLIK-iem i Google Pay: kupon jest w aplikacji, nie wymaga zwrotu na kartę.
 4. Zmieniają działanie systemu: rezerwacje, wyszukiwanie, powiadomienia i rozliczenia.
 

@@ -7,11 +7,16 @@ sw, sh = d.cls("Salon", 520, 60, "Salon", attrs=[
     "- id: UUID",
     "- nazwa: string",
     "- nip: string",
+    "- adres: Adres",
+    "- polozenie: Wspolrzedne",
     "- status: StatusSalonu",
+    "- powodOdrzucenia: string [0..1]",
     "- oplaconyDo: Date [0..1]",
 ], methods=[
     "+ zatwierdz(): void",
     "+ odrzuc(powod: string): void",
+    "+ poprawZgloszenie(dane: DaneSalonu): void",
+    "+ ustawOplaconyDo(data: Date): void",
     "+ czyWidoczny(dzis: Date): boolean",
     "+ dodajUsluge(nazwa: string, cena: Kwota, minuty: int): Usluga",
     "+ wolneTerminy(usluga: Usluga, od: Date, dni: int): Termin[]",
@@ -32,6 +37,7 @@ d.cls("KodQR", 1300, 255, "KodQRSalonu", improved=True, attrs=[
 ], methods=[
     "+ generujNowy(): void",
     "+ pasuje(token: string): boolean",
+    "+ plikDoDruku(): Plik",
 ])
 d.cls("Import", 1300, 580, "ImportowanyKlient", improved=True, attrs=[
     "- telefon: string",
@@ -46,6 +52,7 @@ uw, uh = d.cls("Usluga", 1300, 800, "Usluga", attrs=[
     "- aktywna: boolean",
 ], methods=[
     "+ zmienCene(cena: Kwota): void",
+    "+ zmienCzasTrwania(minuty: int): void",
 ])
 pw, ph = d.cls("Pracownik", 680, 840, "Pracownik", ref="diagram 1", min_w=150)
 gw, gh = d.cls("Grafik", 60, 590, "Grafik", methods=[
@@ -88,7 +95,7 @@ d.assoc(("Salon", "b", 0.45), ("Pracownik", "t", 0.5), "zatrudnia", ma="1", mb="
         via=[(sx + sw * 0.45, 760), (px + pw / 2, 760)], at=0.5, ldx=0, ldy=-14, sa=-1)
 # pracownik ◇ usługi, które wykonuje
 d.aggr(("Pracownik", "r", 0.5), ("Usluga", "l", (py + ph / 2 - 800) / uh), "wykonuje", mw="0..*",
-       mp="1..*", ldy=-14)
+       mp="0..*", ldy=-14)
 # pracownik ◆ grafik ◆ przedziały
 d.comp(("Pracownik", "l", 0.5), ("Grafik", "b", 0.75), mw="1", mp="1",
        via=[(60 + gw * 0.75, py + ph / 2)], sa=-1)

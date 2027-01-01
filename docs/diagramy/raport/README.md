@@ -1,5 +1,7 @@
 # Diagramy Zwolnione · diagramy-redesign
 
+> Raport z 18.12.2026. Od 01.01.2027 składowe pominięte na rysunkach wróciły na diagramy klas, a `ad_1` i `ad_2` przebudowano po zmianie reguł. Porównania PDF pokazują stan z 18.12. Aktualne są PNG i [arkusze A4](../diagramy-A4.pdf).
+
 [Porównanie A4](diagramy-A4.pdf) i [porównanie 1920 × 1080](diagramy-FHD.pdf) mają po 36 stron. Każda para pokazuje ten sam rysunek przed zmianą i po niej, w kolejności z tabeli. Są to cyfrowe podglądy PNG, bez próby na papierze ani na rzutniku.
 
 **Do druku** użyj [wektorowych arkuszy A4](../diagramy-A4.pdf) w skali 100%. Nagłówek podaje numer wiersza i kolumny. Sąsiednie strony częściowo się pokrywają, więc można je złożyć. To 58 stron dla całego zestawu. Warto wybrać potrzebny zakres. Skala 9/14 pt na jednostkę SVG daje 9,6 pt dla legendy 15 i 10,3 pt dla pól 16. Pełny PNG na jednej stronie rozdziału nadal nie osiąga 9 pt dla wszystkich opisów. Przykładowo przy szerokości 180 mm i 2000 jednostkach pole 16 ma około 4,1 pt. Na ekranie długie aktywności również wymagają powiększenia.
@@ -27,9 +29,7 @@
 
 ## Zakres i uwagi
 
-Zachowano identyfikatory, klasy, krotności, relacje, warianty błędne i zakres wersji 2. Szarość nadal oznacza usprawnienie. Układy UC już mieściły się w limicie siedmiu przypadków. Nazwy plików i treść rozdziałów pozostały bez zmian. [Wykaz pominiętych składowych](skladowe.md) uzupełnia tabele relacji z rozdziału 4.
-
-Do potwierdzenia pozostaje ścieżka w ad_2 po nieudanej płatności. Rysunek przewiduje ponowienie, gdy oferta trwa. Co dzieje się po wygaśnięciu oferty podczas płatności? Zachowano oryginalny przebieg.
+Zachowano identyfikatory, klasy, krotności, relacje, warianty błędne i zakres wersji 2. Szarość nadal oznacza usprawnienie. Układy UC już mieściły się w limicie siedmiu przypadków. Nazwy plików i treść rozdziałów pozostały bez zmian.
 
 ## Odtwarzanie
 

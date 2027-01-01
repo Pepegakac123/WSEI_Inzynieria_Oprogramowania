@@ -2,7 +2,7 @@
 
 Budujemy aplikację do rezerwowania wizyt u fryzjerów, barberów, kosmetyczek, fizjoterapeutów, groomerów i tatuażystów, podobną do Booksy. Nazywamy ją **Zwolnione**, ze sloganem „Żaden termin nie przepada”.
 
-Pełna analiza jest w [rozdziale 1](01_analiza_i_usprawnienia.md), a dokładne zasady w [rozdziale 2](02_wymagania.md) (reguły RB-01 do RB-33).
+Pełna analiza jest w [rozdziale 1](01_analiza_i_usprawnienia.md), a dokładne zasady w [rozdziale 2](02_wymagania.md) (reguły RB-01 do RB-35).
 
 ## Wiadomość w windzie (ok. 1 minuty)
 
@@ -35,16 +35,18 @@ Pełna analiza jest w [rozdziale 1](01_analiza_i_usprawnienia.md), a dokładne z
 |---|---|
 | Czym jest kupon? | Kwotą w aplikacji, którą klient odlicza od kolejnej wizyty w tym samym salonie. To nie gotówka. Ważny 3 miesiące, potem pieniądze zostają u salonu. |
 | Dlaczego kupon, a nie zwrot? | Przy zwrocie salon tylko traci i nie miałby powodu tego włączać. Kupon zatrzymuje pieniądze w salonie i daje klientowi powód, żeby wrócić. |
-| Co jeśli termin weźmie ktoś spoza listy? | Też liczy się jako przejęty. Wystarczy, że nowe wizyty zajmą co najmniej połowę zwolnionego czasu. |
-| Co jeśli dwie osoby klikną naraz? | Termin dostaje pierwsza, druga widzi, że jest zajęty (NF-03). |
-| Co jeśli ktoś ignoruje oferty? | Oferta przechodzi dalej. Po 3 zignorowanych z rzędu wpis jest wyłączany na 7 dni. |
+| Co jeśli termin weźmie ktoś spoza listy? | Też liczy się jako przejęty. Gdy nowa wizyta zajmie tylko część terminu, kupon jest odpowiednio mniejszy: połowa terminu to połowa zadatku. |
+| Co jeśli dwie osoby klikną naraz? | Termin dostaje pierwsza, druga widzi, że jest zajęty (NF-03). Na czas płatności termin jest zablokowany na 5 minut. |
+| Do kiedy odwołanie jest darmowe? | Ustala salon: od 6 do 48 h przed wizytą, domyślnie 24 h. O „Będę” pytamy 3 h przed tą granicą, więc klient zdąży odwołać bez straty. |
+| Co jeśli to salon odwoła zastępcę? | Kupon zostaje, bo odwołujący nie odpowiada za decyzję salonu. |
+| Co jeśli ktoś ignoruje oferty? | Oferta przechodzi dalej. Po 3 zignorowanych z rzędu wpis jest wyłączany, a ponownie zapisać się można po 7 dniach. |
 | Ile wpisów na listach może mieć klient? | Najwyżej 3 aktywne. |
 | Co jeśli nikt nie przyjmie oferty? | Termin wraca do puli wolnych, a zadatek zostaje u salonu. |
-| Co jeśli klient nie kliknie „Będę”? | Wizyta z zadatkiem zostaje. Bez zadatku termin trafia do kolejki 12 h przed, ale klient traci go dopiero, gdy ktoś inny go weźmie. |
+| Co jeśli klient nie kliknie „Będę”? | Wizyta z zadatkiem zostaje. Bez zadatku termin trafia do kolejki, gdy minie czas darmowego odwołania, ale klient traci go dopiero, gdy ktoś inny go weźmie. |
 | Co jeśli wizytę odwołuje salon? | Klient dostaje pełny zwrot albo przenosi płatność na nowy termin. |
 | Czy salon musi brać zadatki? | Nie. Bez zadatku działają „Będę” i kolejka, tylko bez kuponu. |
 | Z czego żyje aplikacja? | Z abonamentu i prowizji za nowych klientów. Nie sprzedajemy promocji w wyszukiwarce. |
-| Ile salon zapłaci w porównaniu z Booksy? | 3 pracowników, 10 nowych klientów po 150 zł: 319 zł zamiast 740–890 zł netto. |
+| Ile salon zapłaci w porównaniu z Booksy? | 3 pracowników, 10 nowych klientów po 150 zł: 319 zł zamiast 740–890 zł netto w Booksy z włączonym Boost. Bez Boost Booksy kosztuje 215 zł, ale nie promuje salonu. U nas sam abonament to 169 zł. |
 | Co jeśli klient obejrzał salon u nas, a zarezerwował z Instagrama? | Prowizji nie ma. Liczy się tylko przejście z wyników prosto do rezerwacji, do 60 minut. |
 | Co jeśli salon uważa prowizję za niesłuszną? | Ma 30 dni na zgłoszenie z dowodem, rozstrzyga administrator. |
 | Czy salon może oznaczyć nieobecność, żeby nie płacić prowizji? | Nie, jeśli klient zeskanował kod. Bez skanu tak, ale przy 30 zł mało się to opłaca. |

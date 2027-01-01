@@ -6,6 +6,7 @@ uw, uh = d.cls("Uzytkownik", 60, 70, "Uzytkownik", attrs=[
     "- id: UUID",
     "- imie: string",
     "- telefon: string",
+    "- utworzono: DateTime",
 ], methods=[
     "+ dodajRole(rola: Rola): void",
     "+ odbierzRole(rola: Rola): void",
@@ -15,6 +16,7 @@ rw, rh = d.cls("Rola", 800, 100, "Rola", abstract=True, attrs=[
     "# aktywnaOd: DateTime",
     "# aktywna: boolean",
 ], methods=[
+    "+ dezaktywuj(): void",
 ])
 
 d.cls("Klient", 60, 440, "Klient", attrs=[
@@ -23,11 +25,13 @@ d.cls("Klient", 60, 440, "Klient", attrs=[
     "+ zarezerwuj(termin: Termin): Wizyta",
     "+ wymagajZadatku(do: Date): void",
     "+ minimalnyZadatek(cena: Kwota, dzis: Date): Kwota",
+    "+ mojeWizyty(): Wizyta[]",
 ])
 d.cls("Pracownik", 680, 440, "Pracownik", attrs=[
     "- wyswietlanaNazwa: string",
 ], methods=[
     "+ mojeWizyty(dzien: Date): Wizyta[]",
+    "+ przypiszUsluge(u: Usluga): void",
 ])
 d.cls("Wlasciciel", 1040, 440, "Wlasciciel", methods=[
     "+ zarejestrujSalon(dane: DaneSalonu): Salon",
@@ -41,7 +45,7 @@ d.cls("Administrator", 1660, 300, "Administrator", methods=[
 
 d.cls("Salon", 900, 720, "Salon", ref="diagram 2")
 
-pw, ph = d.cls("Powiadomienie", 1240, 60, "Powiadomienie", attrs=[
+pw, ph = d.cls("Powiadomienie", 1170, 60, "Powiadomienie", attrs=[
     "- tresc: string",
     "- kanal: Kanal",
     "- wyslano: DateTime",

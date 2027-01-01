@@ -16,6 +16,6 @@ Pierwsza wersja modelu dawała klasie `Wizyta` metody skanu kodu QR, sprzeciwu i
 ## Konsekwencje
 
 - Pakiety 1–3 nie znają klas z pakietów 4–6. Nowe usprawnienie dodaje się jako kolejnego obserwatora, bez zmian w `Wizyta`.
-- Kupon za termin przejęty spoza kolejki działa bez osobnej ścieżki w WF-01: lista oczekujących dostaje zdarzenie `UTWORZONA` i sprawdza, czy nowa wizyta pokrywa zwolniony termin.
+- Kupon za termin przejęty spoza kolejki działa bez osobnej ścieżki w WF-01: lista oczekujących dostaje zdarzenie `UTWORZONA` albo `PRZELOZONA` i sprawdza, czy nowa wizyta pokrywa zwolniony termin.
 - Kolejność obsługi zdarzenia przez kilku obserwatorów nie może mieć znaczenia. Gdyby miała, trzeba będzie ją jawnie ustalić.
 - To ten sam wzorzec Observer, który rozdział 6 opisuje dla kolejki.

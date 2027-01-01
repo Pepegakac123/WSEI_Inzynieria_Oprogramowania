@@ -42,7 +42,7 @@ Nazwa robocza **Zwolnione**, slogan „Żaden termin nie przepada”. Konwencja 
 - Analiza 509 opinii (App Store, Google Play, Trustpilot) i ok. 6 wątków z Reddita: `research/`, rozdział 1.
 - 31 WF, 33 reguły biznesowe, 14 NF z liczbami: `docs/02_wymagania.md`.
 - 30 przypadków użycia, mapa + 6 diagramów, 2 diagramy aktywności: `docs/diagramy/uc_*.png`, `ad_*.png`.
-- 38 klas i interfejsów, 13 enumów, 6 diagramów klas bez cyklu zależności pakietów (Observer), C4 poziom 1–2, 6 ADR: `docs/diagramy/cd_*.png`, `c4_*.png`, `docs/adr/`.
+- 41 klas i interfejsów, 13 enumów, 6 diagramów klas bez cyklu zależności pakietów (Observer), C4 poziom 1–2, 6 ADR: `docs/diagramy/cd_*.png`, `c4_*.png`, `docs/adr/`.
 - Przykłady liczbowe: Kamil (30 zł zadatku → kupon), Ania (prowizja 30 zł zamiast 105–135 zł), Ola (tatuaż 200 + 100 zł).
 - Brak: prawdziwych użytkowników, wdrożenia, ekranów aplikacji. Stawki abonamentu i prowizji to założenia zespołu. Nie wolno pokazywać wymyślonych ekranów jako istniejącej aplikacji ani wymyślonych wyników badań.
 

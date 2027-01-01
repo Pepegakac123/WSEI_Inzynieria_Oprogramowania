@@ -1,6 +1,6 @@
 # Kontekst projektu w pigułce
 
-> Stan na 05.12.2026, po rozdziałach 1–4. Plik roboczy: wystarczy go przeczytać, żeby pisać rozdziały 5 i 6 bez czytania 2000 linii dokumentu.
+> Stan na 01.01.2027. Plik roboczy: skrót projektu, ustalenia i plan.
 
 ## Projekt
 
@@ -12,7 +12,7 @@
 
 | Usprawnienie | Jak działa w jednym zdaniu | Kluczowe liczby |
 |---|---|---|
-| **Szybka Zamiana** (główne) | „Będę” dzień przed wizytą; zwolniony termin dostaje po kolei jedna osoba z listy oczekujących; jeśli ktoś przejmie termin po późnym odwołaniu, odwołujący dostaje kupon o wartości zadatku | wyłączność 15 min (>6 h do wizyty), 5 min (2–6 h), <2 h: wszyscy naraz; cisza nocna 22–7; kupon ważny 3 mies.; max 3 wpisy na klienta |
+| **Szybka Zamiana** (główne) | „Będę” przed końcem darmowego odwołania; zwolniony termin dostaje po kolei jedna osoba z listy oczekujących; jeśli ktoś przejmie termin po późnym odwołaniu, odwołujący dostaje kupon za zajętą część terminu (cały termin = cały zadatek) | wyłączność 15 min (>2 h do wizyty), <2 h: wszyscy naraz; cisza nocna 22–7; „Będę” 3 h przed końcem darmowego odwołania (salon ustala 6–48 h, domyślnie 24 h); kupon proporcjonalny do zajętej części terminu, ważny 3 mies.; blokada na płatność 5 min; max 3 wpisy na klienta |
 | wariant: Zaliczka za projekt | płatność z góry = opłata za przygotowanie (zostaje u salonu) + zadatek za termin (może stać się kuponem) | tylko usługi z pracą przed wizytą, np. tatuaż |
 | **Prowizja z limitem i dowodem** | prowizja tylko za nowego klienta z naszej wyszukiwarki, z zapisanym dowodem drogi; salon może ją podważyć | 10% ceny, min 5 zł, max 30 zł; abonament 119 zł + 25 zł/pracownik; podważenie do 30 dni |
 | **Potwierdzona obecność** | pytanie 2 h przed, skan QR w salonie wygrywa z „nieobecny”, sprzeciw „Byłem”, licznik nieobecności | skan od −30 do +15 min, do 200 m; 2 nieobecności/6 mies. → zadatek 20% przez 3 mies. |
@@ -27,11 +27,11 @@ Szczegóły płatności (bramka zewnętrzna: tylko „pobierz/zwróć”), faktu
 |---|---|---|
 | Aktorzy | 6: Klient, Pracownik, Właściciel, Administrator, Bramka płatności, Dostawca powiadomień | rozdz. 2 i 3 |
 | Wymagania funkcjonalne | WF-01 … WF-31 | rozdz. 2.1 |
-| Reguły biznesowe | RB-01 … RB-33 | rozdz. 2.1 |
+| Reguły biznesowe | RB-01 … RB-35 | rozdz. 2.1 |
 | Wymagania niefunkcjonalne | NF-01 … NF-14 | rozdz. 2.2 |
 | Przypadki użycia | UC-01 … UC-30, 6 diagramów + mapa | rozdz. 3 |
 | Diagramy aktywności | 3.2a rezerwacja, 3.2b odwołanie + Szybka Zamiana | rozdz. 3 |
-| Klasy | 38 klas i interfejsów, 13 enumów, 6 pakietów | rozdz. 4 |
+| Klasy | 41 klas i interfejsów, 13 enumów, 6 pakietów | rozdz. 4 |
 | Decyzje architektoniczne | ADR-001 … ADR-006 | `docs/adr` |
 
 **Pakiety (= naturalne moduły i etapy):**
@@ -73,8 +73,10 @@ TypeScript wszędzie. Aplikacja mobilna w React Native (klient), web w React (sa
 | Rozdział | Status |
 |---|---|
 | 1–5 | ✅ gotowe, po przeglądach (Opus, Gemini, Codex; raporty lokalnie w `research/`) |
-| 6. Wzorce i testy | ✅ napisany 18.12 (Observer, State, Strategy; piramida 70/20/10) |
+| 6. Wzorce i testy | ✅ napisany 18.12 (Observer i Strategy; State odrzucony z uzasadnieniem; piramida 70/20/10) |
 | 7. Prezentacja | roboczy szkic: 12 slajdów + 15 zapasowych (PDF), **do przebudowy razem z użytkownikiem** (plan niżej) |
+
+**Zmiany reguł (01.01.2027, po pięciu niezależnych recenzjach, zaakceptowane przez użytkownika):** kupon proporcjonalny zamiast progu 50% (RB-08), „Będę” liczone od darmowego odwołania (WF-06, RB-35), blokada 5 min na płatność i zwrot spóźnionej wpłaty (RB-34), zastępca odwołany przez salon nadal się liczy, składowe klas przywrócone na diagramach, wzorzec State usunięty, ryzyko R-07 (pusta lista na starcie), wymagania oznaczone MVP/v2. Ma pierwszeństwo przed opisem z 18.12 poniżej.
 
 **Zmiany reguł po przeglądach (18.12):** jeden czas na decyzję (15 min, poniżej 2 h do wszystkich), cisza nocna 22–7 bez wyjątku z początkiem kolejki o 21:00, kupon jest oczekujący i aktywuje się w chwili rozpoczęcia terminu, jeśli wizyty zastępcze nadal pokrywają co najmniej połowę (RB-08, WF-07). Reszta pozostaje jako „wersja 2” bez przenumerowywania ID.
 
@@ -96,8 +98,12 @@ Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez ca�
 3. **Przebudowujemy całą prezentację i mocno ją przycinamy do 5 minut** (patrz „Wymagania prezentacji”). Obecne 12 slajdów to materiał wyjściowy. Zasada: jedna rzecz na slajdzie, kolega mówi krótki początek i dwa zdania na końcu.
 4. Po każdym rozdziale: aktualizacja `plan_i_skrypt.md`, `index.html` i PDF (Playwright z `preferCSSPageSize`, 1920×1080).
 
+**Ustalenia z 01.01.2027:** idziemy etapami, powoli, od rozdziału 1 do 6. W każdym etapie: (1) proste wytłumaczenie użytkownikowi, (2) slajd i scenariusz do prezentacji, jeśli rozdział coś do niej wnosi, (3) szkic tej części finalnego dokumentu. Prezentacja dostaje nowy wygląd i szablon. Kolega potrzebuje bardzo prostych slajdów, scenariusza łatwego do czytania na głos i krótkiego wprowadzenia w projekt. Obecne 12 slajdów, `plan_i_skrypt.md` i `Zwolnione.pdf` są **nieaktualne** (stare reguły i czas), nie poprawiamy ich, tylko zastępujemy.
+
+**Forma oddania:** zadanie mówi tylko „oddanie dokumentu”, bez formatu i kanału. Zakładamy jeden PDF ze stroną tytułową i rozdziałami 1–6; potwierdzić u prowadzącego.
+
 **Otwarte zadania:**
-0. Zdecydować, czy przywrócić na diagramach klas cztery metody, które usunął Codex (`Kupon.aktywneDla()`, `Kupon.przywroc()`, `ListaOczekujacych.wszyscyPasujacy()`, `ZwolnionyTermin.czyPrzejetyWPolowie()`; lista w `docs/diagramy/raport/skladowe.md`) i co robi diagram 3.2b, gdy oferta wygaśnie w trakcie płatności.
+0. Wybrać nową nazwę produktu („Zwolnione” się nie podoba) przed zrobieniem nowego szablonu. Potem podmienić ją wszędzie jednym przebiegiem.
 1. Wpisać parametry z punktu 5.4 do kalkulatora softwarecost.org/tools/COCOMO (oczekiwane: 47,7 PM, 12,6 mies. dla 10 000 SLOC).
 2. Sprawdzić na GitHubie, czy wykres Gantta (Mermaid, 5.6) się renderuje.
 3. Zapytać prowadzącego o szacowanie samego MVP i podział diagramów z rozdz. 3 i 4.

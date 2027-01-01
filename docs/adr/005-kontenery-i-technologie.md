@@ -9,7 +9,7 @@ Diagram kontenerów C4 wymaga nazwania technologii. Wymagania niefunkcjonalne da
 ## Decyzja
 
 - Jeden język w całym systemie: TypeScript. Aplikacja mobilna w React Native, aplikacja web (panel salonu i administratora) w React, API i worker w Node.js.
-- Baza PostgreSQL. Transakcja z blokadą wiersza terminu daje jedną wizytę przy równoczesnych próbach (NF-03).
+- Baza PostgreSQL. Ograniczenie `EXCLUDE` na pracownika i przedział czasu nie pozwala zapisać dwóch nakładających się wizyt, a unikalny indeks pilnuje jednej przyjętej oferty. Dzięki temu równoczesne próby dają jedną wizytę (NF-03).
 - Zadania z terminem trafiają do kolejki Redis z biblioteką BullMQ. Worker pobiera je i wysyła oferty, przypomnienia i opłaty.
 - Płatności obsługuje zewnętrzna bramka. System trzyma tylko identyfikator transakcji (NF-08).
 

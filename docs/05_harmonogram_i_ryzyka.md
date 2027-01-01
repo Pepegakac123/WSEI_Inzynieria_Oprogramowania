@@ -16,7 +16,7 @@
 
 ## 5.1. Zakres pierwszej wersji (MVP)
 
-Rozdziały 1–4 opisują cały produkt. Pierwsza wersja ma udowodnić najważniejszą rzecz: że zwolniony termin da się zapełnić z kolejki, a klient nie traci przy tym pieniędzy. Dlatego MVP to podstawa systemu i Szybka Zamiana.
+Rozdziały 1–4 opisują cały produkt. Pierwsza wersja ma udowodnić najważniejszą rzecz: że zwolniony termin da się zapełnić z kolejki, a klient może odzyskać zadatek jako kupon. Dlatego MVP to podstawa systemu i Szybka Zamiana.
 
 | W MVP | Przypadki użycia | Pakiety klas |
 |---|---|---|
@@ -29,6 +29,8 @@ Rozdziały 1–4 opisują cały produkt. Pierwsza wersja ma udowodnić najważni
 | Prowizja z limitem i dowodem, abonament, import bazy, podważenie prowizji (UC-23, UC-25, UC-26, UC-28) | na starcie salony korzystają za darmo w pilotażu, więc nie ma czego rozliczać |
 | Potwierdzona obecność: kod QR, sprzeciw, licznik, ocena (UC-10, UC-11, UC-12, UC-24) | ma sens dopiero razem z prowizją, którą uszczelnia |
 | wariant Zaliczka za projekt | dotyczy jednej branży (tatuaż), a pilotaż robimy z fryzjerami i barberami |
+
+Z pakietu 5 do MVP wchodzi tylko `KonfiguracjaSystemu` (UC-30), bo trzyma godziny ciszy nocnej. Salon w pilotażu jest widoczny od razu po zatwierdzeniu, bez abonamentu. Pytanie 2 h przed wizytą (WF-24) i oznaczenie przygotowania (WF-31) należą do wersji 2, choć są częścią UC-08 i UC-18.
 
 Architektura to umożliwia: pakiety 5 i 6 podpinają się do wizyty jako obserwatorzy (ADR-006), więc wersja 2 nie zmienia podstawy.
 
@@ -195,7 +197,7 @@ Poziom = prawdopodobieństwo × wpływ. Każde ryzyko zapisujemy jako przyczyna 
 | Prawdopodobieństwo \ Wpływ | niski | średni | wysoki |
 |---|---|---|---|
 | **wysokie** | | | R-01 |
-| **średnie** | | R-03, R-04 | R-02, R-06 |
+| **średnie** | | R-03, R-04 | R-02, R-06, R-07 |
 | **niskie** | | | R-05 |
 
 | ID | Ryzyko: przyczyna → zdarzenie → skutek | Prawdop. | Wpływ | Poziom | Reakcja i sposób redukcji |
@@ -206,5 +208,6 @@ Poziom = prawdopodobieństwo × wpływ. Każde ryzyko zapisujemy jako przyczyna 
 | R-04 | Dostawca SMS opóźnia wiadomości w godzinach szczytu → oferta dociera po czasie na decyzję (15 min) → termin przechodzi dalej, a klienci tracą zaufanie do kolejki | średnie | średni | średni | redukcja: push jako główny kanał, SMS jako zapasowy, test czasu dostarczenia w etapie 4 (NF-02) |
 | R-05 | Worker i kolejkę zna dokładnie tylko jedna osoba → jej choroba lub odejście wstrzymuje etap 7 → opóźnienie wdrożenia | niskie | wysoki | średni | redukcja: code review każdej zmiany przez drugą osobę, opis działania kolejki w repozytorium |
 | **R-06** | **AI:** kod pisany z pomocą AI trafia do repozytorium bez dokładnego przeglądu (kod generowany przez AI częściej zawiera luki bezpieczeństwa) → podatność w płatnościach lub danych klientów → wyciek danych i kara z RODO | średnie | wysoki | **wysoki** | redukcja: obowiązkowe code review, skaner bezpieczeństwa w CI, przegląd bezpieczeństwa w etapie 8; harmonogram nie zakłada przyspieszenia przez AI |
+| **R-07** | **Usprawnienie:** nowa aplikacja ma mało klientów → lista oczekujących jest pusta i nikt nie dostaje oferty → termin przepada jak dziś, a salon nie widzi korzyści | średnie | wysoki | **wysoki** | redukcja: pilotaż z fryzjerami i barberami z jednej okolicy, którzy zapraszają na listę swoich stałych klientów; mierzymy liczbę osób na liście na salon |
 
-Źródła ryzyk: usprawnienie z rozdziału 1 (R-01, R-02), systemy zewnętrzne z rozdziału 3 (R-03, R-04), wymagania niefunkcjonalne z rozdziału 2 (R-01, R-04, R-06) i parametry COCOMO: PREC, RESL i mały zespół (R-01, R-05).
+Źródła ryzyk: usprawnienie z rozdziału 1 (R-01, R-02, R-07), systemy zewnętrzne z rozdziału 3 (R-03, R-04), wymagania niefunkcjonalne z rozdziału 2 (R-01, R-04, R-06) i parametry COCOMO: PREC, RESL i mały zespół (R-01, R-05).

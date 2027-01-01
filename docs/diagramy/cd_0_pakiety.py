@@ -10,7 +10,7 @@ d.package("P2", 1300, 40, W, H, "2. Salon",
 d.package("P3", 710, 320, W, H, "3. Rezerwacje i płatności",
           "Wizyta, ObserwatorWizyty\nPlatnosc, Zadatek\nOplataZaPrzygotowanie*\nBramkaPlatnosci, AdapterBramki")
 d.package("P4", 120, 600, W, H, "4. Szybka Zamiana", 
-          "ListaOczekujacych, WpisNaLiscie\nZwolnionyTermin, OfertaTerminu\nKupon", improved=True)
+          "ListaOczekujacych, WpisNaLiscie\nZwolnionyTermin, OfertaTerminu\nKupon, StrategiaOferty", improved=True)
 d.package("P5", 710, 600, W, H, "5. Prowizja i abonament",
           "Abonament, OplataMiesieczna\nProwizja*, DowodProwizji*\nWyszukiwanie*, ZgloszeniePodwazenia*\nKonfiguracjaSystemu")
 d.package("P6", 1300, 600, W, H, "6. Potwierdzona obecność",

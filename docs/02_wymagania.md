@@ -1,6 +1,8 @@
 # Rozdział 2. Wymagania systemowe
 
-> Stan na 04.12.2026. Wymagania opisują aplikację z rozdziału 1, z usprawnieniami „Szybka Zamiana”, „Prowizja z limitem i dowodem” i „Potwierdzona obecność”. Wartości liczbowe to nasze założenia projektowe.
+> Stan na 01.01.2027. Wymagania opisują aplikację z rozdziału 1, z usprawnieniami „Szybka Zamiana”, „Prowizja z limitem i dowodem” i „Potwierdzona obecność”. Wartości liczbowe to nasze założenia projektowe, które sprawdzi pilotaż.
+>
+> **Zakres wersji:** pierwsza wersja (MVP) to podstawa i Szybka Zamiana. Wymagania z dopiskiem **v2** (prowizja, Potwierdzona obecność, Zaliczka za projekt) wchodzą w drugiej wersji (rozdział 5.1).
 
 ## Spis treści
 
@@ -20,25 +22,25 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
   - [WF-10. Grafik pracownika](#wf-10-grafik-pracownika)
   - [WF-11. Zakończenie wizyty](#wf-11-zakończenie-wizyty)
   - [WF-12. Wyszukiwanie salonów](#wf-12-wyszukiwanie-salonów)
-  - [WF-13. Abonament i prowizje salonu](#wf-13-abonament-i-prowizje-salonu) — *Prowizja z limitem i dowodem*
+  - [WF-13. Abonament i prowizje salonu](#wf-13-abonament-i-prowizje-salonu) — *Prowizja z limitem i dowodem* (v2)
   - [WF-14. Odwołanie wizyty przez salon](#wf-14-odwołanie-wizyty-przez-salon)
   - [WF-15. Przełożenie wizyty](#wf-15-przełożenie-wizyty) — *Szybka Zamiana*
-  - [WF-16. Podważenie prowizji](#wf-16-podważenie-prowizji) — *Prowizja z limitem i dowodem*
+  - [WF-16. Podważenie prowizji](#wf-16-podważenie-prowizji) — *Prowizja z limitem i dowodem* (v2)
   - [WF-17. Zasady odwołań i płatności z góry](#wf-17-zasady-odwołań-i-płatności-z-góry)
   - [WF-18. Konta pracowników](#wf-18-konta-pracowników)
-  - [WF-19. Import bazy klientów](#wf-19-import-bazy-klientów) — *Prowizja z limitem i dowodem*
+  - [WF-19. Import bazy klientów](#wf-19-import-bazy-klientów) — *Prowizja z limitem i dowodem* (v2)
   - [WF-20. Zatwierdzenie salonu](#wf-20-zatwierdzenie-salonu)
   - [WF-21. Rejestracja salonu](#wf-21-rejestracja-salonu)
   - [WF-22. Przeglądanie swoich wizyt](#wf-22-przeglądanie-swoich-wizyt)
   - [WF-23. Uprawnienia i konfiguracja](#wf-23-uprawnienia-i-konfiguracja)
-  - [WF-24. Pytanie przed wizytą](#wf-24-pytanie-przed-wizytą) — *Potwierdzona obecność*
-  - [WF-25. Potwierdzenie obecności kodem QR](#wf-25-potwierdzenie-obecności-kodem-qr) — *Potwierdzona obecność*
-  - [WF-26. Sprzeciw „Byłem”](#wf-26-sprzeciw-byłem) — *Potwierdzona obecność*
-  - [WF-27. Licznik nieobecności](#wf-27-licznik-nieobecności) — *Potwierdzona obecność*
-  - [WF-28. Kod QR salonu](#wf-28-kod-qr-salonu) — *Potwierdzona obecność*
-  - [WF-29. Ocena wizyty](#wf-29-ocena-wizyty) — *Potwierdzona obecność*
+  - [WF-24. Pytanie przed wizytą](#wf-24-pytanie-przed-wizytą) — *Potwierdzona obecność* (v2)
+  - [WF-25. Potwierdzenie obecności kodem QR](#wf-25-potwierdzenie-obecności-kodem-qr) — *Potwierdzona obecność* (v2)
+  - [WF-26. Sprzeciw „Byłem”](#wf-26-sprzeciw-byłem) — *Potwierdzona obecność* (v2)
+  - [WF-27. Licznik nieobecności](#wf-27-licznik-nieobecności) — *Potwierdzona obecność* (v2)
+  - [WF-28. Kod QR salonu](#wf-28-kod-qr-salonu) — *Potwierdzona obecność* (v2)
+  - [WF-29. Ocena wizyty](#wf-29-ocena-wizyty) — *Potwierdzona obecność* (v2)
   - [WF-30. Utworzenie konta klienta](#wf-30-utworzenie-konta-klienta)
-  - [WF-31. Oznaczenie przygotowania](#wf-31-oznaczenie-przygotowania) — *Zaliczka za projekt*
+  - [WF-31. Oznaczenie przygotowania](#wf-31-oznaczenie-przygotowania) — *Zaliczka za projekt* (v2)
   - [Reguły biznesowe](#reguły-biznesowe)
 - [2.2. Wymagania niefunkcjonalne](#22-wymagania-niefunkcjonalne)
 - [2.3. Powiązanie wymagań z usprawnieniami](#23-powiązanie-wymagań-z-usprawnieniami)
@@ -71,17 +73,17 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 2. Klient wybiera pracownika albo opcję „dowolny dostępny”.
 3. System wyświetla wolne terminy, domyślnie na najbliższe 14 dni. Klient może przejść dalej, do horyzontu rezerwacji ustawionego przez salon.
 4. Klient wybiera termin, a system pokazuje zasady odwołania i wymaganą płatność.
-5. Klient potwierdza i, jeśli salon tego wymaga albo klient ma wymóg zadatku z licznika nieobecności, wpłaca zadatek.
+5. Klient potwierdza. Jeśli salon tego wymaga albo klient ma wymóg zadatku z licznika nieobecności, system blokuje termin na 5 minut, a klient wpłaca zadatek.
 6. System tworzy wizytę, wysyła potwierdzenie i planuje prośbę o potwierdzenie „Będę”.
 
 **Scenariusze alternatywne:**
 - **3a. Brak wolnych terminów:** system proponuje zapis na listę oczekujących (WF-03).
 - **4a. Klient rezygnuje:** wizyta nie powstaje.
 - **5a. Termin zajęty w trakcie rezerwacji:** system informuje o zajęciu, odświeża listę i nie tworzy wizyty.
-- **5b. Płatność się nie powiodła:** system nie tworzy wizyty i pozwala spróbować ponownie.
-- **6a. Nowa wizyta zajmuje termin odwołany po czasie, który wrócił do puli:** system dolicza ją do zwolnionego terminu i sprawdza, czy odwołującemu należy się kupon (WF-07).
+- **5b. Płatność się nie powiodła albo trwała dłużej niż 5 minut:** system zdejmuje blokadę, nie tworzy wizyty i pozwala spróbować ponownie. Spóźnioną wpłatę zwraca automatycznie.
+- **6a. Nowa wizyta zajmuje termin odwołany po czasie, który wrócił do puli:** system dolicza ją do zwolnionego terminu, więc odwołującemu może należeć się kupon (WF-07).
 
-**Warunki poprawności:** RB-01, RB-02, RB-03, RB-04, RB-05, RB-08, RB-30.
+**Warunki poprawności:** RB-01, RB-02, RB-03, RB-04, RB-05, RB-08, RB-30, RB-34.
 
 ### WF-02. Odwołanie wizyty
 
@@ -92,8 +94,8 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 **Scenariusz podstawowy:**
 1. Klient wybiera wizytę i opcję „Odwołaj”.
 2. System sprawdza, czy klient mieści się w czasie darmowego odwołania.
-3. System pokazuje wysokość zadatku oraz to, czy klient dostanie zwrot, dostanie kupon, czy straci zadatek.
-4. Klient potwierdza odwołanie.
+3. System pokazuje wysokość zadatku i skutek: zwrot albo „kupon, jeśli ktoś przejmie termin”.
+4. Klient potwierdza odwołanie. Liczy się chwila potwierdzenia: jeśli w międzyczasie minął darmowy czas, system pokazuje nowy skutek i pyta ponownie.
 5. System zwalnia termin i uruchamia kolejkę (WF-04).
 6. System wysyła potwierdzenie klientowi i powiadamia pracownika.
 
@@ -136,10 +138,10 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 4. System wysyła ofertę przez push i SMS.
 
 **Scenariusze alternatywne:**
-- **2a. Nikt nie pasuje:** termin wraca do puli wolnych terminów.
+- **2a. Nikt nie pasuje:** termin wraca do puli wolnych terminów, a pracownik dostaje o tym powiadomienie. Wyjątek: przy braku potwierdzenia „Będę” (WF-06, 2c) wizyta zostaje bez zmian, bo klient nadal ją ma.
 - **3a. Do wizyty zostało mniej niż 2 godziny:** system wysyła ofertę do wszystkich pasujących osób bez wyłączności.
 - **4a. Oferta wygasa bez odpowiedzi:** system wraca do kroku 2 i wybiera następną osobę.
-- **4b. Klient odrzuca ofertę:** system od razu wraca do kroku 2.
+- **4b. Klient odrzuca ofertę:** system od razu wraca do kroku 2. Przy ofercie dla wszystkich (3a) nic nie wysyła, bo pozostali już ją mają.
 
 **Warunki poprawności:** RB-06, RB-10, RB-11, RB-17, RB-18.
 
@@ -151,52 +153,55 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 
 **Scenariusz podstawowy:**
 1. Klient otwiera ofertę i widzi usługę, termin i wymaganą płatność.
-2. Klient klika „Przyjmuję” i, jeśli salon tego wymaga, wpłaca zadatek.
+2. Klient klika „Przyjmuję”. Jeśli salon wymaga zadatku, system blokuje termin na 5 minut na płatność, a klient wpłaca zadatek.
 3. System tworzy wizytę i usuwa klienta z listy oczekujących.
-4. System rozlicza zadatek poprzedniego klienta (WF-07).
+4. System pokazuje poprzedniemu klientowi kupon oczekujący, jeśli odwołał po czasie (WF-07).
 5. System powiadamia pracownika o zmianie klienta.
 
 **Scenariusze alternatywne:**
 - **1a. Oferta wygasła:** system informuje, że termin jest już niedostępny.
 - **2a. Termin zajęty przez inną osobę (oferta dla wszystkich):** system informuje o zajęciu i nie tworzy wizyty.
-- **2b. Płatność się nie powiodła:** oferta trwa do swojego końca, a klient może spróbować ponownie.
+- **2b. Płatność się nie powiodła, a oferta trwa:** klient może spróbować ponownie.
+- **2c. Oferta wygasła w trakcie płatności:** rozpoczęta płatność może się dokończyć w swoich 5 minutach. Jeśli się nie uda, oferta wygasa i przechodzi do następnej osoby. Spóźnioną wpłatę system zwraca automatycznie.
 
-**Warunki poprawności:** RB-01, RB-10.
+**Warunki poprawności:** RB-01, RB-10, RB-34.
 
 ### WF-06. Potwierdzenie wizyty „Będę”
 
 **Aktor:** Klient, System
 
-**Opis:** klient potwierdza dzień wcześniej, że przyjdzie na wizytę.
+**Opis:** klient potwierdza, że przyjdzie na wizytę, kiedy może ją jeszcze odwołać za darmo.
 
 **Scenariusz podstawowy:**
-1. Na 24 h przed wizytą system wysyła prośbę o potwierdzenie.
+1. Na 3 h przed końcem darmowego odwołania system wysyła prośbę o potwierdzenie. Przy domyślnych 24 h darmowego odwołania to 27 h przed wizytą.
 2. Klient klika „Będę”.
 3. System oznacza wizytę jako potwierdzoną i pokazuje to pracownikowi.
 
 **Scenariusze alternatywne:**
-- **1a. Wizyta powstała mniej niż 24 h przed terminem:** system nie prosi o potwierdzenie.
+- **1a. Wizyta powstała po chwili, w której prośba miała wyjść:** system nie prosi o potwierdzenie.
 - **2a. Klient klika „Nie przyjdę”:** system przechodzi do WF-02.
-- **2b. Brak reakcji przez 6 h:** system wysyła drugie przypomnienie.
-- **2c. Brak potwierdzenia do 12 h przed wizytą, wizyta bez zadatku salonu:** system uruchamia kolejkę (WF-04), ale wizyta klienta zostaje do czasu przyjęcia oferty. Gdy ta chwila wypada w ciszy nocnej, kolejka rusza o 7:00 (RB-18).
+- **2b. Brak reakcji do 1 h przed końcem darmowego odwołania:** system wysyła drugie przypomnienie.
+- **2c. Brak potwierdzenia do końca darmowego odwołania, wizyta bez zadatku salonu:** system uruchamia kolejkę (WF-04), ale wizyta klienta zostaje do czasu przyjęcia oferty. Gdy ta chwila wypada w ciszy nocnej, kolejka rusza o 7:00 (RB-18).
 - **2d. Ktoś przyjął ofertę z kroku 2c:** system odwołuje wizytę i powiadamia klienta.
 - **2e. Brak potwierdzenia, wizyta z zadatkiem:** wizyta zostaje, a pracownik widzi status „niepotwierdzona”.
+- **2f. Klient klika „Będę”, gdy kolejka już działa:** system wycofuje trwającą ofertę i kończy kolejkę. Jeśli osoba z listy właśnie płaci (RB-34), decyduje wynik tej płatności.
 
-**Warunki poprawności:** RB-07, RB-18.
+**Warunki poprawności:** RB-07, RB-18, RB-35.
 
 ### WF-07. Kupon za przejęty termin
 
 **Aktor:** System
 
-**Opis:** gdy termin odwołany po czasie zostanie przejęty, klient dostaje kupon o wartości swojego zadatku. Kupon to zapisana w aplikacji kwota, którą klient odlicza od ceny kolejnej wizyty w tym samym salonie.
+**Opis:** gdy termin odwołany po czasie zostanie przejęty, klient dostaje kupon: za cały przejęty termin równy całemu zadatkowi, a za część terminu odpowiednią część zadatku. Kupon to zapisana w aplikacji kwota, którą klient odlicza od ceny kolejnej wizyty w tym samym salonie.
 
 **Scenariusz podstawowy:**
-1. System pokazuje odwołującemu kupon jako oczekujący, gdy nowe wizyty innych osób zajmą zwolniony termin: z kolejki (WF-05) albo ze zwykłej rezerwacji (WF-01).
-2. W chwili rozpoczęcia odwołanego terminu system sprawdza, czy te wizyty nadal go wypełniają (RB-08), i aktywuje kupon o wartości zadatku za termin, ważny 3 miesiące.
+1. System pokazuje odwołującemu kupon jako oczekujący, gdy nowa wizyta innej osoby zajmie zwolniony termin lub jego część: z kolejki (WF-05) albo ze zwykłej rezerwacji (WF-01).
+2. W chwili rozpoczęcia odwołanego terminu system liczy, jaką część terminu zajmują te wizyty, i aktywuje kupon na taką samą część zadatku (RB-08), ważny 3 miesiące od tej chwili.
 3. System powiadamia klienta o wartości kuponu i dacie ważności.
 
 **Scenariusze alternatywne:**
-- **1a. Do rozpoczęcia terminu nikt go nie przejął albo osoby, które go przejęły, odwołały i pokrycie spadło poniżej połowy:** zadatek zostaje u salonu, a kupon oczekujący znika.
+- **1a. Nikt nie przejął terminu albo osoby, które go przejęły, same odwołały:** zadatek zostaje u salonu, a kupon oczekujący jest anulowany.
+- **1b. Zastępcę odwołał salon:** jego wizyta nadal się liczy, bo klient nie odpowiada za decyzję salonu.
 - **2a. Płatność ma opłatę za przygotowanie za wykonaną pracę:** ta część zostaje u salonu.
 - **2b. Zadatek był opłacony kuponem:** ta część nowego kuponu zachowuje datę ważności tamtego kuponu.
 
@@ -218,7 +223,7 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 - **2a. Kupon wygasł:** system go nie pokazuje.
 - **3a. Klient ma wymóg zadatku z licznika nieobecności:** kupon pokrywa tylko cenę wizyty, a zadatek klient wpłaca przez bramkę (RB-30).
 - **3b. Klient odwoła wizytę w darmowym czasie:** kupon wraca z pierwotną datą ważności.
-- **3c. Klient odwoła wizytę po czasie:** kupon jest rozliczany jak zwykły zadatek, ale nie przedłuża ważności (WF-07, 2b).
+- **3c. Klient odwoła wizytę po czasie:** część kuponu użyta na zadatek jest rozliczana jak zwykły zadatek, ale nie przedłuża ważności (WF-07, 2b). Część użyta na cenę wraca na kupon z pierwotną datą.
 - **3d. Salon odwoła wizytę:** kupon wraca z ważnością przedłużoną o 30 dni (RB-16).
 
 **Warunki poprawności:** RB-12, RB-13, RB-16, RB-30.
@@ -307,6 +312,8 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 - **3b. Abonament wygasł:** salon znika z wyszukiwarki, a istniejące wizyty zostają.
 - **4a. Właściciel rezygnuje:** abonament kończy się na koniec opłaconego okresu.
 
+Abonament jest częścią wersji 2. W pierwszej wersji (pilotaż) salony korzystają za darmo, więc do widoczności wystarcza zatwierdzenie (RB-26).
+
 **Warunki poprawności:** RB-15, RB-21.
 
 ### WF-14. Odwołanie wizyty przez salon
@@ -338,14 +345,14 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 2. System pokazuje wolne terminy i skutki finansowe: w darmowym czasie płatności przechodzą na nowy termin, a po czasie zadatek za stary termin jest rozliczany jak przy odwołaniu i trzeba wpłacić nowy.
 3. Klient wybiera nowy termin i potwierdza.
 4. Jeśli minął czas darmowego odwołania, bramka płatności pobiera nowy zadatek.
-5. System przenosi wizytę i zwalnia stary termin (WF-04).
+5. System przenosi wizytę, liczy czas darmowego odwołania od nowego terminu i zwalnia stary termin (WF-04).
 
 **Scenariusze alternatywne:**
 - **1a. Wizyta była już przełożona 2 razy:** system nie pozwala przełożyć jej ponownie i proponuje odwołanie (WF-02).
 - **3a. Termin zajęty w trakcie:** system odświeża listę i nie zmienia wizyty.
 - **4a. Płatność się nie powiodła:** wizyta zostaje w starym terminie.
 
-**Warunki poprawności:** RB-01, RB-02, RB-20, RB-22.
+**Warunki poprawności:** RB-01, RB-02, RB-20, RB-22, RB-34.
 
 ### WF-16. Podważenie prowizji
 
@@ -371,7 +378,7 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 
 **Opis:** właściciel ustala czas darmowego odwołania oraz wysokość zadatku i opłaty za przygotowanie. Opłatę za przygotowanie ustawia tylko przy usługach, które oznaczył jako wymagające przygotowania. System stosuje te zasady do nowych rezerwacji.
 
-**Warunki poprawności:** RB-05, RB-19.
+**Warunki poprawności:** RB-05, RB-19, RB-35.
 
 ### WF-18. Konta pracowników
 
@@ -537,18 +544,18 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 | RB-04 | Cena wizyty jest ustalana w chwili rezerwacji. Późniejsza zmiana cennika nie ma na nią wpływu. |
 | RB-05 | Zasady odwołania obowiązujące wizytę są ustalane w chwili rezerwacji. |
 | RB-06 | Czas na decyzję wynosi 15 minut, gdy do wizyty zostało ponad 2 h. Poniżej 2 h oferta idzie do wszystkich bez wyłączności. |
-| RB-07 | Klient traci wizytę z powodu braku potwierdzenia tylko wtedy, gdy nie wpłacił zadatku i ktoś inny przyjął ofertę. Zadatek wymagany przez licznik nieobecności (RB-30) nie daje tej ochrony. |
-| RB-08 | Przy odwołaniu po czasie zadatek zamienia się w kupon tylko wtedy, gdy w chwili rozpoczęcia zwolnionego terminu nowe wizyty innych osób nadal zajmują łącznie co najmniej połowę tego czasu. Liczą się tylko minuty wspólne ze zwolnionym terminem, a wizyta zastępcza odwołana wcześniej się nie liczy. Do tego momentu kupon jest oczekujący i nie można go użyć. Nie ma znaczenia, czy wizyty przyszły z kolejki, czy ze zwykłej rezerwacji. |
+| RB-07 | Klient traci wizytę z powodu braku potwierdzenia tylko wtedy, gdy nie wpłacił zadatku i ktoś inny przyjął ofertę, zanim klient kliknął „Będę”. Zadatek wymagany przez licznik nieobecności (RB-30) nie daje tej ochrony. |
+| RB-08 | Przy odwołaniu po czasie zadatek zamienia się w kupon w takiej części, w jakiej zwolniony termin jest zajęty w chwili jego rozpoczęcia: cały termin to cały zadatek, połowa terminu to połowa zadatku. Reszta zostaje u salonu. Liczą się tylko minuty wspólne ze zwolnionym terminem, każda raz, zajęte przez wizyty innych osób z kolejki albo ze zwykłej rezerwacji. Wizyta zastępcza odwołana przez klienta się nie liczy, a odwołana przez salon albo taka, na którą klient nie przyszedł, liczy się nadal. Do tego momentu kupon jest oczekujący i nie można go użyć. |
 | RB-09 | Klient może mieć najwyżej 3 aktywne wpisy na listach oczekujących. |
-| RB-10 | Jeden termin danego pracownika może przyjąć tylko jedna osoba. |
+| RB-10 | Ofertę danego zwolnionego terminu może przyjąć tylko jedna osoba. Jeśli jej wizyta zajmie tylko część terminu, reszta wraca do puli. |
 | RB-11 | Osoby z listy dostają ofertę według kolejności zapisu, a oferta musi pasować do okna czasowego, pracownika i długości usługi. Przy usłudze wymagającej przygotowania ofertę dostają tylko wpisy, które salon oznaczył jako gotowe do przejęcia. |
-| RB-12 | Kupon można wykorzystać tylko w salonie, którego dotyczy, przez 3 miesiące od jego powstania, i tylko na wizytę, która zaczyna się przed jego wygaśnięciem. Niewykorzystana część zostaje na kuponie. Kupon powstały z zadatku opłaconego kuponem zachowuje datę ważności tamtego kuponu. |
+| RB-12 | Kupon można wykorzystać tylko w salonie, którego dotyczy, przez 3 miesiące od aktywacji, i tylko na wizytę, która zaczyna się przed jego wygaśnięciem. Niewykorzystana część zostaje na kuponie. Kupon powstały z zadatku opłaconego kuponem zachowuje datę ważności tamtego kuponu. |
 | RB-13 | Kuponu nie można wypłacić ani przekazać innej osobie. |
 | RB-14 | Kolejność wyników wyszukiwania nie może zależeć od płatności salonu. |
 | RB-15 | Abonament wynosi 119 zł netto miesięcznie oraz 25 zł netto za każdego kolejnego pracownika. |
 | RB-16 | Gdy wizytę odwołuje salon, klient dostaje pełny zwrot płatności z góry albo przenosi je na nowy termin. Część opłacona kuponem wraca jako kupon z ważnością przedłużoną o 30 dni. |
 | RB-17 | Po 3 zignorowanych ofertach z rzędu wpis na liście oczekujących zostaje wyłączony. Ponowny zapis na tę samą listę jest możliwy po 7 dniach. |
-| RB-18 | Między 22:00 a 7:00 system nie wysyła ofert. Kolejka rusza o 7:00, także gdy próg 12 h z WF-06 (2c) wypadł w nocy. |
+| RB-18 | Między 22:00 a 7:00 system nie wysyła ofert, próśb ani przypomnień. Kolejka rusza o 7:00. Prośba „Będę”, która wypada w nocy, wychodzi wcześniej, o 21:00, żeby klient zdążył odwołać za darmo. Drugie przypomnienie i pytanie 2 h przed wizytą system w nocy pomija. Termin zwolniony w nocy można od razu zarezerwować zwykłą rezerwacją. |
 | RB-19 | Opłatę za przygotowanie można ustawić tylko przy usługach oznaczonych jako wymagające przygotowania. Zostaje u salonu tylko wtedy, gdy salon oznaczył pracę jako wykonaną przed odwołaniem. W przeciwnym razie wraca do klienta. |
 | RB-20 | Przy przełożeniu w darmowym czasie płatności przechodzą na nowy termin. Po czasie zadatek za stary termin jest rozliczany jak przy odwołaniu, klient wpłaca nowy zadatek za nowy termin, a opłata za przygotowanie przechodzi na nowy termin. Wizytę można przełożyć najwyżej 2 razy. |
 | RB-21 | Prowizja wynosi 10% ceny pierwszej wizyty z cennika, czyli ceny brutto, którą widzi klient, najmniej 5 zł i najwyżej 30 zł. Kwota prowizji jest netto, a VAT dolicza faktura. Podstawą jest cena z chwili rezerwacji, przed odliczeniem kuponu. |
@@ -564,6 +571,8 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 | RB-31 | Pytanie „Nadal będziesz?” system wysyła 2 h przed wizytą, jeśli wizyta powstała wcześniej. |
 | RB-32 | Ocenę można wystawić tylko po wizycie, która się odbyła. |
 | RB-33 | Wizyta, której pracownik nie oznaczył do 24 h po jej planowanym końcu, jest zamykana jako odbyta. |
+| RB-34 | Rozpoczęcie płatności blokuje termin na 5 minut i w tym czasie nikt inny nie może go zająć. Płatność zakończona po tym czasie nie tworzy wizyty i jest automatycznie zwracana. Nową płatność za ofertę można zacząć tylko przed jej wygaśnięciem. |
+| RB-35 | Czas darmowego odwołania ustala salon: od 6 do 48 h przed wizytą, domyślnie 24 h. |
 
 ---
 
@@ -573,10 +582,10 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 |---|---|---|---|---|
 | NF-01 | czas wyznaczenia wolnych terminów dla salonu i usługi na 14 dni | 200 równoczesnych użytkowników | poniżej 500 ms dla 95% zapytań, po stronie serwera | raport percentyli z testu obciążeniowego |
 | NF-02 | czas od chwili, gdy ofertę wolno wysłać (poza ciszą nocną), do jej wysłania | 50 odwołań na minutę | poniżej 60 s dla 99% ofert | logi zdarzeń z testu obciążeniowego |
-| NF-03 | liczba podwójnych rezerwacji tego samego terminu | 100 równoczesnych prób przyjęcia jednego terminu | 0, powstaje dokładnie 1 wizyta | test współbieżności przy każdym wydaniu |
-| NF-04 | dokładność wygaśnięcia oferty | 50 odwołań na minutę | oferta wygasa najpóźniej 30 s po upływie czasu | test automatyczny na zegarze testowym |
+| NF-03 | liczba podwójnych rezerwacji tego samego terminu | 100 równoczesnych prób zajęcia jednego terminu, z oferty i zwykłą rezerwacją, także na nakładające się godziny | 0, powstaje dokładnie 1 wizyta | test współbieżności przy każdym wydaniu |
+| NF-04 | dokładność wygaśnięcia oferty | 50 odwołań na minutę | oferta wygasa najpóźniej 30 s po upływie czasu, a gdy trwa płatność, po końcu jej blokady (RB-34) | test automatyczny na zegarze testowym |
 | NF-05 | dostępność rezerwacji i odwołań | cały miesiąc, bez zaplanowanych prac | co najmniej 99,9% miesięcznie | monitoring zewnętrzny, raport miesięczny |
-| NF-06 | zgodność kuponów z płatnościami | codzienne rozliczenie wszystkich transakcji | 100% zgodnych wpisów | automatyczne porównanie z danymi bramki płatności |
+| NF-06 | zgodność kuponów z płatnościami | codzienne rozliczenie wszystkich transakcji | 100% kuponów ma zadatek źródłowy, a ich wartość go nie przekracza | automatyczne porównanie kuponów z zadatkami pobranymi przez bramkę |
 | NF-07 | liczba kroków rezerwacji od profilu salonu do potwierdzenia: usługa, pracownik, termin, potwierdzenie z płatnością | klient z kontem (WF-30), który pierwszy raz rezerwuje w tym salonie, aplikacja mobilna | najwyżej 4 kroki | test użyteczności na 5 osobach |
 | NF-08 | liczba numerów kart i kodów BLIK zapisanych przez system | baza danych i logi całej aplikacji | 0 | przegląd bazy danych i kodu przed wydaniem |
 | NF-09 | udział prowizji z zapisanym dowodem | wszystkie prowizje z danego miesiąca | 100% | automatyczny raport miesięczny |
@@ -601,11 +610,11 @@ Nazwa po myślniku oznacza nową funkcję wynikającą z naszego usprawnienia. W
 
 ## 2.3. Powiązanie wymagań z usprawnieniami
 
-| Usprawnienie | Wymagania |
-|---|---|
-| Szybka Zamiana: kolejka | WF-03, WF-04, WF-05, WF-06 (2c), RB-06, RB-09, RB-10, RB-11, RB-17, RB-18, NF-02, NF-03, NF-04 |
-| Szybka Zamiana: potwierdzenie „Będę” | WF-06, RB-07 |
-| Szybka Zamiana: kupon na kolejną wizytę | WF-01 (6a), WF-02, WF-07, WF-08, WF-14, WF-15, RB-08, RB-12, RB-13, RB-16, RB-20, NF-06 |
-| Szybka Zamiana: Zaliczka za projekt (wariant płatności) | WF-03 (1a), WF-07, WF-15, WF-17, WF-31, RB-11, RB-19, RB-20 |
-| Prowizja z limitem i dowodem | WF-11, WF-12, WF-13, WF-16, WF-19, RB-14, RB-15, RB-21, RB-22, RB-23, RB-24, NF-09 |
-| Potwierdzona obecność | WF-11, WF-24, WF-25, WF-26, WF-27, WF-28, WF-29, RB-22, RB-27, RB-28, RB-29, RB-30, RB-31, RB-32, RB-33, NF-13, NF-14 |
+| Usprawnienie | Wersja | Wymagania |
+|---|---|---|
+| Szybka Zamiana: kolejka | MVP | WF-03, WF-04, WF-05, WF-06 (2c), RB-06, RB-09, RB-10, RB-11, RB-17, RB-18, RB-34, NF-02, NF-03, NF-04 |
+| Szybka Zamiana: potwierdzenie „Będę” | MVP | WF-06, RB-07, RB-35 |
+| Szybka Zamiana: kupon na kolejną wizytę | MVP | WF-01 (6a), WF-02, WF-07, WF-08, WF-14, WF-15, RB-08, RB-12, RB-13, RB-16, RB-20, NF-06 |
+| Szybka Zamiana: Zaliczka za projekt (wariant płatności) | v2 | WF-03 (1a), WF-07, WF-15, WF-17, WF-31, RB-11, RB-19, RB-20 |
+| Prowizja z limitem i dowodem | v2 | WF-11 (krok 3), WF-12, WF-13, WF-16, WF-19, RB-14, RB-15, RB-21, RB-22, RB-23, RB-24, NF-09 |
+| Potwierdzona obecność | v2 | WF-11 (1b), WF-24, WF-25, WF-26, WF-27, WF-28, WF-29, RB-22, RB-27, RB-28, RB-29, RB-30, RB-31, RB-32, RB-33, NF-13, NF-14 |

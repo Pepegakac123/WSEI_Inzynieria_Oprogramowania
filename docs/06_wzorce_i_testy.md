@@ -1,6 +1,6 @@
 # Rozdział 6. Wzorce projektowe i strategia testowania
 
-> Stan na 18.12.2026. Rozdział dotyczy MVP: podstawy systemu i Szybkiej Zamiany. Wzorce wynikają z konkretnych funkcji z rozdziałów 2–4, a testy sprawdzają wymagania niefunkcjonalne z liczbami (NF-01 do NF-14).
+> Stan na 01.01.2027. Rozdział dotyczy MVP: podstawy systemu i Szybkiej Zamiany. Wzorce wynikają z konkretnych funkcji z rozdziałów 2–4, a testy sprawdzają wymagania niefunkcjonalne z liczbami. Wymagania NF-09, NF-13 i NF-14 dotyczą wersji 2.
 
 ## Spis treści
 
@@ -11,13 +11,12 @@
 
 ## 6.1. Wzorce projektowe
 
-Wybraliśmy trzy wzorce. Każdy rozwiązuje problem, który naprawdę wystąpił w naszym modelu.
+Wybraliśmy dwa wzorce. Każdy rozwiązuje problem, który naprawdę wystąpił w naszym modelu.
 
 | Wzorzec | Funkcja systemu, z której wynika | Gdzie w modelu |
 |---|---|---|
 | **Observer** | po każdej zmianie wizyty kolejka musi się o tym dowiedzieć (WF-01 6a, WF-02, WF-04, WF-07) | `Wizyta`, `ObserwatorWizyty`, `ListaOczekujacych` ([ADR-006](adr/006-zdarzenia-wizyty.md)) |
-| **State** | oferta i kupon mają cykl życia, a niedozwolone przejście oznacza błąd w pieniądzach (WF-05, WF-07, RB-08, RB-10) | `OfertaTerminu`, `Kupon` |
-| **Strategy** | sposób wysyłki oferty zależy od czasu do wizyty (RB-06) | `ZwolnionyTermin.zaproponujKolejnej()` |
+| **Strategy** | sposób wysyłki oferty zależy od czasu do wizyty (RB-06) | `StrategiaOferty`, `JednaOsobaPoKolei`, `WszyscyNaraz`, używane w `ZwolnionyTermin.zaproponujKolejnej()` |
 
 ### Observer: wizyta powiadamia kolejkę
 
@@ -37,83 +36,63 @@ class Wizyta:
 
 class ListaOczekujacych implements ObserwatorWizyty:
     poZmianie(wizyta, zdarzenie):
-        jeśli zdarzenie == ODWOLANA_PRZEZ_KLIENTA:
-            termin = zwolnijTermin(wizyta)
+        jeśli zdarzenie w {ODWOLANA_PRZEZ_KLIENTA, PRZELOZONA, BRAK_POTWIERDZENIA}:
+            termin = zwolnijTermin(wizyta)          // po przełożeniu: stary termin
             termin.zaproponujKolejnej(teraz())     // WF-04
-        jeśli zdarzenie == UTWORZONA:
-            termin = zwolnionyTerminPokrywajacy(wizyta)
-            jeśli termin != null: termin.zarejestrujWizyte(wizyta)   // RB-08
+        jeśli zdarzenie w {UTWORZONA, PRZELOZONA}:
+            dla każdego termin w zwolnioneTerminyPokrywajace(wizyta):
+                termin.zarejestrujWizyte(wizyta)   // RB-08
 ```
 
-**Bez wzorca.** `Wizyta.odwolaj()` wołałaby wprost `ListaOczekujacych`, a `Klient.zarezerwuj()` znałaby `ZwolnionyTermin`. Pakiet rezerwacji zależałby od pakietu Szybkiej Zamiany, a ten od niego, czyli powstałby cykl zależności. Każde nowe usprawnienie (prowizja, licznik nieobecności) wymagałoby zmiany w `Wizyta`. Z wzorcem to usprawnienie dodaje się jako kolejnego obserwatora, a pakiety 1–3 się nie zmieniają.
-
-### State: cykl życia oferty i kuponu
-
-**Po co.** Oferta może być przyjęta tylko wtedy, gdy jest wysłana i nie wygasła (WF-05 1a). Dwa jednoczesne kliknięcia nie mogą dać dwóch wizyt (RB-10). Kupon nie może zostać użyty, zanim się aktywuje, ani po wygaśnięciu (RB-08, RB-12). Dopuszczalne przejścia to reguły pieniężne, więc muszą być w jednym miejscu.
-
-| Obiekt | Stany | Dozwolone przejścia |
-|---|---|---|
-| `OfertaTerminu` | WYSLANA, PRZYJETA, ODRZUCONA, WYGASLA | z WYSLANA do każdego z pozostałych trzech; z pozostałych nigdzie |
-| `Kupon` | OCZEKUJACY, AKTYWNY, WYKORZYSTANY, WYGASLY | OCZEKUJACY → AKTYWNY (początek terminu, pokrycie ≥ połowa) albo znika; AKTYWNY → WYKORZYSTANY albo WYGASLY |
-
-```
-interface StanOferty:
-    przyjmij(oferta): Wizyta
-    odrzuc(oferta)
-    wygas(oferta)
-
-class Wyslana implements StanOferty:
-    przyjmij(oferta):
-        jeśli teraz() > oferta.wygasa: rzuć "Oferta wygasła"            // WF-05, 1a
-        wizyta = oferta.termin.przejmij(oferta.wpis)                    // RB-10: błąd, gdy zajęty
-        oferta.stan = Przyjeta
-        zwróć wizyta
-    odrzuc(oferta): oferta.stan = Odrzucona; oferta.termin.zaproponujKolejnej()
-    wygas(oferta):  oferta.stan = Wygasla;   oferta.termin.zaproponujKolejnej()
-
-class Przyjeta implements StanOferty:        // Odrzucona i Wygasla działają tak samo
-    przyjmij(oferta): rzuć "Oferta nie jest już aktualna"
-    odrzuc(oferta):   rzuć "Oferta nie jest już aktualna"
-    wygas(oferta):    nic                    // spóźnione zadanie z kolejki jest bezpieczne
-```
-
-**Bez wzorca.** Każda metoda `OfertaTerminu` miałaby własny łańcuch `if (status == ...)`. Dodanie czwartego stanu, np. „wstrzymana w nocy”, wymagałoby przejrzenia wszystkich metod, a pominięty warunek oznaczałby podwójne przyjęcie albo kupon za nieaktualną ofertę. Spóźnione zadanie wygaszenia z kolejki Redis nie jest wtedy bezpieczne.
-
-W kodzie z rozdziału 4.4 stan jest jeszcze polem `status` z enumem. Wzorzec State stosujemy dopiero wtedy, gdy warunków przybywa. W MVP wystarczy enum z jedną tabelą przejść, a obiekty stanów to kierunek rozwoju.
+**Bez wzorca.** `Wizyta.odwolajPrzezKlienta()` wołałaby wprost `ListaOczekujacych`, a `Klient.zarezerwuj()` znałaby `ZwolnionyTermin`. Pakiet rezerwacji zależałby od pakietu Szybkiej Zamiany, a ten od niego, czyli powstałby cykl zależności. Każde nowe usprawnienie (prowizja, licznik nieobecności) wymagałoby zmiany w `Wizyta`. Z wzorcem to usprawnienie dodaje się jako kolejnego obserwatora, a pakiety 1–3 się nie zmieniają.
 
 ### Strategy: sposób wysyłki oferty
 
-**Po co.** Oferta idzie do jednej osoby z 15 minutami na decyzję, gdy do wizyty zostało ponad 2 h, a do wszystkich naraz, gdy mniej (RB-06). Obie zasady mają ten sam cel (zapełnić termin), ale inny sposób działania.
+**Po co.** Oferta idzie do jednej osoby z 15 minutami na decyzję, gdy do wizyty zostało ponad 2 h, a do wszystkich naraz, gdy mniej (RB-06). Obie zasady mają ten sam cel (zapełnić termin), ale inny sposób działania. Różnią się też tym, co dzieje się po odmowie: w pierwszej pytamy następną osobę, w drugiej nic, bo wszyscy już mają ofertę (WF-04, 4b).
 
 ```
 interface StrategiaOferty:
-    wyslij(termin, lista)
+    wyslij(termin, lista, teraz)
 
 class JednaOsobaPoKolei implements StrategiaOferty:
-    wyslij(termin, lista):
-        wpis = lista.kolejnyPasujacy(termin)
+    wyslij(termin, lista, teraz):
+        wpis = lista.kolejnyPasujacy(termin)       // pomija osoby, które już dostały ofertę
         jeśli wpis == null: termin.wrocDoPuli(); zwróć
-        oferta = nowaOferta(wpis, termin, wygasa = teraz() + 15 min, wylaczna = true)
+        oferta = nowaOferta(wpis, termin, wygasa = teraz + 15 min, wylaczna = true)
         powiadom(wpis.klient, oferta)
 
 class WszyscyNaraz implements StrategiaOferty:
-    wyslij(termin, lista):
-        dla każdego wpis w lista.wszyscyPasujacy(termin):
-            powiadom(wpis.klient, nowaOferta(wpis, termin, wylaczna = false))   // wygrywa pierwszy
+    wyslij(termin, lista, teraz):
+        wpisy = lista.wszyscyPasujacy(termin)
+        jeśli wpisy puste: termin.wrocDoPuli(); zwróć
+        dla każdego wpis w wpisy:                  // wygrywa pierwszy
+            powiadom(wpis.klient, nowaOferta(wpis, termin, wygasa = termin.poczatek, wylaczna = false))
 
 ZwolnionyTermin.zaproponujKolejnej(teraz):
     strategia = (poczatek - teraz > 2 h) ? JednaOsobaPoKolei : WszyscyNaraz
-    strategia.wyslij(this, listaSalonu)
+    strategia.wyslij(this, listaSalonu, teraz)
+
+OfertaTerminu.odrzuc(teraz):
+    status = ODRZUCONA
+    jeśli wylaczna: termin.zaproponujKolejnej(teraz)
 ```
 
 **Bez wzorca.** `zaproponujKolejnej()` zawierałaby jeden długi `if` z obiema ścieżkami i mieszała wybór zasady z jej wykonaniem. Nowa zasada (np. kolejność według lojalności) oznaczałaby zmianę metody, którą testują dwie grupy testów. Z wzorcem nowa zasada to nowa klasa, a test każdej zasady jest osobny.
+
+### Dlaczego nie State
+
+Oferta i kupon mają stany, więc rozważaliśmy też wzorzec State. Przejść jest mało i mieszczą się w jednej tabeli, dlatego wystarcza pole `status` z enumem i warunek w metodzie (rozdział 4.4). Osobna klasa na każdy stan tylko powiększyłaby kod.
+
+| Obiekt | Dozwolone przejścia |
+|---|---|
+| `OfertaTerminu` | WYSLANA → PRZYJETA, ODRZUCONA, WYGASLA albo WYCOFANA; z pozostałych stanów nigdzie |
+| `Kupon` | OCZEKUJACY → AKTYWNY (ktoś zajął termin) albo ANULOWANY (nikt); AKTYWNY → WYKORZYSTANY albo WYGASLY; WYKORZYSTANY → AKTYWNY, gdy wizyta opłacona kuponem zostanie odwołana (WF-08, 3b–3d) |
 
 ### Wpływ na strukturę systemu
 
 | Wzorzec | Zyskujemy | Płacimy |
 |---|---|---|
 | Observer | pakiety 1–3 nie znają usprawnień, brak cyklu zależności | kolejność obserwatorów nie może mieć znaczenia (ADR-006); trudniej śledzić przepływ w debugerze |
-| State | reguły przejść w jednym miejscu, bezpieczne spóźnione zadania | więcej klas przy pełnej wersji z obiektami stanów |
 | Strategy | nowa zasada oferty bez ruszania starych | dodatkowy interfejs dla dwóch dziś istniejących zasad |
 
 ---
@@ -145,7 +124,8 @@ Najwięcej testów jest na dole, bo reguły (RB-06, RB-08, RB-10, RB-12) są w k
 
 | Element systemu | Integracyjne | e2e |
 |---|---|---|
-| Blokada terminu przy równoczesnych próbach (RB-10, NF-03) | tak, 100 równoległych żądań na prawdziwej bazie | nie, za wolne |
+| Blokada terminu przy równoczesnych próbach (RB-01, RB-10, NF-03) | tak, 100 równoległych żądań na prawdziwej bazie | nie, za wolne |
+| Blokada na czas płatności i zwrot spóźnionej wpłaty (RB-34) | tak, z atrapą bramki i zegarem testowym | nie |
 | Wygaszanie ofert i cisza nocna w kolejce (RB-06, RB-18, NF-04) | tak, Redis z zegarem testowym | nie |
 | Zadatek i zwrot przez bramkę (WF-01, WF-02) | tak, z atrapą bramki | jedna ścieżka z sandboxem operatora |
 | Wyszukiwanie wolnych terminów (NF-01) | tak, test obciążeniowy | nie |
@@ -162,12 +142,14 @@ test("3 h do wizyty: jedna osoba, 15 minut", () => {
   expect(wynik).toBe(15);
 });
 
-// 2. RB-08: kupon tylko przy pokryciu co najmniej połowy zwolnionego czasu
-test.each([[29, false], [30, true], [60, true]])(
-  "wizyta zastępcza na %i z 60 minut: kupon = %s", (minuty, kupon) => {
+// 2. RB-08: kupon to taka część zadatku, jaka część terminu jest zajęta (kwoty w groszach)
+test.each([[0, 0], [30, 1500], [60, 3000]])(
+  "zajęte %i z 60 minut, zadatek 30 zł: kupon %i gr", (minuty, wartosc) => {
     const termin = zwolnionyTermin({ minuty: 60 });
-    termin.zarejestrujWizyte(wizytaNa(minuty));
-    expect(termin.czyPrzejetyWPolowie()).toBe(kupon);
+    if (minuty > 0) termin.zarejestrujWizyte(wizytaNa(minuty));
+    const kupon = Kupon.zZadatku(zadatek(3000));
+    kupon.aktywuj(termin.zajeteMinuty(), 60, dzis);
+    expect(kupon.wartosc).toBe(wartosc);
   });
 
 // 3. Test sytuacji błędnej, WF-05 1a: spóźniona oferta nie tworzy wizyty
@@ -179,9 +161,21 @@ test("oferta po czasie na decyzję zgłasza błąd i nie zajmuje terminu", () =>
 });
 ```
 
-Przykład integracyjny dla NF-03: 100 żądań `przyjmij()` na tę samą ofertę wysłanych równocześnie do prawdziwej bazy. Oczekiwany wynik: dokładnie 1 wizyta i 99 odpowiedzi „termin zajęty”. Jeśli wizyt jest więcej niż jedna, blokada wiersza w PostgreSQL (ADR-005) nie działa i wydanie jest zablokowane.
+Przykład integracyjny dla NF-03: 100 żądań `przyjmij()` na tę samą ofertę wysłanych równocześnie do prawdziwej bazy. Oczekiwany wynik: dokładnie 1 wizyta i 99 odpowiedzi „termin zajęty”. Jeśli wizyt jest więcej niż jedna, blokada w PostgreSQL (ADR-005) nie działa i wydanie jest zablokowane. Drugi test wysyła równocześnie dwie zwykłe rezerwacje na nakładające się godziny (17:00–18:00 i 17:30–18:30) i też oczekuje jednej wizyty.
 
-Kupon po zastępstwie, które zostało odwołane (RB-08), sprawdzamy osobnym testem integracyjnym: odwołanie wizyty zastępczej przed początkiem terminu musi cofnąć kupon oczekujący.
+Kupon po zastępstwie, które zostało odwołane (RB-08), sprawdzamy osobnym testem integracyjnym: odwołanie wizyty zastępczej przez klienta przed początkiem terminu musi zakończyć się anulowaniem kuponu, a odwołanie jej przez salon nie.
+
+### Pozostałe wymagania niefunkcjonalne z MVP
+
+Nie każde wymaganie sprawdza test automatyczny przy budowaniu.
+
+| Wymaganie | Jak i kiedy sprawdzamy |
+|---|---|
+| NF-05 dostępność 99,9% | monitoring zewnętrzny po wdrożeniu, raport miesięczny |
+| NF-06 zgodność kuponów z zadatkami | test integracyjny porównania, potem codzienne zadanie |
+| NF-07 najwyżej 4 kroki rezerwacji | test użyteczności na 5 osobach przed pilotażem |
+| NF-08 brak numerów kart i kodów BLIK | przegląd bazy i logów przed wydaniem |
+| NF-10 usunięcie danych do 30 dni | test integracyjny anonimizacji, raport miesięczny |
 
 ### Narzędzia
 
