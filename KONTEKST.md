@@ -110,11 +110,11 @@ Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez ca�
 3. Wspólna decyzja, czy coś z rozdziału trafia do prezentacji. Domyślnie nie: zostaje 7 slajdów, na końcu tylko szlif.
 4. Ta część PDF-a do oddania: studencka praca z punktami po kolei, ładnie sformatowana i przyjemna do czytania.
 
-Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: kroki 1–4 zrobione 01.01.2027, wygląd PDF-a zaakceptowany, rozdział skrócony do 6 stron + tytułowa i po humanizerze. Następny: rozdział 2 od kroku 1.
+Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: kroki 1–4 zrobione 01.01.2027, wygląd PDF-a zaakceptowany, rozdział skrócony do 6 stron + tytułowa i po humanizerze. Rozdział 2: trwa krok 1–2 (tłumaczenie i pytania).
 
 **Ustalenia z rozdziału 1:** za klienta z Instagrama nadal nie ma prowizji (system opłaca abonament). Nie dokładamy slajdu, doszło jedno zdanie w scenariuszu przy slajdzie 3.
 
-**PDF do oddania:** `docs/oddanie/SlotIn-projekt.pdf`, składany z plików `.md` przez `docs/oddanie/zloz.py` (komenda w pliku). Kolejny rozdział dopisuje się do listy `ROZDZIALY`. Rysunki wstawia znacznik `<!-- rysunek: nazwa -->`, a fragment między `<!-- repo -->` i `<!-- /repo -->` nie trafia do PDF-a. Autorzy: Kacper Adamczyk i Jakub Minorczyk. Na stronie tytułowej brakuje numerów albumu (użytkownik poda później) i prowadzącego.
+**PDF do oddania:** `docs/oddanie/SlotIn-projekt.pdf`, składany z plików `.md` przez `docs/oddanie/zloz.py` (komenda w pliku). Kolejny rozdział dopisuje się do listy `ROZDZIALY`. Rysunki wstawia znacznik `<!-- rysunek: nazwa -->`, a fragment między `<!-- repo -->` i `<!-- /repo -->` nie trafia do PDF-a. Autorzy: Kacper Adamczyk i Jakub Minorczyk. Na stronie tytułowej brakuje tylko numerów albumu (użytkownik poda później); prowadzącego nie wpisujemy.
 
 **Zasady dla PDF-a:** rozdziały zwięzłe, tekst przez humanizer, wprost piszemy, co zrobiło AI i co faktycznie sprawdzono. Booksy oficjalnie nie nalicza Boost za Instagram i link salonu (sprawdzone 01.01.2027), więc przewagą SlotIn jest dowód, a nie sam brak tej prowizji. Spis treści dojdzie przy składaniu całości.
 

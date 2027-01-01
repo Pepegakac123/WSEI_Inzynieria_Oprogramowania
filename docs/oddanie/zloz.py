@@ -20,7 +20,7 @@ TYTUL = """<section class="tytul">
 <p class="opis">Projekt systemu rezerwacji wizyt z usprawnieniami względem Booksy</p>
 <dl><dt>Przedmiot</dt><dd>Inżynieria Oprogramowania</dd><dt>Uczelnia</dt><dd>WSEI, rok akademicki 2026/27</dd>
 <dt>Autorzy</dt><dd>Kacper Adamczyk <span class="brak">[nr albumu]</span><br>Jakub Minorczyk <span class="brak">[nr albumu]</span></dd>
-<dt>Prowadzący</dt><dd><span class="brak">[imię i nazwisko]</span></dd><dt>Data</dt><dd>styczeń 2027</dd></dl>
+<dt>Data</dt><dd>styczeń 2027</dd></dl>
 </section>"""
 
 
