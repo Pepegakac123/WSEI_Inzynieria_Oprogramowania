@@ -100,6 +100,8 @@ Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez ca�
 
 **Ustalenia z 01.01.2027:** idziemy etapami, powoli, od rozdziału 1 do 6. W każdym etapie: (1) proste wytłumaczenie użytkownikowi, (2) slajd i scenariusz do prezentacji, jeśli rozdział coś do niej wnosi, (3) szkic tej części finalnego dokumentu. Prezentacja dostaje nowy wygląd i szablon. Kolega potrzebuje bardzo prostych slajdów, scenariusza łatwego do czytania na głos i krótkiego wprowadzenia w projekt. Obecne 12 slajdów, `plan_i_skrypt.md` i `Zwolnione.pdf` są **nieaktualne** (stare reguły i czas), nie poprawiamy ich, tylko zastępujemy.
 
+**Jak tłumaczyć rozdziały (prośba użytkownika, 01.01.2027):** tak, jakby słyszał o projekcie pierwszy raz. Przy każdym rozdziale: pojęcia od zera, konkretny przykład z godzinami i kwotami, uzasadnienie decyzji, które wymagania prowadzącego to spełnia i co z tego warto powiedzieć na prezentacji.
+
 **Forma oddania:** zadanie mówi tylko „oddanie dokumentu”, bez formatu i kanału. Zakładamy jeden PDF ze stroną tytułową i rozdziałami 1–6; potwierdzić u prowadzącego.
 
 **Otwarte zadania:**
