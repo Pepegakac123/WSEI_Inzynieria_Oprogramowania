@@ -418,7 +418,7 @@ Te funkcje ma każda aplikacja do rezerwacji. Rezerwację i odwołanie opisujemy
 | WF-21 | **Rejestracja salonu** | Właściciel | Właściciel zakłada konto, podaje dane salonu i wysyła zgłoszenie do zatwierdzenia. (RB-25) |
 | WF-22 | **Przeglądanie swoich wizyt** | Klient i Pracownik | Klient widzi swoje nadchodzące i minione wizyty ze statusem, a pracownik te, które wykonuje. |
 | WF-23 | **Uprawnienia i konfiguracja** | Administrator | Administrator nadaje i odbiera uprawnienia oraz zmienia ustawienia, np. stawki abonamentu i prowizji. |
-| WF-30 | **Utworzenie konta klienta** | Klient | Klient podaje imię i numer telefonu. Konto jest potrzebne do rezerwacji, bo przypisane są do niego wizyty, kupony i licznik nieobecności. |
+| WF-30 | **Konto klienta** | Klient | Klient podaje imię i numer telefonu, a loguje się kodem z SMS-a. W ustawieniach może poprosić o usunięcie konta (NF-10). Konto jest potrzebne do rezerwacji, bo przypisane są do niego wizyty, kupony i licznik nieobecności. |
 
 ### Reguły biznesowe
 
@@ -475,14 +475,15 @@ Te funkcje ma każda aplikacja do rezerwacji. Rezerwację i odwołanie opisujemy
 | NF-07 | liczba kroków rezerwacji od profilu salonu do potwierdzenia: usługa, pracownik, termin, potwierdzenie z płatnością | **najwyżej 4 kroki**; warunki: klient z kontem (WF-30), który pierwszy raz rezerwuje w tym salonie, aplikacja mobilna | test użyteczności na 5 osobach |
 | NF-08 | liczba numerów kart i kodów BLIK zapisanych przez system | **0**; warunki: baza danych i logi całej aplikacji | przegląd bazy danych i kodu przed wydaniem |
 | NF-09 | udział prowizji z zapisanym dowodem | **100%**; warunki: wszystkie prowizje z danego miesiąca | automatyczny raport miesięczny |
-| NF-10 | czas od prośby klienta o usunięcie konta do usunięcia lub anonimizacji jego danych osobowych | **najwyżej 30 dni**; warunki: każda prośba, poza danymi, które trzeba zachować z powodów prawnych, np. rozliczeń | test automatyczny i raport miesięczny |
+| NF-10 | czas od prośby klienta o usunięcie konta do usunięcia lub anonimizacji jego danych osobowych | **najwyżej 30 dni**; warunki: każda prośba, poza danymi wymaganymi prawnie, np. do rozliczeń | test automatyczny i raport miesięczny |
 | NF-11 | liczba równoczesnych użytkowników obsługiwanych bez utraty jakości | **1000 użytkowników, wolne terminy poniżej 1000 ms dla 95% zapytań, najwyżej 0,5% błędnych żądań**; warunki: ruch rosnący przez 30 minut | raport z testu obciążeniowego |
 | NF-12 | pokrycie kodu rezerwacji i rozliczeń testami automatycznymi | **co najmniej 80%**; warunki: każde wydanie | raport pokrycia z automatycznego budowania |
 | NF-13 | liczba zapisanych lokalizacji klientów | **0**; warunki: baza danych i logi po skanach kodu QR | przegląd bazy danych i logów przed wydaniem |
 | NF-14 | czas od skanu kodu QR do potwierdzenia obecności | **poniżej 2 s dla 95% skanów**; warunki: 200 równoczesnych skanów | raport percentyli z testu obciążeniowego |
-| NF-15 | dostępność ekranów rezerwacji i odwołania według WCAG 2.2, poziom AA | **0 błędów w teście automatycznym, cała rezerwacja i odwołanie możliwe z czytnikiem**; warunki: klient korzystający z czytnika ekranu | test automatyczny i ręczne przejście z czytnikiem przed wydaniem |
+| NF-15 | dostępność ekranów rezerwacji i odwołania według WCAG 2.2, poziom AA | **0 błędów w teście, całość możliwa z czytnikiem ekranu**; warunki: każde wydanie | test automatyczny i ręczny z czytnikiem |
+| NF-16 | dostęp salonu do danych klientów innego salonu | **0 przypadków**; warunki: wszystkie zapytania API i role | test uprawnień przy każdym wydaniu |
 
-Wymagania obejmują wszystkie obszary z zadania: wydajność (NF-01, NF-02, NF-04, NF-14), skalowalność (NF-11), ergonomię interfejsu (NF-07, NF-15), bezpieczeństwo i dane osobowe (NF-08, NF-10, NF-13), niezawodność (NF-03, NF-05, NF-06, NF-09) i standardy jakości (NF-12).
+Obszary z zadania: wydajność (NF-01, NF-02, NF-04, NF-14), skalowalność (NF-11), ergonomię interfejsu (NF-07, NF-15), bezpieczeństwo i dane osobowe (NF-08, NF-10, NF-13, NF-16), niezawodność (NF-03, NF-05, NF-06, NF-09) i standardy jakości (NF-12).
 
 ---
 

@@ -176,7 +176,7 @@ Zaczynamy od modelu danych, bo trudno go później zmienić, oraz od prototypu k
 | 5. Rezerwacja i odwołania | 11 | rezerwacja z zadatkiem, blokada kolizji, odwołanie, przełożenie, odwołanie przez salon, lista wizyt |
 | 6. Panel administratora | 8 | uprawnienia, konfiguracja systemu |
 | **7. Szybka Zamiana** | **12** | **lista oczekujących, oferty po kolei z czasem na decyzję, cisza nocna, „Będę”, kupon za przejęty termin** |
-| 8. Testy i wdrożenie | 11 | testy obciążeniowe (NF-01, NF-02, NF-11), test współbieżności (NF-03), przegląd bezpieczeństwa i RODO (NF-08, NF-10), testy akceptacyjne, pilotaż w 3 salonach, wdrożenie |
+| 8. Testy i wdrożenie | 11 | testy obciążeniowe (NF-01, NF-02, NF-11), test współbieżności (NF-03), przegląd bezpieczeństwa i RODO (NF-08, NF-10, NF-16), testy akceptacyjne, pilotaż w 3 salonach, wdrożenie |
 
 Etapy trwają łącznie 71 tygodni, ale 4 i 6 biegną równolegle z innymi, więc cały projekt mieści się w 55 tygodniach, tak jak wyszło z COCOMO II.
 

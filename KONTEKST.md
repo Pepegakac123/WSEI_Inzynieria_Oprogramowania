@@ -28,7 +28,7 @@ Szczegóły płatności (bramka zewnętrzna: tylko „pobierz/zwróć”), faktu
 | Aktorzy | 6: Klient, Pracownik, Właściciel, Administrator, Bramka płatności, Dostawca powiadomień | rozdz. 2 i 3 |
 | Wymagania funkcjonalne | WF-01 … WF-31 | rozdz. 2.1 |
 | Reguły biznesowe | RB-01 … RB-35 | rozdz. 2.1 |
-| Wymagania niefunkcjonalne | NF-01 … NF-15 | rozdz. 2.2 |
+| Wymagania niefunkcjonalne | NF-01 … NF-16 | rozdz. 2.2 |
 | Przypadki użycia | UC-01 … UC-30, 6 diagramów + mapa | rozdz. 3 |
 | Diagramy aktywności | 3.2a rezerwacja, 3.2b odwołanie + Szybka Zamiana | rozdz. 3 |
 | Klasy | 41 klas i interfejsów, 13 enumów, 6 pakietów | rozdz. 4 |
@@ -124,7 +124,7 @@ Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożen
 
 **Zasady dla PDF-a:** rozdziały zwięzłe, tekst przez humanizer, wprost piszemy, co zrobiło AI i co faktycznie sprawdzono. Booksy oficjalnie nie nalicza Boost za Instagram i link salonu (sprawdzone 01.01.2027), więc przewagą SlotIn jest dowód, a nie sam brak tej prowizji. Spis treści jest (numery stron liczy `zloz.py`).
 
-**Recenzja agy (01.01.2027):** przejrzało prezentację, zgodność z wymaganiami i rozdziały 2, 4–6 (ta ostatnia część urwana pod koniec). Przegląd spójności rozdziałów 1–3 trzy razy przekroczył limit czasu, więc go nie ma. Poprawione: przypomnienie o wizycie (WF-06 1a), COCOMO bez rezerwy (brakuje ok. 6 osobomiesięcy, ok. 6 tygodni), PMAT, granica 2 h, pseudokod. Czekają na decyzję użytkownika: poprawki slajdów 1–7 i dodatkowe wymaganie o ochronie danych klientów (NF-16) z logowaniem i usunięciem konta.
+**Recenzja agy (01.01.2027):** przejrzało prezentację, zgodność z wymaganiami i rozdziały 2, 4–6 (ta ostatnia część urwana pod koniec). Przegląd spójności rozdziałów 1–3 trzy razy przekroczył limit czasu, więc go nie ma. Poprawione: przypomnienie o wizycie (WF-06 1a), COCOMO bez rezerwy (brakuje ok. 6 osobomiesięcy, ok. 6 tygodni), PMAT, granica 2 h, pseudokod. Za zgodą użytkownika wprowadzone też: poprawki slajdów 1–7 i scenariusza (ok. 4:25, Jakub ma krótszą część jako osoba 1), NF-16 (dane klientów tylko w ich salonie), logowanie kodem SMS i usunięcie konta w WF-30. Zostało: numery albumów na stronie tytułowej, próba na głos.
 
 **Forma oddania:** zadanie mówi tylko „oddanie dokumentu”, bez formatu i kanału. Zakładamy jeden PDF ze stroną tytułową i rozdziałami 1–6; potwierdzić u prowadzącego.
 

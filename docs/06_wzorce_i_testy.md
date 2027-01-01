@@ -190,6 +190,7 @@ Nie każde wymaganie sprawdza test automatyczny przy budowaniu.
 | NF-08 brak numerów kart i kodów BLIK | przegląd bazy i logów przed wydaniem |
 | NF-10 usunięcie danych do 30 dni | test integracyjny anonimizacji, raport miesięczny |
 | NF-15 dostępność WCAG 2.2 AA | test automatyczny i ręczne przejście z czytnikiem ekranu przed wydaniem |
+| NF-16 dane klientów tylko w ich salonie | automatyczny test uprawnień przy każdym wydaniu |
 
 ### Narzędzia
 
