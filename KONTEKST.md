@@ -103,7 +103,7 @@ Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez ca�
 **Forma oddania:** zadanie mówi tylko „oddanie dokumentu”, bez formatu i kanału. Zakładamy jeden PDF ze stroną tytułową i rozdziałami 1–6; potwierdzić u prowadzącego.
 
 **Otwarte zadania:**
-0. Wybrać nową nazwę produktu („Zwolnione” się nie podoba) przed zrobieniem nowego szablonu. Potem podmienić ją wszędzie jednym przebiegiem.
+0. Wybrać nową nazwę produktu („Zwolnione” się nie podoba) przed zrobieniem nowego szablonu. Kierunek użytkownika (01.01): nazwa angielska, w stylu „hop in”. Potem podmienić ją wszędzie jednym przebiegiem.
 1. Wpisać parametry z punktu 5.4 do kalkulatora softwarecost.org/tools/COCOMO (oczekiwane: 47,7 PM, 12,6 mies. dla 10 000 SLOC).
 2. Sprawdzić na GitHubie, czy wykres Gantta (Mermaid, 5.6) się renderuje.
 3. Zapytać prowadzącego o szacowanie samego MVP i podział diagramów z rozdz. 3 i 4.
