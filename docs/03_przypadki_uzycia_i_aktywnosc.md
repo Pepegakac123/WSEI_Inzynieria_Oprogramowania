@@ -1,6 +1,8 @@
 # Rozdział 3. Przypadki użycia i diagram aktywności
 
-> Stan na 04.12.2026. Rozdział opisuje zachowanie aplikacji SlotIn z rozdziału 2: kto z niej korzysta, co może w niej zrobić i jak przebiegają dwa najważniejsze procesy. Przypadki użycia wynikają z wymagań WF-01 do WF-31.
+> Stan na 01.01.2027. Rozdział pokazuje na diagramach, kto korzysta z aplikacji SlotIn, co może w niej zrobić i jak przebiegają dwa najważniejsze procesy. Przypadki użycia wynikają z wymagań WF-01 do WF-31.
+
+<!-- repo -->
 
 ## Spis treści
 
@@ -22,6 +24,8 @@
   - [Diagram 3.2b. Odwołanie wizyty i Szybka Zamiana](#diagram-32b-odwołanie-wizyty-i-szybka-zamiana)
 - [Jak usprawnienia widać w tym rozdziale](#jak-usprawnienia-widać-w-tym-rozdziale)
 
+<!-- /repo -->
+
 ---
 
 ## 3.1. Diagram przypadków użycia
@@ -42,13 +46,25 @@ Pracownik i Właściciel nie dziedziczą po sobie. Przypadki, które wykonują o
 ### Jak czytać diagramy
 
 - **Linia ciągła** łączy aktora z przypadkiem, w którym bierze udział.
-- **«include»** oznacza krok, który przypadek wykonuje zawsze. Przykład: odwołanie wizyty zawsze wysyła powiadomienie.
-- **«extend»** oznacza krok dodatkowy, który zachodzi tylko przy spełnionym warunku. Warunek jest zapisany przy strzałce słowami „tylko gdy…”.
-- **Zielone tło** mają przypadki, które wynikają z naszych usprawnień: Szybkiej Zamiany, Prowizji z limitem i dowodem oraz Potwierdzonej obecności. Białe przypadki to podstawa, którą ma każda aplikacja rezerwacyjna.
+- **«include»** to krok, który dzieje się zawsze. Odwołanie wizyty zawsze wysyła powiadomienie.
+- **«extend»** to krok dodatkowy, tylko pod warunkiem zapisanym przy strzałce. Strzałka idzie od dodatku do przypadku, który rozszerza. Przykład: klient odpowiada, czy przyjdzie (UC-08). Jeśli wybierze „Nie przyjdę”, dochodzi odwołanie wizyty (UC-04). Jeśli wybierze „Będę”, odwołania nie ma.
+- **Zielone tło** mają przypadki i kroki z naszych usprawnień, a białe to podstawa, którą ma każda aplikacja rezerwacyjna.
 
-Przypadków jest 30, więc dzielimy je na sześć diagramów tematycznych i mapę całości. Na jednym diagramie jest najwyżej 7 przypadków, a linie się nie przecinają. Diagramy rysuje skrypt w Pythonie z katalogu `docs/diagramy`, opisany w `docs/diagramy/NOTATKI.md`.
+Przypadków jest 30, dlatego dzielimy je na mapę całości i sześć diagramów. Tutaj pokazujemy mapę i dwa diagramy z Szybką Zamianą, a pozostałe cztery są w dołączonym folderze `diagramy/rozdzial-3`.
 
 ### Lista przypadków użycia
+
+| Obszar | Przypadki użycia |
+|---|---|
+| 1. Rezerwacja | UC-02 Wyszukaj salon, UC-03 Zarezerwuj wizytę, UC-06 Zapisz się na listę oczekujących, UC-07 Przyjmij ofertę terminu, UC-09 Wykorzystaj kupon |
+| 2. Odwołanie i potwierdzanie | UC-04 Odwołaj wizytę, UC-05 Przełóż wizytę, UC-08 „Odpowiedz, czy przyjdziesz”, UC-14 Zaproponuj termin kolejce |
+| 3. Konto, obecność i ocena | UC-01 Utwórz konto, UC-13 Przejrzyj swoje wizyty, UC-10 Zeskanuj kod QR, UC-11 Zgłoś sprzeciw „Byłem”, UC-12 Oceń wizytę |
+| 4. Praca salonu | UC-16 Prowadź grafik, UC-17 Odwołaj wizytę jako salon, UC-18 Oznacz przebieg wizyty |
+| 5. Uruchomienie salonu | UC-19 Zarejestruj salon, UC-20 Ustal usługi i cennik, UC-21 Ustal zasady odwołań, UC-22 Załóż konto pracownika, UC-23 Zaimportuj bazę klientów, UC-24 Pobierz kod QR salonu |
+| 6. Rozliczenia i administracja | UC-25 Włącz abonament, UC-26 Podważ prowizję, UC-27 Zatwierdź salon, UC-28 Rozpatrz zgłoszenie prowizji, UC-29 Zmień uprawnienia, UC-30 Zmień konfigurację systemu |
+| Wspólny dla kilku obszarów | UC-15 Wyślij powiadomienie |
+
+<!-- repo -->
 
 | ID | Przypadek | Wymaganie | Aktor | Diagram |
 |---|---|---|---|---|
@@ -59,7 +75,7 @@ Przypadków jest 30, więc dzielimy je na sześć diagramów tematycznych i map�
 | UC-05 | Przełóż wizytę | WF-15 | Klient, Bramka | 2 |
 | UC-06 | Zapisz się na listę oczekujących | WF-03 | Klient, przez «extend» z UC-03 | 1 |
 | UC-07 | Przyjmij ofertę terminu | WF-05 | Klient, Bramka | 1 |
-| UC-08 | Potwierdź wizytę | WF-06, WF-24 | Klient | 2 |
+| UC-08 | Odpowiedz, czy przyjdziesz | WF-06, WF-24 | Klient | 2 |
 | UC-09 | Wykorzystaj kupon | WF-08 | Klient, przez «extend» z UC-03 | 1 |
 | UC-10 | Zeskanuj kod QR | WF-25 | Klient | 3 |
 | UC-11 | Zgłoś sprzeciw „Byłem” | WF-26 | Klient | 3 |
@@ -82,6 +98,8 @@ Przypadków jest 30, więc dzielimy je na sześć diagramów tematycznych i map�
 | UC-28 | Rozpatrz zgłoszenie prowizji | WF-16 | Administrator | 6 |
 | UC-29 | Zmień uprawnienia | WF-23 | Administrator | 6 |
 | UC-30 | Zmień konfigurację systemu | WF-23 | Administrator | 6 |
+
+<!-- /repo -->
 
 **Relacje «include»:**
 - UC-04 i UC-05 zawsze uruchamiają UC-14, bo zwolniony termin trafia do kolejki.
@@ -108,7 +126,9 @@ Klient wyszukuje salon (UC-02) i rezerwuje wizytę (UC-03). Jeśli nie ma wolneg
 
 ![Diagram przypadków użycia: odwołanie i potwierdzanie](diagramy/uc_2_odwolanie.png)
 
-Przed końcem darmowego odwołania klient potwierdza, że przyjdzie (UC-08). Jeśli wybierze „Nie przyjdę”, system przechodzi do odwołania (UC-04). Odwołanie zwraca zadatek przez Bramkę płatności, jeśli klient zdążył w darmowym czasie. Przełożenie wizyty (UC-05) po czasie darmowego odwołania pobiera przez Bramkę nowy zadatek, a wizytę można przełożyć najwyżej 2 razy. Linia do Bramki obchodzi Dostawcę powiadomień, żeby nie przeciąć innych linii. Zarówno odwołanie, jak i przełożenie zwalniają termin, więc zawsze uruchamiają propozycję dla kolejki (UC-14). Ta z kolei wysyła ofertę przez UC-15.
+Przed końcem darmowego odwołania klient potwierdza, że przyjdzie (UC-08). Jeśli wybierze „Nie przyjdę”, system przechodzi do odwołania (UC-04). Odwołanie zwraca zadatek przez Bramkę płatności, jeśli klient zdążył w darmowym czasie. Przełożenie wizyty (UC-05) po czasie darmowego odwołania pobiera przez Bramkę nowy zadatek, a wizytę można przełożyć najwyżej 2 razy. Zarówno odwołanie, jak i przełożenie zwalniają termin, więc zawsze uruchamiają propozycję dla kolejki (UC-14). Ta z kolei wysyła ofertę przez UC-15.
+
+<!-- repo -->
 
 ### Diagram 3. Konto, obecność i ocena
 
@@ -134,6 +154,8 @@ Właściciel rejestruje salon (UC-19), ustala usługi i ceny (UC-20), zasady odw
 
 Właściciel włącza abonament, który pobiera Bramka płatności (UC-25). Jeśli nie zgadza się z naliczoną prowizją, podważa ją (UC-26), a Administrator rozpatruje zgłoszenie (UC-28). Administrator zatwierdza też nowe salony (UC-27), zmienia uprawnienia kont (UC-29) i konfigurację systemu, np. stawki (UC-30). Zatwierdzenie salonu i decyzja w sprawie prowizji zawsze kończą się powiadomieniem.
 
+<!-- /repo -->
+
 ### Główne scenariusze
 
 Pełne scenariusze z przebiegami alternatywnymi są w rozdziale 2.
@@ -144,33 +166,35 @@ Pełne scenariusze z przebiegami alternatywnymi są w rozdziale 2.
 
 **UC-07 Przyjmij ofertę terminu (WF-05).** Osoba z listy dostaje ofertę z czasem na decyzję. Klika „Przyjmuję” i wpłaca zadatek. System tworzy wizytę, a odwołujący po czasie widzi kupon jako oczekujący; aktywuje się w chwili rozpoczęcia terminu w części, którą zajmują nowe wizyty (RB-08). Gdy oferta wygaśnie, idzie do następnej osoby.
 
-**UC-08 Potwierdź wizytę (WF-06, WF-24).** Na 3 h przed końcem darmowego odwołania system prosi o potwierdzenie „Będę”. W wersji 2 pyta jeszcze raz 2 h przed wizytą. Kliknięcie „Nie przyjdę” prowadzi do odwołania. Wizyta bez zadatku i bez potwierdzenia trafia do kolejki, ale klient traci ją dopiero wtedy, gdy ktoś przyjmie ofertę.
+**UC-08 Odpowiedz, czy przyjdziesz (WF-06, WF-24).** Na 3 h przed końcem darmowego odwołania system prosi o potwierdzenie „Będę”. W wersji 2 pyta jeszcze raz 2 h przed wizytą. Kliknięcie „Nie przyjdę” prowadzi do odwołania. Wizyta bez zadatku i bez potwierdzenia trafia do kolejki, ale klient traci ją dopiero wtedy, gdy ktoś przyjmie ofertę.
 
 **UC-10 Zeskanuj kod QR (WF-25).** W salonie klient skanuje kod QR, od 30 minut przed do 15 minut po planowanym początku wizyty. System sprawdza kod, czas i odległość od salonu, a potem zapisuje obecność. Dzięki temu salon nie może oznaczyć klienta jako nieobecnego, żeby uniknąć prowizji.
 
 **UC-26 i UC-28 Podważ prowizję i rozpatrz zgłoszenie (WF-16).** Właściciel widzi przy każdej prowizji dowód, za co ją naliczono. Jeśli klient był już wcześniej w salonie, właściciel zgłasza prowizję najpóźniej 30 dni od naliczenia. Dołącza dowód spoza systemu, np. zrzut z poprzedniego kalendarza, albo wskazuje wizytę w systemie na innym koncie klienta. Administrator sprawdza zgłoszenie. Gdy je uzna, system cofa prowizję, a gdy odrzuci, właściciel widzi powód.
 
+<!-- repo -->
+
 ### Decyzje modelowe
 
 - Aktorów jest sześciu, tak jak w rozdziale 2. CEIDG i KRS nie są aktorami, bo dane salonu sprawdza Administrator (WF-20).
 - WF-07 (utworzenie kuponu) i WF-27 (licznik nieobecności) to kroki, które system wykonuje sam, bez udziału aktora. Nie są więc przypadkami użycia. Kupon widać na diagramie aktywności 3.2b. Uruchamia go przyjęcie oferty (UC-07) albo zwykła rezerwacja (UC-03), która zajmie termin oddany do puli.
-- WF-06 i WF-24 to jeden przypadek „Potwierdź wizytę”, bo w obu klient odpowiada na to samo pytanie. WF-16 i WF-23 dzielimy na dwa przypadki, bo wykonują je różni aktorzy albo dotyczą różnych rzeczy.
+- WF-06 i WF-24 to jeden przypadek „Odpowiedz, czy przyjdziesz”, bo w obu klient odpowiada na to samo pytanie. WF-16 i WF-23 dzielimy na dwa przypadki, bo wykonują je różni aktorzy albo dotyczą różnych rzeczy.
 - Bramka płatności łączy się bezpośrednio z przypadkami, które pobierają albo zwracają pieniądze.
 - Logowania nie modelujemy. To krok techniczny, który poprzedza prawie każdy przypadek i niczego nie wnosi do diagramu.
+
+<!-- /repo -->
 
 ---
 
 ## 3.2. Diagram aktywności
 
-Pokazujemy dwa procesy. Zadanie zaleca rezerwację wizyty (3.2a). Nasze główne usprawnienie, Szybka Zamiana, działa jednak przy odwołaniu, dlatego dodajemy drugi diagram (3.2b). Oba mają tory dla uczestników, warunki przy każdej decyzji oraz przebiegi, które nie kończą się powodzeniem.
+Pokazujemy dwa procesy. Zadanie zaleca rezerwację wizyty (3.2a). Nasze główne usprawnienie, Szybka Zamiana, działa jednak przy odwołaniu, dlatego dodajemy drugi diagram (3.2b). Kolumny to uczestnicy procesu, puste romby to decyzje z warunkami, a małe zielone romby łączą drogi.
 
 ### Diagram 3.2a. Rezerwacja wizyty
 
-![Diagram aktywności: rezerwacja wizyty](diagramy/ad_1_rezerwacja.png)
-
-**Tory:** Klient, System, Bramka płatności.
-
 Klient wybiera salon, usługę i pracownika, a System pokazuje wolne terminy na 14 dni. Jeśli ich nie ma, klient może zapisać się na listę oczekujących i czekać na ofertę albo zakończyć bez wizyty. Gdy termin jest, klient go wybiera i widzi zasady odwołania oraz wymaganą płatność. Zanim system utworzy wizytę, sprawdza jeszcze raz, czy nikt nie zajął terminu w międzyczasie. Jeśli wizyta wymaga zadatku, System blokuje termin na 5 minut, a zadatek pobiera Bramka płatności. Dzięki temu dwie osoby nie zapłacą za ten sam termin (RB-34). Na końcu System tworzy wizytę, wysyła potwierdzenie i planuje prośbę „Będę” na 3 h przed końcem darmowego odwołania. Zniżkę z kuponu (UC-09) pomijamy na diagramie, żeby go nie zagęszczać.
+
+<!-- repo -->
 
 | Decyzja | Warunki | Co dalej |
 |---|---|---|
@@ -181,17 +205,19 @@ Klient wybiera salon, usługę i pracownika, a System pokazuje wolne terminy na 
 | wymagany zadatek? | [tak] / [nie] | blokada terminu i pobranie zadatku / od razu utworzenie wizyty |
 | płatność udana w 5 min? | [tak] / [nie] | utworzenie wizyty / zdjęcie blokady i koniec, można spróbować ponownie |
 
+<!-- /repo -->
+
 **Przebiegi bez powodzenia:** nie ma terminów, klient rezygnuje, termin zajmuje ktoś inny, płatność się nie udaje. W żadnym z nich wizyta nie powstaje.
 
+![Diagram aktywności: rezerwacja wizyty](diagramy/ad_1_rezerwacja.png)
+
 ### Diagram 3.2b. Odwołanie wizyty i Szybka Zamiana
-
-![Diagram aktywności: odwołanie wizyty i Szybka Zamiana](diagramy/ad_2_szybka_zamiana.png)
-
-**Tory:** Klient odwołujący, System, Osoba z listy oczekujących, Bramka płatności.
 
 Klient odwołuje wizytę, a System pokazuje mu skutek: zwrot albo kupon, jeśli ktoś przejmie termin. Jeśli klient zdążył w darmowym czasie, Bramka płatności zwraca zadatek. Potem System zwalnia termin i sprawdza, czy ktoś na niego czeka. Jeśli tak, blokuje termin dla następnej osoby, która nie dostała jeszcze oferty, i wysyła jej ofertę z czasem na decyzję. Gdy osoba odrzuci ofertę albo minie czas, System wraca do kolejki. Gdy osoba przyjmie ofertę, ma 5 minut na płatność. Nieudaną płatność może powtórzyć, dopóki oferta trwa. Jeśli oferta w tym czasie wygasła, System oddaje ewentualną spóźnioną wpłatę i pyta następną osobę. Gdy kolejka się skończy, termin wraca do puli i może go zająć zwykła rezerwacja.
 
 Na końcu rozliczamy odwołującego. Kto zdążył w darmowym czasie, ma już zwrot i proces się kończy. Kto odwołał po czasie, czeka do chwili rozpoczęcia terminu. Wtedy System liczy, jaką część terminu zajmują wizyty innych osób, i aktywuje kupon na taką samą część zadatku, ważny 3 miesiące (RB-08). Jeśli termin jest pusty, zadatek zostaje u salonu.
+
+<!-- repo -->
 
 | Decyzja | Warunki | Co dalej |
 |---|---|---|
@@ -203,11 +229,13 @@ Na końcu rozliczamy odwołującego. Kto zdążył w darmowym czasie, ma już zw
 | odwołanie po czasie? | [tak] / [nie] | rozliczenie w chwili rozpoczęcia terminu / koniec, zadatek już zwrócono |
 | ktoś zajął termin? | [tak] / [nie] | kupon za zajętą część / koniec, zadatek dla salonu |
 
+<!-- /repo -->
+
 **Przebiegi bez powodzenia:** klient rezygnuje z odwołania, nikt nie zajmuje terminu przed jego rozpoczęciem, płatność osoby z listy się nie udaje.
 
 Czas na decyzję zależy od tego, ile zostało do wizyty: ponad 2 h to 15 minut. Gdy zostało mniej niż 2 h, oferta idzie do wszystkich naraz i wygrywa pierwsza osoba (WF-04, 3a). Ten wariant pomijamy na diagramie, żeby go nie zagęszczać.
 
----
+Diagram jest na końcu rozdziału.
 
 ## Jak usprawnienia widać w tym rozdziale
 
@@ -217,3 +245,5 @@ Czas na decyzję zależy od tego, ile zostało do wizyty: ponad 2 h to 15 minut.
 | Szybka Zamiana: Zaliczka za projekt | UC-18 (oznaczenie przygotowania), UC-21 (wysokość opłaty) | nie dotyczy |
 | Prowizja z limitem i dowodem | UC-23, UC-25, UC-26, UC-28 | nie dotyczy |
 | Potwierdzona obecność | UC-10, UC-11, UC-12, UC-24 | nie dotyczy |
+
+![Diagram aktywności: odwołanie wizyty i Szybka Zamiana](diagramy/ad_2_szybka_zamiana.png)

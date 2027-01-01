@@ -24,22 +24,24 @@ def text_width(text, size, bold=False):
 
 
 class Diagram:
-    def __init__(self, width, height, title=None):
+    def __init__(self, width, height, title=None, font=21):
         self.w, self.h = width, height
         self.parts = []
         self.nodes = {}
         self.title = title
+        self.font, self.f = font, font / 21  # tekst bazowy i skala pozostałych napisów
 
     # ---------- elementy ----------
     def boundary(self, x, y, w, h, title):
         self.parts.append(
             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="none" '
             f'stroke="{INK}" stroke-width="2"/>'
-            f'<text x="{x + w / 2}" y="{y + 34}" text-anchor="middle" font-size="25" '
+            f'<text x="{x + w / 2}" y="{y + 34 * self.f:.0f}" text-anchor="middle" font-size="{25 * self.f:.0f}" '
             f'font-weight="bold" fill="{INK}">{escape(title)}</text>'
         )
 
-    def usecase(self, key, x, y, code, name, improved=False, size=21):
+    def usecase(self, key, x, y, code, name, improved=False, size=None):
+        size = size or self.font
         lines = name.split("\n")
         tw = max([text_width(code, size - 2, True)] + [text_width(l, size) for l in lines])
         th = (len(lines) + 1) * size * 1.25
@@ -58,7 +60,8 @@ class Diagram:
                        f'font-size="{s}"{weight} fill="{color}">{escape(t)}</text>')
         self.parts.append("".join(out))
 
-    def actor(self, key, x, y, name, system=False, size=21):
+    def actor(self, key, x, y, name, system=False, size=None):
+        size = size or self.font
         # (x, y) = środek figurki
         hy = y - 30
         out = [
@@ -75,7 +78,7 @@ class Diagram:
             out.append(f'<text x="{x}" y="{ty + i * size * 1.2:.1f}" text-anchor="middle" '
                        f'font-size="{size}" fill="{INK}">{escape(l)}</text>')
         if system:
-            out.append(f'<text x="{x}" y="{hy - 20}" text-anchor="middle" font-size="16" '
+            out.append(f'<text x="{x}" y="{hy - 20}" text-anchor="middle" font-size="{16 * self.f:.0f}" '
                        f'font-style="italic" fill="{MUTED}">«system»</text>')
         self.parts.append("".join(out))
         # kotwica linii: okolice ramion, prostokąt do przycinania
@@ -86,11 +89,11 @@ class Diagram:
         fill = IMPROVED_FILL if improved else "#fff"
         out = [f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="14" '
                f'fill="{fill}" stroke="{INK}" stroke-width="2"/>',
-               f'<text x="{x}" y="{y - h / 2 + 34}" text-anchor="middle" font-size="21" '
+               f'<text x="{x}" y="{y - h / 2 + 40}" text-anchor="middle" font-size="{self.font}" '
                f'font-weight="bold" fill="{ACCENT}">{escape(title)}</text>']
         for i, l in enumerate(items.split("\n")):
-            out.append(f'<text x="{x}" y="{y - h / 2 + 64 + i * 22}" text-anchor="middle" '
-                       f'font-size="18" fill="{MUTED}">{escape(l)}</text>')
+            out.append(f'<text x="{x}" y="{y - h / 2 + 43 + 27 * self.f + i * 22 * self.f:.0f}" text-anchor="middle" '
+                       f'font-size="{18 * self.f:.0f}" fill="{MUTED}">{escape(l)}</text>')
         self.parts.append("".join(out))
         self.nodes[key] = ("rect", x, y, w / 2, h / 2)
 
@@ -98,7 +101,8 @@ class Diagram:
         """Niewidoczny punkt zaczepienia linii, np. na krawędzi ramki systemu."""
         self.nodes[key] = ("pt", x, y, 0, 0)
 
-    def note(self, x, y, text, size=15, anchor="middle"):
+    def note(self, x, y, text, size=None, anchor="middle"):
+        size = size or round(15 * self.f)
         for i, l in enumerate(text.split("\n")):
             self.parts.append(f'<text x="{x}" y="{y + i * size * 1.3:.1f}" text-anchor="{anchor}" '
                               f'font-size="{size}" font-style="italic" fill="{MUTED}">'
@@ -167,30 +171,31 @@ class Diagram:
         (ax, ay), (bx, by) = pts[seg], pts[seg + 1]
         lx = ax + (bx - ax) * frac + label_dx
         ly = ay + (by - ay) * frac + label_dy
-        lines = [(f"«{kind}»", 17, True)]
+        s1, s2, lh = round(17 * self.f), round(16 * self.f), round(20 * self.f)
+        lines = [(f"«{kind}»", s1, True)]
         if condition:
-            lines.append((condition, 16, False))
+            lines += [(c, s2, False) for c in condition.split("\n")]
         w = max(text_width(t, s) for t, s, _ in lines) + 16
-        h = len(lines) * 20 + 8
+        h = len(lines) * lh + 8
         out.append(f'<rect x="{lx - w / 2:.1f}" y="{ly - h / 2:.1f}" width="{w:.1f}" '
                    f'height="{h}" rx="5" fill="#fff" fill-opacity="0.94"/>')
         for i, (t, s, b) in enumerate(lines):
             style = ' font-style="italic"' if not b else ""
-            out.append(f'<text x="{lx:.1f}" y="{ly - h / 2 + 19 + i * 20:.1f}" '
+            out.append(f'<text x="{lx:.1f}" y="{ly - h / 2 + lh - 1 + i * lh:.1f}" '
                        f'text-anchor="middle" font-size="{s}"{style} fill="{INK}">'
                        f'{escape(t)}</text>')
         self.parts.append("".join(out))
 
     # ---------- legenda ----------
     def legend(self, x, y, improved=True, deps=True, assoc_text="aktor korzysta z przypadku"):
-        items = []
+        items, t15 = [], round(15 * self.f)
         cx = x + 18
         def label(t, at):
-            items.append(f'<text x="{at}" y="{y + 6}" font-size="15" fill="{INK}">{escape(t)}</text>')
-            return at + text_width(t, 15) + 36
-        items.append(f'<text x="{cx}" y="{y + 6}" font-size="15" font-weight="bold" '
+            items.append(f'<text x="{at}" y="{y + 6}" font-size="{t15}" fill="{INK}">{escape(t)}</text>')
+            return at + text_width(t, t15) + 36
+        items.append(f'<text x="{cx}" y="{y + 6}" font-size="{t15}" font-weight="bold" '
                      f'fill="{INK}">Jak czytać:</text>')
-        cx += text_width("Jak czytać:", 15, True) + 22
+        cx += text_width("Jak czytać:", t15, True) + 22
         items.append(f'<line x1="{cx}" y1="{y}" x2="{cx + 44}" y2="{y}" stroke="{INK}" stroke-width="2"/>')
         cx = label(assoc_text, cx + 54)
         if deps:

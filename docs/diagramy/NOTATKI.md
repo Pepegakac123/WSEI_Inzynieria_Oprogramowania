@@ -85,7 +85,7 @@ Mapa całości pokazuje tylko aktorów i sześć obszarów, bez `include` i `ext
 | UC-05 | Przełóż wizytę | WF-15 | Klient, Bramka |
 | UC-06 | Zapisz się na listę oczekujących | WF-03 | przez `extend` z UC-03 |
 | UC-07 | Przyjmij ofertę terminu | WF-05 | Klient, Bramka |
-| UC-08 | Potwierdź wizytę | WF-06, WF-24 | Klient |
+| UC-08 | Odpowiedz, czy przyjdziesz | WF-06, WF-24 | Klient |
 | UC-09 | Wykorzystaj kupon | WF-08 | przez `extend` z UC-03 |
 | UC-10 | Zeskanuj kod QR | WF-25 | Klient |
 | UC-11 | Zgłoś sprzeciw „Byłem” | WF-26 | Klient |

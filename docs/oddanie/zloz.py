@@ -4,13 +4,14 @@ Uruchomienie: uv run --with markdown-it-py python docs/oddanie/zloz.py
 """
 import re
 import subprocess
+import zipfile
 from pathlib import Path
 
 from markdown_it import MarkdownIt
 
 TU = Path(__file__).resolve().parent
 # Kolejne rozdziały dopisujemy po przejściu ich z użytkownikiem.
-ROZDZIALY = ["01_analiza_i_usprawnienia.md", "02_wymagania.md"]
+ROZDZIALY = ["01_analiza_i_usprawnienia.md", "02_wymagania.md", "03_przypadki_uzycia_i_aktywnosc.md"]
 
 ZRODLA = []
 
@@ -48,6 +49,9 @@ def rozdzial(plik):
     html = MarkdownIt("commonmark").enable("table").render(md)
     html = re.sub(r"<!-- rysunek: (\w+) -->", lambda m: (TU / f"{m[1]}.html").read_text(), html)
     html = html.replace("<blockquote>", '<blockquote class="wstep">', 1)
+    html = re.sub(
+        r'<p><img src="(diagramy/(\w+)\.png)" alt="([^"]*)" /></p>',
+        r'<figure class="diagram \2"><img src="../\1" alt=""><figcaption>\3</figcaption></figure>', html)
     # źródła wszystkich rozdziałów trafiają na wspólny koniec dokumentu
     html, _, zrodla = html.partition("<h2>Źródła</h2>")
     ZRODLA.append(zrodla)
@@ -71,3 +75,10 @@ subprocess.run(
     ["chromium", "--headless", "--no-pdf-header-footer", f"--print-to-pdf={TU / 'SlotIn-projekt.pdf'}", html.as_uri()],
     check=True, capture_output=True,
 )
+
+# Paczka do wysłania: dokument i komplet diagramów, także tych, których nie ma w PDF-ie.
+with zipfile.ZipFile(TU / "SlotIn-projekt.zip", "w", zipfile.ZIP_DEFLATED) as paczka:
+    paczka.write(TU / "SlotIn-projekt.pdf", "SlotIn-projekt.pdf")
+    for wzor, folder in [("uc_*.png", "rozdzial-3"), ("ad_*.png", "rozdzial-3")]:
+        for png in sorted((TU.parent / "diagramy").glob(wzor)):
+            paczka.write(png, f"diagramy/{folder}/{png.name}")

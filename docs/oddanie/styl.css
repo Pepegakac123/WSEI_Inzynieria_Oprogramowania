@@ -45,3 +45,7 @@ dt{color:#3f564d}dd{margin:0;font-weight:600}
 .scen ol,.scen ul{margin:1mm 0 1.5mm;padding-left:4.5mm}
 .reguly{font-size:8.5pt;color:#3f564d}
 h3{color:#00573a}.wf h3{color:#06261b}
+.diagram img{display:block;margin:0 auto;max-width:100%}
+.diagram[class*=ad_]{break-before:page}.diagram[class*=ad_] img{max-height:222mm}
+.diagram[class*=uc_] img{max-height:92mm}.diagram figcaption{text-align:center}
+.diagram.uc_0_mapa img{max-height:80mm}

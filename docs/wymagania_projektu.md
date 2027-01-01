@@ -54,7 +54,7 @@ Slajd można czytać jako 2 luki łącznie albo po 2 na każdą stronę. Rozdzia
 | decyzje z opisanymi warunkami | 3.2a i 3.2b, tabele decyzji pod diagramami | spełnione |
 | tory dla uczestników | 3.2a: 3 tory, 3.2b: 4 tory | spełnione |
 | przebiegi bez powodzenia | rezygnacja, zajęty termin, nieudana płatność, spóźniona płatność, pusta kolejka i nikt nie rezerwuje terminu z puli | spełnione |
-| usprawnienie widoczne w rozdziale | szare przypadki i kroki, diagram 3.2b z kolejką | spełnione |
+| usprawnienie widoczne w rozdziale | zielone przypadki i kroki, diagram 3.2b z kolejką | spełnione |
 
 Zadanie mówi o „diagramie” przypadków użycia w liczbie pojedynczej. Warto zapytać prowadzącego, czy podział na mapę i sześć diagramów mu odpowiada.
 
