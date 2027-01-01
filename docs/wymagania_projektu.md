@@ -22,7 +22,7 @@
 | minimum 2 luki po stronie klienta i salonu | punkt 1.3: klient: zadatek i blokada opinii; salon: prowizja i późne odwołania | spełnione |
 | minimum jedno usprawnienie z uzasadnieniem | punkty 1.4 i 1.5: Szybka Zamiana, Prowizja z limitem i dowodem, Potwierdzona obecność | spełnione |
 | co pominięto i dlaczego | punkt 1.6 | spełnione |
-| nazwa produktu | punkt 1.7: Zwolnione | spełnione |
+| nazwa produktu | punkt 1.7: SlotIn | spełnione |
 | usprawnienie wpływa na system | punkty 1.4 i 1.5 oraz rozdział 2 | spełnione |
 | minimum jeden dodatkowy obszar systemu | lista oczekujących, rozliczenia zadatku i prowizji, potwierdzanie obecności | spełnione |
 | usprawnienie widoczne w kolejnych rozdziałach | tabela w punkcie 1.4 | do pilnowania w rozdziałach 3–6 |

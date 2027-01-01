@@ -1,6 +1,6 @@
 # Rozdział 3. Przypadki użycia i diagram aktywności
 
-> Stan na 04.12.2026. Rozdział opisuje zachowanie aplikacji Zwolnione z rozdziału 2: kto z niej korzysta, co może w niej zrobić i jak przebiegają dwa najważniejsze procesy. Przypadki użycia wynikają z wymagań WF-01 do WF-31.
+> Stan na 04.12.2026. Rozdział opisuje zachowanie aplikacji SlotIn z rozdziału 2: kto z niej korzysta, co może w niej zrobić i jak przebiegają dwa najważniejsze procesy. Przypadki użycia wynikają z wymagań WF-01 do WF-31.
 
 ## Spis treści
 

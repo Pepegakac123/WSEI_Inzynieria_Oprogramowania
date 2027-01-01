@@ -202,7 +202,7 @@ class Diagram:
         if improved:
             items.append(f'<ellipse cx="{cx + 22}" cy="{y}" rx="22" ry="12" fill="{IMPROVED_FILL}" '
                          f'stroke="{INK}" stroke-width="1.5"/>')
-            cx = label("usprawnienie Zwolnione", cx + 54)
+            cx = label("usprawnienie SlotIn", cx + 54)
         w = cx - x - 18
         self.parts.append(f'<rect x="{x}" y="{y - 22}" width="{w}" height="44" rx="6" '
                           f'fill="#fafafa" stroke="#c8c8cc" stroke-width="1.2"/>' + "".join(items))

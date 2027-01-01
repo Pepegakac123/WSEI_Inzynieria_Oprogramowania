@@ -5,7 +5,7 @@
 ## Projekt
 
 - Przedmiot: Inżynieria Oprogramowania, WSEI 2026/27. **Zespół: 2 osoby.** **Prezentacja 16.01.2027, 5 minut** (wymagania niżej). **Oddanie projektu 21.01.2027.**
-- Produkt: **Zwolnione**, slogan „Żaden termin nie przepada”. Marketplace rezerwacji wizyt (fryzjer, barber, kosmetyczka, fizjo, groomer, tatuaż), wzorzec: Booksy. Tylko Polska.
+- Produkt: **SlotIn**, slogan „Żaden termin nie przepada”. Marketplace rezerwacji wizyt (fryzjer, barber, kosmetyczka, fizjo, groomer, tatuaż), wzorzec: Booksy. Tylko Polska.
 - **Wspólna myśl:** o pieniądzach w sporze decyduje to, co zapisał system (przejęty termin → kupon, droga z wyszukiwarki → prowizja, skan QR → obecność), a nie jedno kliknięcie jednej strony.
 
 ## Trzy usprawnienia
@@ -87,7 +87,7 @@ TypeScript wszędzie. Aplikacja mobilna w React Native (klient), web w React (sa
 - Druga część: **wyzwania, które przy nim widzimy**: techniczne, biznesowe i ryzyka (z rozdziału 5).
 - **Termin oddania projektu: 21 stycznia.**
 
-**Decyzja (19.12): rozdzielamy prezentację od projektu.** Szczegółowa, pełna wersja (trzy usprawnienia, wszystkie diagramy, wzorce, COCOMO, harmonogram) idzie do projektu. Prezentacja jest krótka i skupia się wyłącznie na jednym usprawnieniu (Zwolnione) i na tym, żeby je dobrze pokazać (problem → jak działa → wyzwania i ryzyka). Reszta zostaje w slajdach zapasowych/projekcie. Wcześniejszy cel 10–12 min jest nieaktualny.
+**Decyzja (19.12): rozdzielamy prezentację od projektu.** Szczegółowa, pełna wersja (trzy usprawnienia, wszystkie diagramy, wzorce, COCOMO, harmonogram) idzie do projektu. Prezentacja jest krótka i skupia się wyłącznie na jednym usprawnieniu (SlotIn) i na tym, żeby je dobrze pokazać (problem → jak działa → wyzwania i ryzyka). Reszta zostaje w slajdach zapasowych/projekcie. Wcześniejszy cel 10–12 min jest nieaktualny.
 
 ## Plan na dalej: wspólna przebudowa i nauka (ustalone 18.12)
 
@@ -105,7 +105,7 @@ Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez ca�
 **Forma oddania:** zadanie mówi tylko „oddanie dokumentu”, bez formatu i kanału. Zakładamy jeden PDF ze stroną tytułową i rozdziałami 1–6; potwierdzić u prowadzącego.
 
 **Otwarte zadania:**
-0. Wybrać nową nazwę produktu („Zwolnione” się nie podoba) przed zrobieniem nowego szablonu. Kierunek użytkownika (01.01): nazwa angielska, w stylu „hop in”. Potem podmienić ją wszędzie jednym przebiegiem.
+0. ✅ Nazwa wybrana 01.01.2027: **SlotIn** (wcześniej „Zwolnione”), slogan bez zmian. Podmieniona w dokumentach i diagramach; stara została tylko w nieaktualnej prezentacji, którą zastępujemy.
 1. Wpisać parametry z punktu 5.4 do kalkulatora softwarecost.org/tools/COCOMO (oczekiwane: 47,7 PM, 12,6 mies. dla 10 000 SLOC).
 2. Sprawdzić na GitHubie, czy wykres Gantta (Mermaid, 5.6) się renderuje.
 3. Zapytać prowadzącego o szacowanie samego MVP i podział diagramów z rozdz. 3 i 4.

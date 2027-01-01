@@ -51,7 +51,7 @@ Przejrzeliśmy **509 opinii z oceną 1–3** (App Store, Google Play, Trustpilot
 
 ## 1.4. Co byśmy zrobili
 
-Budujemy aplikację **Zwolnione** (punkt 1.7) z trzema usprawnieniami. Szybka Zamiana jest główna i trafia do pierwszej wersji systemu (MVP, rozdział 5).
+Budujemy aplikację **SlotIn** (punkt 1.7) z trzema usprawnieniami. Szybka Zamiana jest główna i trafia do pierwszej wersji systemu (MVP, rozdział 5).
 
 | Usprawnienie | Jaki problem rozwiązuje | Kierunek z zadania |
 |---|---|---|
@@ -85,7 +85,7 @@ Między 22:00 a 7:00 oferty nie wychodzą. Klient zapisuje się na okno czasowe 
 
 > **Salon płaci niższy abonament, a za nowego klienta z naszej wyszukiwarki oddaje 10% ceny pierwszej wizyty, najwyżej 30 zł, i zawsze widzi dowód, skąd klient przyszedł.**
 
-| | Booksy | Zwolnione |
+| | Booksy | SlotIn |
 |---|---|---|
 | Abonament miesięczny | 145 zł + 35 zł za pracownika | 119 zł + 25 zł za każdego kolejnego pracownika |
 | Prowizja za nowego klienta | 35–45% pierwszej wizyty | 10% pierwszej wizyty |
@@ -112,7 +112,7 @@ Dziś jeden przycisk „nieobecny” decyduje o zadatku, prowizji i prawie do oc
 
 ### Czym to się różni od Booksy
 
-| | Booksy | Zwolnione |
+| | Booksy | SlotIn |
 |---|---|---|
 | Kto dostaje ofertę terminu | wszyscy naraz | **po kolei jedna osoba** |
 | Czy termin czeka | nie | **tak, 15 minut** |
@@ -167,7 +167,7 @@ Samą kolejkę mają też Fresha, Vagaro i Zenoti. Nowe jest połączenie kolejk
 
 ## 1.7. Nazwa produktu
 
-**Zwolnione**, slogan *„Żaden termin nie przepada.”* Nazwa mówi, co nas wyróżnia: zwolnione terminy nie marnują się, tylko trafiają do kogoś, kto na nie czeka.
+**SlotIn**, slogan *„Żaden termin nie przepada.”* Po angielsku „slot” to wolne miejsce w grafiku, a „slot in” znaczy wpasować się w nie. Nazwa mówi więc, co nas wyróżnia: gdy termin się zwolni, wskakuje w niego ktoś, kto na niego czeka.
 
 ---
 

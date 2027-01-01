@@ -1,7 +1,7 @@
 from ucgen import Diagram
 
 d = Diagram(1720, 810)
-d.boundary(200, 30, 1200, 640, "Zwolnione: odwołanie i potwierdzanie")
+d.boundary(200, 30, 1200, 640, "SlotIn: odwołanie i potwierdzanie")
 
 C1, C2, C3 = 440, 820, 1200
 d.usecase("UC08", C1, 140, "UC-08", "Potwierdź wizytę", improved=True)

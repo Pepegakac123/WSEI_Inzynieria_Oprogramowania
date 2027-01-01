@@ -1,7 +1,7 @@
 from ucgen import Diagram
 
 d = Diagram(1820, 1000)
-d.boundary(220, 30, 1360, 660, "Zwolnione: rozliczenia i administracja")
+d.boundary(220, 30, 1360, 660, "SlotIn: rozliczenia i administracja")
 
 d.usecase("UC25", 470, 140, "UC-25", "Włącz abonament", improved=True)
 d.usecase("UC26", 470, 310, "UC-26", "Podważ prowizję", improved=True)

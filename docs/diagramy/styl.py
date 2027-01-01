@@ -1,4 +1,4 @@
-"""Paleta diagramów Zwolnione."""
+"""Paleta diagramów SlotIn."""
 INK = "#122c3b"
 MUTED = "#405766"
 ACCENT = "#006c70"

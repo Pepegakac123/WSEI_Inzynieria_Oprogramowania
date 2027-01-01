@@ -1,7 +1,7 @@
 from ucgen import Diagram
 
 d = Diagram(1760, 960)
-d.boundary(260, 30, 1200, 600, "Zwolnione: mapa przypadków użycia")
+d.boundary(260, 30, 1200, 600, "SlotIn: mapa przypadków użycia")
 
 W, H = 400, 110
 C1, C2 = 620, 1100

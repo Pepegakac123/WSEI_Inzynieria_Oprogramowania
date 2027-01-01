@@ -1,6 +1,6 @@
 # Rozdział 4. Diagram klas
 
-> Stan na 04.12.2026. Rozdział opisuje strukturę aplikacji Zwolnione: jakie dane system przechowuje, jak są ze sobą powiązane i która klasa wykonuje które działanie. Klasy wynikają z wymagań WF-01 do WF-31 (rozdział 2), a metody z przypadków użycia UC-01 do UC-30 (rozdział 3).
+> Stan na 04.12.2026. Rozdział opisuje strukturę aplikacji SlotIn: jakie dane system przechowuje, jak są ze sobą powiązane i która klasa wykonuje które działanie. Klasy wynikają z wymagań WF-01 do WF-31 (rozdział 2), a metody z przypadków użycia UC-01 do UC-30 (rozdział 3).
 
 ## Spis treści
 
@@ -48,7 +48,7 @@ Model ma 41 klas i interfejsów oraz 13 typów wyliczeniowych, więc dzielimy go
 | pusty trójkąt | dziedziczenie: klasa pochodna jest rodzajem klasy bazowej |
 | przerywana linia z trójkątem | realizacja interfejsu |
 | przerywana strzałka | zależność, np. «use» albo «kopiuje przy rezerwacji» |
-| szare tło | klasa wynikająca z usprawnienia Zwolnione |
+| szare tło | klasa wynikająca z usprawnienia SlotIn |
 
 Nazwy klas i metod piszemy bez polskich znaków, bo w tej postaci trafią do kodu.
 

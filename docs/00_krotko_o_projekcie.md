@@ -1,6 +1,6 @@
 # Krótko o projekcie
 
-Budujemy aplikację do rezerwowania wizyt u fryzjerów, barberów, kosmetyczek, fizjoterapeutów, groomerów i tatuażystów, podobną do Booksy. Nazywamy ją **Zwolnione**, ze sloganem „Żaden termin nie przepada”.
+Budujemy aplikację do rezerwowania wizyt u fryzjerów, barberów, kosmetyczek, fizjoterapeutów, groomerów i tatuażystów, podobną do Booksy. Nazywamy ją **SlotIn**, ze sloganem „Żaden termin nie przepada”.
 
 Pełna analiza jest w [rozdziale 1](01_analiza_i_usprawnienia.md), a dokładne zasady w [rozdziale 2](02_wymagania.md) (reguły RB-01 do RB-35).
 

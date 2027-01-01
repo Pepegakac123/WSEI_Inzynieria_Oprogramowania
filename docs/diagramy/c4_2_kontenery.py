@@ -8,7 +8,7 @@ d.box("Klient", 160, 60, 330, 100, "Klient", "osoba", fill=PERSON, person=True, 
 d.box("Salon", 800, 60, 330, 100, "Personel salonu", "osoba", fill=PERSON, person=True, rx=18)
 d.box("Admin", 1180, 60, 330, 100, "Administrator", "osoba", fill=PERSON, person=True, rx=18)
 
-d.frame(100, 220, 1440, 880, "Zwolnione [system]")
+d.frame(100, 220, 1440, 880, "SlotIn [system]")
 d.box("Mobile", 160, 270, 380, 150, "Aplikacja mobilna", "React Native, TypeScript",
       "rezerwacje, oferty z kolejki,\nskan kodu QR", fill=CONTAINER)
 d.box("Web", 940, 270, 380, 150, "Aplikacja web", "React, TypeScript",

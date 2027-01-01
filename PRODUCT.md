@@ -16,7 +16,7 @@ Prowadzący zajęcia z Inżynierii Oprogramowania (WSEI, 2026/27) i grupa studen
 
 ## Product Purpose
 
-Zwolnione to projekt (nie wdrożony produkt) marketplace'u rezerwacji wizyt u fryzjerów, barberów, kosmetyczek, fizjoterapeutów, groomerów i tatuażystów, z Booksy jako punktem odniesienia. Prezentacja ma w 10–12 minut pokazać problem, trzy usprawnienia i to, że przechodzą spójnie przez wymagania, UML, model klas, harmonogram i testy. Sukces: prowadzący widzi spełnione wymagania bez czytania całego dokumentu, a słuchacz po wyjściu potrafi opowiedzieć historię Kamila i odwołanej wizyty.
+SlotIn to projekt (nie wdrożony produkt) marketplace'u rezerwacji wizyt u fryzjerów, barberów, kosmetyczek, fizjoterapeutów, groomerów i tatuażystów, z Booksy jako punktem odniesienia. Prezentacja ma w 10–12 minut pokazać problem, trzy usprawnienia i to, że przechodzą spójnie przez wymagania, UML, model klas, harmonogram i testy. Sukces: prowadzący widzi spełnione wymagania bez czytania całego dokumentu, a słuchacz po wyjściu potrafi opowiedzieć historię Kamila i odwołanej wizyty.
 
 ## Positioning
 
@@ -35,7 +35,7 @@ Projekt powstaje rozdziałami według harmonogramu zajęć: 1. Analiza i usprawn
 
 ## Brand Commitments
 
-Nazwa robocza **Zwolnione**, slogan „Żaden termin nie przepada”. Konwencja z diagramów: szare tło oznacza element wynikający z usprawnienia.
+Nazwa **SlotIn**, slogan „Żaden termin nie przepada”. Konwencja z diagramów: szare tło oznacza element wynikający z usprawnienia.
 
 ## Evidence on Hand
 

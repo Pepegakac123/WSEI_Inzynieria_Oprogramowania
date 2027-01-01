@@ -1,7 +1,7 @@
 from ucgen import Diagram
 
 d = Diagram(1760, 960)
-d.boundary(200, 30, 1240, 660, "Zwolnione: praca salonu")
+d.boundary(200, 30, 1240, 660, "SlotIn: praca salonu")
 
 C1, C2, C3 = 450, 790, 1220
 d.usecase("UC13", C1, 130, "UC-13", "Przejrzyj swoje wizyty")

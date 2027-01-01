@@ -399,7 +399,7 @@ class Diagram:
         if improved:
             items.append(f'<rect x="{cx}" y="{y - 11}" width="40" height="22" fill="{IMPROVED_FILL}" '
                          f'stroke="{INK}" stroke-width="1.5"/>')
-            cx = label("usprawnienie Zwolnione", cx + 50)
+            cx = label("usprawnienie SlotIn", cx + 50)
         for t in extra:
             cx = label(t, cx)
         w = cx - x - 10

@@ -1,6 +1,6 @@
 # Rozdział 5. Harmonogram i ryzyka
 
-> Stan na 05.12.2026. Rozdział wycenia pierwszą wersję aplikacji Zwolnione tak, jak software house wycenia ofertę dla klienta: ile pracy, ile czasu, ilu ludzi i co może pójść nie tak.
+> Stan na 05.12.2026. Rozdział wycenia pierwszą wersję aplikacji SlotIn tak, jak software house wycenia ofertę dla klienta: ile pracy, ile czasu, ilu ludzi i co może pójść nie tak.
 
 ## Spis treści
 
@@ -163,7 +163,7 @@ Razem 55 tygodni, czyli 12,6 miesiąca, tyle samo, ile wyszło z COCOMO II. Etap
 
 ```mermaid
 gantt
-  title MVP Zwolnione, 55 tygodni (12,6 miesiąca)
+  title MVP SlotIn, 55 tygodni (12,6 miesiąca)
   dateFormat YYYY-MM-DD
   axisFormat %m.%Y
 

@@ -10,7 +10,7 @@ d.box("Salon", 760, 90, 380, 130, "Personel salonu", "osoba", "właściciel i pr
       fill=PERSON, person=True, rx=18)
 d.box("Admin", 1400, 90, 380, 130, "Administrator", "osoba", "zatwierdza salony,\nrozpatruje zgłoszenia prowizji",
       fill=PERSON, person=True, rx=18)
-d.box("Sys", 700, 390, 500, 170, "Zwolnione", "system", "rezerwacje, Szybka Zamiana,\nprowizja z dowodem, potwierdzona obecność",
+d.box("Sys", 700, 390, 500, 170, "SlotIn", "system", "rezerwacje, Szybka Zamiana,\nprowizja z dowodem, potwierdzona obecność",
       fill=CONTAINER)
 d.box("Bramka", 120, 660, 400, 140, "Bramka płatności", "system zewnętrzny",
       "pobiera i zwraca zadatki,\npobiera abonament", dashed=True)
@@ -29,5 +29,5 @@ d.flow(("Sys", "b", 0.5), ("Dostawca", "t", 0.5), "wysyła oferty\ni przypomnien
 d.flow(("Admin", "r", 0.8), ("Rejestr", "r", 0.4), "sprawdza NIP\ni właściciela\n[przeglądarka]",
        via=[(1840, 194), (1840, 716)], at=1.5, dashed=True)
 d.note(60, 870, "Szare tło: system, który projektujemy. Linia przerywana: system poza naszą kontrolą."
-       " Administrator sprawdza rejestry sam, więc Zwolnione nie łączy się z CEIDG i KRS (WF-20).", size=15)
+       " Administrator sprawdza rejestry sam, więc SlotIn nie łączy się z CEIDG i KRS (WF-20).", size=15)
 d.save_png("c4_1_kontekst.png")

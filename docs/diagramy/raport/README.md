@@ -1,4 +1,4 @@
-# Diagramy Zwolnione · diagramy-redesign
+# Diagramy SlotIn · diagramy-redesign
 
 > Raport z 18.12.2026. Od 01.01.2027 składowe pominięte na rysunkach wróciły na diagramy klas, a `ad_1` i `ad_2` przebudowano po zmianie reguł. Porównania PDF pokazują stan z 18.12. Aktualne są PNG i [arkusze A4](../diagramy-A4.pdf).
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | 1–2 | ad_1_rezerwacja | Powroty i przerwania konkurowały z rezerwacją. Grubsza turkusowa linia prowadzi do potwierdzenia, a odmowy mają cieńszą linię. |
 | 3–4 | ad_2_szybka_zamiana | Pętla ginęła w długim procesie. Powrót po odmowie ma spokojniejszy kolor, a slajd pokazuje sam wybór z kolejki. |
-| 5–6 | c4_1_kontekst | Szarości mieszały role z systemem. Większe nazwy i jasny turkus wskazują Zwolnione. |
+| 5–6 | c4_1_kontekst | Szarości mieszały role z systemem. Większe nazwy i jasny turkus wskazują SlotIn. |
 | 7–8 | c4_2_kontenery | Drobne typy i opisy były trudne do odczytania. Powiększono je i oddzielono kolorem kontenery wewnętrzne od integracji. |
 | 9–10 | cd_0_pakiety | Drobne listy klas zlewały się z zakładkami. Nazwy i odstępy w listach są większe, na slajdzie pozostały przykładowe klasy. |
 | 11–12 | cd_1_konta | Role konkurowały z operacjami pomocniczymi. Skrócono trzy listy i poszerzono prawy margines. |

@@ -1,7 +1,7 @@
 from ucgen import Diagram
 
 d = Diagram(1180, 780)
-d.boundary(240, 30, 900, 660, "Zwolnione: konto, obecność i ocena")
+d.boundary(240, 30, 900, 660, "SlotIn: konto, obecność i ocena")
 
 # Jedna kolumna w lekkim łuku: linie od aktora rozchodzą się wachlarzem
 CASES = [
