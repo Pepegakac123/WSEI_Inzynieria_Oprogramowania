@@ -104,6 +104,14 @@ Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez ca�
 
 **Nowa prezentacja, w toku (01.01.2027):** wybrany wygląd „Grafik” (biel, zieleń, bloki kalendarza, oś czasu). Robocze 7 slajdów: `docs/prezentacja/slajdy.html`, PDF: `SlotIn.pdf`, tekst: `scenariusz.md`, skrót dla drugiej osoby: `wprowadzenie.md`. Podgląd: `python3 -m http.server 4321 --bind 127.0.0.1 -d docs/prezentacja`. Slajdy dopracowujemy po kolei. Prowizja i potwierdzona obecność **muszą** być wspomniane, krócej niż Szybka Zamiana (zmienia decyzję z 19.12). Teksty: naturalnie, bez „dzień dobry”, formułek, oczywistości, słowniczków i sekcji pytań z sali.
 
+**Rytm pracy nad rozdziałami (uzgodniony 01.01.2027, nie wyprzedzać kroków):**
+1. Tłumaczenie rozdziału od zera na przykładach.
+2. Kilka pytań do użytkownika, żeby sprawdzić, czy rozumie. Czekamy na odpowiedzi.
+3. Wspólna decyzja, czy coś z rozdziału trafia do prezentacji. Domyślnie nie: zostaje 7 slajdów, na końcu tylko szlif.
+4. Ta część PDF-a do oddania: studencka praca z punktami po kolei, ładnie sformatowana i przyjemna do czytania.
+
+Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: krok 1 zrobiony, trwa krok 2.
+
 **Forma oddania:** zadanie mówi tylko „oddanie dokumentu”, bez formatu i kanału. Zakładamy jeden PDF ze stroną tytułową i rozdziałami 1–6; potwierdzić u prowadzącego.
 
 **Otwarte zadania:**
