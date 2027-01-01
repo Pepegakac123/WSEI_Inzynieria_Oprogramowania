@@ -1,73 +1,65 @@
-# Scenariusz na 5 minut
+# Scenariusz
 
-Szkic z 01.01.2027. Układ i podział na osoby są do akceptacji. Razem ok. 3:35 mówienia przy spokojnym tempie (120 słów na minutę), reszta to zapas na pauzy i zmianę osób.
+Szkic z 01.01.2027, podział na osoby do ustalenia. Razem ok. 3:50 przy 120 słowach na minutę, limit to 5 minut.
 
 ## Slajd 1. Tytuł
 
-**Osoba 1, 0:10**
+**Osoba 1, 0:15**
 
-Dzień dobry. Nasz projekt to SlotIn, aplikacja do umawiania wizyt, podobna do Booksy. Nasze hasło brzmi: żaden termin nie przepada.
+SlotIn to aplikacja do umawiania wizyt, coś jak Booksy. My skupiliśmy się na tym, co się dzieje, kiedy ktoś odwołuje wizytę, bo wtedy zaczynają się kłótnie o pieniądze.
 
 ## Slajd 2. Kamil traci 30 zł
 
-**Osoba 1, 0:40**
+**Osoba 1, 0:35**
 
-To jest Kamil. W piątek o siedemnastej ma strzyżenie i wpłacił trzydzieści złotych zadatku.
+Weźmy Kamila. W piątek o siedemnastej ma strzyżenie i wpłacił trzydzieści złotych zadatku. Za darmo mógł odwołać do czwartku do siedemnastej, ale coś mu wypadło dopiero wieczorem. Zadatek przepada.
 
-W czwartek wieczorem coś mu wypada. Odwołuje, ale na darmowe odwołanie jest już za późno. Zadatek przepada.
-
-Chwilę później ten sam termin bierze Marek i też wpłaca trzydzieści złotych. Salon ma więc dwa zadatki za jeden termin, a Kamil nie ma nic.
-
-Następnym razem Kamil może po prostu nie przyjść i nikogo nie uprzedzić. Wtedy traci też salon, bo fotel stoi pusty.
+Chwilę później ten sam termin bierze Marek i też wpłaca trzydzieści złotych. Salon ma dwa zadatki, a Kamil jest stratny. Następnym razem pewnie w ogóle nie da znać, bo po co. I wtedy to salon zostaje z pustą godziną.
 
 ## Slajd 3. Termin czeka na jedną osobę
 
-**Osoba 2, 0:45**
+**Osoba 2, 0:30**
 
-Nasze rozwiązanie nazywa się Szybka Zamiana.
+U nas po odwołaniu system sam szuka zastępstwa. Booksy wysyła wiadomość do wszystkich z listy naraz i kto pierwszy, ten lepszy. My pytamy po kolei.
 
-Dzień przed wizytą pytamy Kamila, czy przyjdzie. Ma jeszcze wtedy trzy godziny, żeby odwołać za darmo.
+Najpierw Kasię. Ma piętnaście minut i w tym czasie nikt inny z listy jej tego terminu nie zabierze. Nie odpowiada, więc pytamy Marka. Marek bierze, wpłaca swój zadatek, a w piątek Kamil dostaje kupon na trzydzieści złotych.
 
-Jeśli odwoła później, system sam szuka kogoś na jego miejsce. Nie pisze do wszystkich naraz. Najpierw proponuje termin Kasi, która jest pierwsza na liście oczekujących. Przez piętnaście minut termin czeka tylko na nią.
-
-Kasia nie odpowiada, więc oferta przechodzi do Marka. Marek klika „biorę” i wpłaca swój zadatek.
-
-Jest jeden wyjątek. Gdy do wizyty zostały mniej niż dwie godziny, nie ma czasu na kolejkę. Wtedy piszemy do wszystkich i wygrywa pierwszy.
-
-## Slajd 4. Kupon
+## Slajd 4. Co się stanie z 30 zł?
 
 **Osoba 2, 0:40**
 
-Skoro Marek zajął termin, Kamil dostaje kupon na trzydzieści złotych. Może go użyć przez trzy miesiące, w tym samym salonie.
+Tu są wszystkie główne sytuacje. Jeśli Kamil odwoła na czas, dostaje pieniądze z powrotem. To samo, gdy wizytę odwoła salon.
 
-Dlaczego kupon, a nie zwrot? Bo muszą zyskać obie strony. Kamil nie traci pieniędzy i ma powód, żeby uprzedzić. Salon ma zajęty fotel i klienta, który wróci.
+Jeśli odwoła za późno, wszystko zależy od tego, czy ktoś wejdzie na jego miejsce. Cały termin zajęty, to kupon na całe trzydzieści złotych. Zajęta połowa, to piętnaście. Nikt się nie zgłosił, to zadatek zostaje w salonie. Tak samo, gdy Kamil po prostu nie przyjdzie.
 
-Jeśli nikt nie weźmie terminu, zadatek zostaje w salonie, tak jak dziś.
+Dlatego zawsze opłaca się dać znać. Salon też na tym zyskuje: ma większą szansę zapełnić godzinę, a klient wraca z kuponem.
 
-Sama kolejka nie jest nowa, mają ją też inne aplikacje. Nowe jest połączenie jej z pytaniem przed wizytą i z kuponem.
-
-## Slajd 5. Dwa kliknięcia, jeden termin
-
-**Osoba 2, 0:40**
-
-Najtrudniejsze technicznie jest to, żeby nie sprzedać terminu dwa razy.
-
-Wyobraźmy sobie, że dwie osoby klikają „biorę” w tej samej sekundzie. Termin może dostać tylko jedna. Dlatego baza danych na moment blokuje ten termin: pierwsza osoba przechodzi do płatności, a druga od razu widzi, że jest zajęty.
-
-Na zapłatę są pięć minut. Jeśli ktoś nie zdąży, termin wraca do gry, a spóźniona wpłata jest automatycznie zwracana.
-
-Mamy na to test: sto osób próbuje zarezerwować ten sam termin jednocześnie i może powstać tylko jedna wizyta.
-
-## Slajd 6. Ryzyka
+## Slajd 5. Niższa prowizja i dowód obecności
 
 **Osoba 2, 0:30**
 
-Widzimy dwa duże ryzyka biznesowe.
+Mamy jeszcze dwa usprawnienia, które weszłyby w kolejnej wersji.
 
-Pierwsze: salon może tego nie chcieć, bo dziś zatrzymuje oba zadatki. Dlatego zaczęlibyśmy od próby w trzech salonach i sprawdzili, ile terminów się zapełnia i ilu klientów wraca z kuponem.
+Pierwsze to prowizja. Za nowego klienta na farbowanie za trzysta złotych Booksy z płatną promocją bierze od salonu ponad sto złotych. My najwyżej trzydzieści i pokazujemy, skąd ten klient przyszedł.
 
-Drugie: na starcie lista oczekujących będzie pusta. Dlatego zaczynamy w jednej okolicy, a salony zapraszają na listę swoich stałych klientów.
+Drugie to obecność. Klient skanuje w salonie kod QR i nikt nie wpisze mu potem, że go nie było.
+
+## Slajd 6. Dwie osoby, jeden termin
+
+**Osoba 2, 0:40**
+
+Technicznie najtrudniejsze jest to, żeby nie sprzedać terminu dwa razy. Kiedy do wizyty zostały mniej niż dwie godziny, nie ma już czasu na kolejkę i ofertę dostają wszyscy. Wtedy dwie osoby mogą kliknąć w tej samej chwili.
+
+Baza danych przepuszcza tylko pierwszą i blokuje dla niej termin na pięć minut, żeby zdążyła zapłacić. Druga od razu widzi, że jest zajęte. W planie testów mamy sto takich prób naraz i zawsze ma z nich wyjść jedna wizyta.
+
+## Slajd 7. Co może nie wyjść
+
+**Osoba 2, 0:30**
+
+Największe ryzyko jest po stronie salonów. Dziś zatrzymują oba zadatki, więc mogą nie chcieć kuponów. Zaczęlibyśmy od trzech salonów i sprawdzili, czy faktycznie mają mniej pustych godzin i czy klienci z kuponem wracają.
+
+Drugi problem to start. Jeśli na liście nikogo nie ma, nie ma kogo zapytać. Dlatego ruszamy w jednej okolicy, a salony zapraszają swoich stałych klientów.
 
 **Osoba 1, 0:10**
 
-Nie obiecujemy, że wszyscy zawsze przyjdą. Chcemy, żeby opłacało się uprzedzić, a żaden termin nie przepadał. Dziękujemy.
+I to jest cały pomysł: odwołany termin idzie do kogoś, kto na niego czeka, a Kamil nie jest stratny. Dzięki.

@@ -102,7 +102,7 @@ Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez ca�
 
 **Jak tłumaczyć rozdziały (prośba użytkownika, 01.01.2027):** tak, jakby słyszał o projekcie pierwszy raz. Przy każdym rozdziale: pojęcia od zera, konkretny przykład z godzinami i kwotami, uzasadnienie decyzji, które wymagania prowadzącego to spełnia i co z tego warto powiedzieć na prezentacji.
 
-**Nowa prezentacja, w toku (01.01.2027):** stary styl rysunku technicznego odrzucony. Trzy warianty wyglądu (Rozmowa, Numerek, Grafik) są w `docs/prezentacja/warianty.html`, szkic tekstu na 5 minut w `scenariusz.md`. Podgląd: `python3 -m http.server 4321 --bind 127.0.0.1 -d docs/prezentacja`. Czeka na wybór użytkownika; potem 6 slajdów w jednym stylu i PDF.
+**Nowa prezentacja, w toku (01.01.2027):** wybrany wygląd „Grafik” (biel, zieleń, bloki kalendarza, oś czasu). Robocze 7 slajdów: `docs/prezentacja/slajdy.html`, PDF: `SlotIn.pdf`, tekst: `scenariusz.md`, skrót dla drugiej osoby: `wprowadzenie.md`. Podgląd: `python3 -m http.server 4321 --bind 127.0.0.1 -d docs/prezentacja`. Slajdy dopracowujemy po kolei. Prowizja i potwierdzona obecność **muszą** być wspomniane, krócej niż Szybka Zamiana (zmienia decyzję z 19.12). Teksty: naturalnie, bez „dzień dobry”, formułek, oczywistości, słowniczków i sekcji pytań z sali.
 
 **Forma oddania:** zadanie mówi tylko „oddanie dokumentu”, bez formatu i kanału. Zakładamy jeden PDF ze stroną tytułową i rozdziałami 1–6; potwierdzić u prowadzącego.
 

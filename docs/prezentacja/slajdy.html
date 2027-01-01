@@ -3,10 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SlotIn: warianty prezentacji</title>
+<title>SlotIn: prezentacja</title>
 <style>
-@font-face{font-family:Gabarito;src:url(fonts/gabarito.ttf);font-weight:400 900}
-@font-face{font-family:Anybody;src:url(fonts/anybody.ttf);font-weight:100 900;font-stretch:50% 150%}
 @font-face{font-family:Bricolage;src:url(fonts/bricolage.ttf);font-weight:200 800;font-stretch:75% 100%}
 @page{size:1920px 1080px;margin:0}
 *{box-sizing:border-box;margin:0}
@@ -58,35 +56,15 @@ body.notes{--panel:min(460px,36vw)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* 1. Rozmowa */
-.a{background:#cdc3ff;color:#1d1446;font-family:Gabarito,sans-serif}
-.a h2{font-size:112px;line-height:1;font-weight:800}
-.b{position:absolute;border-radius:56px;padding:34px 50px 38px;font-size:52px;line-height:1.15;font-weight:600;background:#fff}
-.b small{display:block;font-size:34px;font-weight:500;margin-bottom:8px}
-.b{border-bottom-left-radius:10px!important}
-.b.r{border-radius:56px;border-bottom-left-radius:56px!important;border-bottom-right-radius:10px!important}
-.b.sys{background:#4620d4;color:#fff}
-.b.salon{background:#1d1446;color:#fff}
-.b.quiet{background:#e4deff}
-
-/* 2. Numerek */
-.n{background:#ffcb14;color:#2a0d14;font-family:Anybody,sans-serif}
-.n h2{font-size:100px;line-height:1.02;font-weight:850;font-stretch:88%}
-.t{position:absolute;background:#fff;padding:44px 50px;-webkit-mask:radial-gradient(circle 30px at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 30px at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 30px at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 30px at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat}
-.t::before{content:"";position:absolute;left:46px;right:46px;top:calc(var(--cut) - 3px);border-top:6px dotted currentColor;opacity:.55}
-.t.red{background:#cf0a3c;color:#fff}
-.t.pale{background:#ffe893}
-.t .who{font-size:46px;font-weight:700;line-height:1.1}
-.t .big{font-size:150px;font-weight:900;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.t .foot{position:absolute;left:50px;right:50px;top:calc(var(--cut) + 34px);font-size:42px;font-weight:650;line-height:1.15}
-
-/* 3. Grafik */
 .g{background:#fff;color:#06261b;font-family:Bricolage,sans-serif}
 .g h2{font-size:116px;line-height:.98;font-weight:800}
 .k{position:absolute;border-radius:14px;padding:26px 34px;font-size:44px;font-weight:650;line-height:1.15;background:#dfeae5}
 .k small{display:block;font-size:34px;font-weight:500}
 .k.go{background:#00704a;color:#fff}
 .k.gap{background:#fff;border:6px dashed #00704a}
+.d{height:90px;padding:0 24px;font-size:38px;white-space:nowrap;display:flex;align-items:center}
+.s{font-size:54px;font-weight:700;line-height:1.1}
+.z{font-size:84px;font-weight:700;line-height:1.05;letter-spacing:-.02em}
 .h{position:absolute;font-size:38px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
 .ln{position:absolute;height:6px;background:#06261b}
 .ln::before{content:"";position:absolute;right:-4px;top:-13px;width:26px;height:32px;background:inherit;clip-path:polygon(0 0,100% 50%,0 100%)}
@@ -96,60 +74,15 @@ body.notes{--panel:min(460px,36vw)}
   html,body{height:auto;overflow:visible;background:none}
   #dock,#panel{display:none!important}
   #view,#fit{position:static;transform:none!important;width:auto;height:auto}
-  .slide{position:relative;visibility:visible;display:none;break-after:page}
-  .slide.v{display:block}
-  .slide.v.last{break-after:auto}
+  .slide{position:relative;visibility:visible;break-after:page}
+  .slide:last-child{break-after:auto}
 }
 </style>
 </head>
 <body class="notes">
 <main id="view"><div id="fit">
 
-<section class="slide a" data-v="1">
-  <div class="b" style="left:130px;top:150px;padding:50px 100px 76px;border-radius:120px"><h1 style="font-size:330px;line-height:1;font-weight:900">SlotIn</h1></div>
-  <div class="b sys r" style="right:130px;top:650px;padding:48px 76px 56px;font-size:88px;font-weight:700;border-radius:84px">Żaden termin nie przepada.</div>
-  <p class="abs" style="left:130px;bottom:80px;font-size:36px;font-weight:500">Inżynieria Oprogramowania, WSEI, 16.01.2027</p>
-</section>
-<section class="slide a" data-v="1">
-  <h2 class="abs" style="left:130px;top:90px">Kamil traci 30 zł</h2>
-  <div class="b" style="left:130px;top:280px"><small>Kamil, czwartek 19:00</small>Jutro nie dam rady przyjść.</div>
-  <div class="b salon r" style="right:130px;top:420px"><small>Salon</small>Za późno. Zadatek przepada.</div>
-  <div class="b" style="left:130px;top:620px"><small>Marek, chwilę później</small>Biorę ten termin. Płacę 30 zł.</div>
-  <p class="abs" style="left:130px;right:130px;bottom:86px;font-size:72px;font-weight:800;line-height:1.1">Jeden termin, dwa zadatki dla salonu.</p>
-</section>
-<section class="slide a" data-v="1">
-  <h2 class="abs" style="left:130px;top:90px">Termin czeka na jedną osobę</h2>
-  <div class="b sys r" style="right:130px;top:270px"><small>SlotIn do Kasi, 19:00</small>Piątek 17:00 jest wolny. Bierzesz?</div>
-  <div class="b quiet" style="left:130px;top:400px"><small>Kasia</small>15 minut ciszy</div>
-  <div class="b sys r" style="right:130px;top:560px"><small>SlotIn do Marka, 19:15</small>Piątek 17:00 jest wolny. Bierzesz?</div>
-  <div class="b" style="left:130px;top:690px"><small>Marek</small>Biorę!</div>
-  <div class="b sys r" style="right:130px;top:850px"><small>SlotIn do Kamila</small>Masz kupon na 30 zł.</div>
-</section>
-
-<section class="slide n" data-v="2">
-  <div class="t red" style="--cut:600px;left:130px;top:110px;width:1130px;height:860px;padding:120px 90px">
-    <h1 style="font-size:300px;line-height:1;font-weight:900;font-stretch:80%">SlotIn</h1>
-    <p style="font-size:58px;font-weight:650;margin-top:30px">Następna osoba, proszę.</p>
-    <p class="foot" style="left:90px;font-size:62px;top:665px">Żaden termin nie przepada.</p>
-  </div>
-  <div class="t" style="--cut:250px;left:1330px;top:110px;width:460px;height:400px"><p class="who">piątek</p><p class="big" style="font-size:132px;font-stretch:72%">17:00</p><p class="foot">wolne</p></div>
-  <p class="abs" style="left:1330px;bottom:110px;font-size:36px;font-weight:600;line-height:1.3">Inżynieria<br>Oprogramowania<br>WSEI, 16.01.2027</p>
-</section>
-<section class="slide n" data-v="2">
-  <h2 class="abs" style="left:130px;top:90px">Kamil traci 30 zł</h2>
-  <div class="t" style="--cut:360px;left:130px;top:270px;width:780px;height:530px"><p class="who">Kamil, piątek 17:00</p><p class="big" style="margin-top:44px">30 zł</p><p class="foot">Odwołał za późno.<br>Zadatek przepadł.</p></div>
-  <div class="t red" style="--cut:360px;left:1010px;top:270px;width:780px;height:530px"><p class="who">Marek, piątek 17:00</p><p class="big" style="margin-top:44px">30 zł</p><p class="foot">Wziął ten sam termin.<br>Też zapłacił.</p></div>
-  <p class="abs" style="left:130px;right:130px;bottom:96px;font-size:68px;font-weight:800;font-stretch:88%;line-height:1.1">Jeden termin, dwa zadatki dla salonu.</p>
-</section>
-<section class="slide n" data-v="2">
-  <h2 class="abs" style="left:130px;top:90px">Termin czeka na jedną osobę</h2>
-  <div class="t pale" style="--cut:360px;left:130px;top:270px;width:500px;height:530px"><p class="who">Kasia</p><p class="big" style="margin-top:44px">1</p><p class="foot">15 minut ciszy,<br>oferta idzie dalej</p></div>
-  <div class="t red" style="--cut:360px;left:710px;top:270px;width:500px;height:530px"><p class="who">Marek</p><p class="big" style="margin-top:44px">2</p><p class="foot">Bierze termin<br>i wpłaca 30 zł</p></div>
-  <div class="t" style="--cut:360px;left:1290px;top:270px;width:500px;height:530px"><p class="who">Kupon Kamila</p><p class="big" style="margin-top:44px;font-stretch:80%">30 zł</p><p class="foot">na kolejną<br>wizytę w salonie</p></div>
-  <p class="abs" style="left:130px;right:130px;bottom:96px;font-size:68px;font-weight:800;font-stretch:88%;line-height:1.1">Pytamy po kolei, nie wszystkich naraz.</p>
-</section>
-
-<section class="slide g" data-v="3">
+<section class="slide g">
   <h1 class="abs" style="left:120px;top:290px;font-size:310px;line-height:.9;font-weight:800">SlotIn</h1>
   <p class="abs" style="left:132px;top:620px;font-size:68px;font-weight:600">Żaden termin nie przepada.</p>
   <p class="abs" style="left:132px;bottom:80px;font-size:36px">Inżynieria Oprogramowania, WSEI, 16.01.2027</p>
@@ -159,7 +92,7 @@ body.notes{--panel:min(460px,36vw)}
   <div class="k go" style="left:1490px;top:552px;width:560px;height:176px;font-size:60px;display:flex;align-items:center">Wolne? Biorę.</div>
   <p class="h" style="left:1210px;top:774px">18:00</p><div class="k" style="left:1340px;top:770px;width:700px;height:200px"></div>
 </section>
-<section class="slide g" data-v="3">
+<section class="slide g">
   <h2 class="abs" style="left:120px;top:90px">Kamil traci 30 zł</h2>
   <div class="k" style="left:120px;top:330px;width:500px;height:230px">Koniec darmowego odwołania</div>
   <div class="k gap" style="left:690px;top:330px;width:500px;height:230px">Kamil odwołuje<small>traci 30 zł</small></div>
@@ -169,7 +102,7 @@ body.notes{--panel:min(460px,36vw)}
   <p class="h" style="left:120px;top:665px">czwartek 17:00</p><p class="h" style="left:690px;top:665px">czwartek 19:00</p><p class="h" style="left:1260px;top:665px">chwilę później</p>
   <p class="abs" style="left:120px;right:120px;bottom:100px;font-size:84px;font-weight:700;line-height:1.05;letter-spacing:-.02em">Jeden termin, dwa zadatki dla&nbsp;salonu.</p>
 </section>
-<section class="slide g" data-v="3">
+<section class="slide g">
   <h2 class="abs" style="left:120px;top:90px">Termin czeka na jedną osobę</h2>
   <div class="k gap" style="left:120px;top:330px;width:500px;height:230px">Kasia milczy<small>termin czeka 15 minut</small></div>
   <div class="k go" style="left:690px;top:330px;width:500px;height:230px">Marek bierze<small>wpłaca swoje 30 zł</small></div>
@@ -179,6 +112,58 @@ body.notes{--panel:min(460px,36vw)}
   <p class="h" style="left:120px;top:665px">czwartek 19:00</p><p class="h" style="left:690px;top:665px">czwartek 19:15</p><p class="h" style="left:1260px;top:665px">piątek 17:00</p>
   <p class="abs" style="left:120px;right:120px;bottom:100px;font-size:84px;font-weight:700;line-height:1.05;letter-spacing:-.02em">Pytamy po kolei, nie wszystkich naraz.</p>
 </section>
+<section class="slide g">
+  <h2 class="abs" style="left:120px;top:70px;font-size:104px">Co się stanie z 30 zł?</h2>
+  <svg class="abs" style="left:0;top:0" width="1920" height="1080" fill="none" stroke="#06261b" stroke-width="5" aria-hidden="true"><path d="M470 570H580M520 285V965M520 285H580M520 840H580M520 965H580M1040 570H1150M1090 455V685M1090 455H1150M1090 685H1150M1040 285H1440M1040 840H1440M1040 965H1440M1370 455H1440M1370 570H1440M1370 685H1440"/></svg>
+  <div class="k" style="left:120px;top:480px;width:350px;height:180px">Kamil<small>piątek 17:00,<br>zadatek 30 zł</small></div>
+  <div class="k d" style="left:580px;top:240px;width:460px">Odwołuje na czas</div>
+  <div class="k d" style="left:580px;top:525px;width:460px">Odwołuje za późno</div>
+  <div class="k d" style="left:580px;top:795px;width:460px">Nie przychodzi</div>
+  <div class="k d" style="left:580px;top:920px;width:460px">Salon odwołuje</div>
+  <p class="h" style="left:1150px;top:358px;font-size:34px">Czy ktoś wziął termin?</p>
+  <div class="k d" style="left:1150px;top:410px;width:220px">cały</div>
+  <div class="k d" style="left:1150px;top:525px;width:220px">połowę</div>
+  <div class="k d" style="left:1150px;top:640px;width:220px">nikt</div>
+  <div class="k d go" style="left:1440px;top:240px;width:360px">zwrot 30 zł</div>
+  <div class="k d go" style="left:1440px;top:410px;width:360px">kupon 30 zł</div>
+  <div class="k d go" style="left:1440px;top:525px;width:360px">kupon 15 zł</div>
+  <div class="k d gap" style="left:1440px;top:640px;width:360px">zostaje w salonie</div>
+  <div class="k d gap" style="left:1440px;top:795px;width:360px">zostaje w salonie</div>
+  <div class="k d go" style="left:1440px;top:920px;width:360px">zwrot 30 zł</div>
+</section>
+<section class="slide g">
+  <h2 class="abs" style="left:120px;top:90px;font-size:108px">Niższa prowizja i&nbsp;dowód obecności</h2>
+  <p class="abs s" style="left:120px;top:390px;width:780px">Prowizja za nowego klienta</p>
+  <p class="h" style="left:120px;top:465px;font-weight:500">farbowanie za 300 zł</p>
+  <div class="k" style="left:120px;top:545px;width:780px;height:150px">105–135 zł<small>Booksy z płatną promocją</small></div>
+  <div class="k go" style="left:120px;top:725px;width:173px;height:150px;font-size:52px;white-space:nowrap;display:flex;align-items:center;padding:0 20px">30 zł</div>
+  <p class="h" style="left:325px;top:755px;width:560px;font-weight:600">SlotIn, z zapisem, skąd<br>przyszedł klient</p>
+  <p class="abs s" style="left:1020px;top:390px;width:780px">Czy klient był na wizycie?</p>
+  <p class="h" style="left:1020px;top:465px;font-weight:500">kod QR w salonie</p>
+  <div class="k gap" style="left:1020px;top:545px;width:780px;height:150px">Salon klika „nieobecny”<small>nie liczy się, jeśli jest skan</small></div>
+  <div class="k go" style="left:1020px;top:725px;width:780px;height:150px">Klient skanuje kod na miejscu<small>wizyta potwierdzona, może dodać opinię</small></div>
+</section>
+<section class="slide g">
+  <h2 class="abs" style="left:120px;top:90px">Dwie osoby, jeden termin</h2>
+  <p class="h" style="left:120px;top:330px">15:30</p>
+  <div class="k" style="left:290px;top:300px;width:690px;height:170px">Marek klika „biorę”</div>
+  <div class="k" style="left:290px;top:500px;width:690px;height:170px">Ola klika „biorę”<small>w tej samej chwili</small></div>
+  <div class="ln" style="left:1010px;top:382px;width:110px"></div><div class="ln" style="left:1010px;top:582px;width:110px"></div>
+  <div class="k go" style="left:1150px;top:300px;width:650px;height:170px">Termin zablokowany<small>5 minut na płatność</small></div>
+  <div class="k gap" style="left:1150px;top:500px;width:650px;height:170px">„Termin zajęty”</div>
+  <p class="abs z" style="left:120px;right:120px;bottom:100px">100 prób naraz, zawsze jedna&nbsp;wizyta.</p>
+</section>
+<section class="slide g">
+  <h2 class="abs" style="left:120px;top:90px">Co może nie wyjść</h2>
+  <p class="h" style="left:120px;top:315px">Ryzyko</p><p class="h" style="left:1040px;top:315px">Co z tym robimy</p>
+  <div class="k gap" style="left:120px;top:385px;width:760px;height:210px">Salony nie chcą kuponów<small>dziś zatrzymują oba zadatki</small></div>
+  <div class="ln" style="left:905px;top:487px;width:105px"></div>
+  <div class="k go" style="left:1040px;top:385px;width:760px;height:210px">Próba w trzech salonach<small>czy jest mniej pustych godzin i czy klienci z kuponem wracają</small></div>
+  <div class="k gap" style="left:120px;top:635px;width:760px;height:210px">Lista oczekujących jest pusta<small>na starcie nie ma kogo zapytać</small></div>
+  <div class="ln" style="left:905px;top:737px;width:105px"></div>
+  <div class="k go" style="left:1040px;top:635px;width:760px;height:210px">Start w jednej okolicy<small>salony zapraszają stałych klientów</small></div>
+  <p class="abs" style="left:120px;bottom:80px;font-size:60px;font-weight:700">Żaden termin nie przepada.</p>
+</section>
 </div></main>
 
 <aside id="panel" aria-label="Notatki">
@@ -186,16 +171,15 @@ body.notes{--panel:min(460px,36vw)}
   <div id="text" tabindex="0"></div>
 </aside>
 
-<div id="dock" role="toolbar" aria-label="Podgląd wariantów">
-  <button data-variant="1">Rozmowa</button><button data-variant="2">Numerek</button><button data-variant="3">Grafik</button><i></i>
+<div id="dock" role="toolbar" aria-label="Sterowanie podglądem">
   <button id="prev" aria-label="Poprzedni slajd"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><span id="count" aria-live="polite"></span><button id="next" aria-label="Następny slajd"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button><i></i>
   <button id="notes">Notatki</button>
 </div>
 
 <script>
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const N = 3;
-let [v, s] = (location.hash.match(/^#([1-3])-([1-3])$/) || [0, 1, 1]).slice(1).map(Number);
+const slides = $$('.slide'), N = slides.length;
+let s = Math.min(N, Math.max(1, parseInt(location.hash.slice(1)) || 1));
 let doc = 'scenariusz';
 if (innerWidth <= 900) document.body.classList.remove('notes');
 
@@ -209,16 +193,10 @@ function mark() {
   if (now) $('#text').scrollTop = now.offsetTop - $('#text').offsetTop - 8;
 }
 function show() {
-  $$('.slide').forEach((e, i) => {
-    const mine = +e.dataset.v === v;
-    e.classList.toggle('v', mine);
-    e.classList.toggle('on', mine && i % N === s - 1);
-    e.classList.toggle('last', i % N === N - 1);
-  });
-  $$('[data-variant]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.variant === v));
+  slides.forEach((e, i) => e.classList.toggle('on', i === s - 1));
   $('#notes').setAttribute('aria-pressed', document.body.classList.contains('notes'));
   $('#count').textContent = `${s} / ${N}`;
-  history.replaceState(null, '', `#${v}-${s}`);
+  history.replaceState(null, '', `#${s}`);
   fit(); mark();
 }
 const step = d => { s = (s - 1 + d + N) % N + 1; show(); };
@@ -249,7 +227,6 @@ async function load(name) {
   $('#text').scrollTop = 0; mark();
 }
 
-$$('[data-variant]').forEach(b => b.onclick = () => { v = +b.dataset.variant; show(); });
 $$('[data-doc]').forEach(b => b.onclick = () => load(b.dataset.doc));
 $('#prev').onclick = () => step(-1);
 $('#next').onclick = () => step(1);
@@ -259,7 +236,6 @@ addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'ArrowRight') step(1);
   else if (e.key === 'ArrowLeft') step(-1);
-  else if (/^[1-3]$/.test(e.key)) { v = +e.key; show(); }
   else if (e.key === 'n') notes();
 });
 show(); load(doc);
