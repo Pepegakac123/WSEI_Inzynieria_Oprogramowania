@@ -1,6 +1,6 @@
 # Scenariusz na 5 minut
 
-Szkic z 01.01.2027. Układ i podział na osoby są do akceptacji. Cel: ok. 4:35 mówienia, reszta to zapas.
+Szkic z 01.01.2027. Układ i podział na osoby są do akceptacji. Razem ok. 3:35 mówienia przy spokojnym tempie (120 słów na minutę), reszta to zapas na pauzy i zmianę osób.
 
 ## Slajd 1. Tytuł
 
@@ -22,7 +22,7 @@ Następnym razem Kamil może po prostu nie przyjść i nikogo nie uprzedzić. Wt
 
 ## Slajd 3. Termin czeka na jedną osobę
 
-**Osoba 2, 1:00**
+**Osoba 2, 0:45**
 
 Nasze rozwiązanie nazywa się Szybka Zamiana.
 
@@ -36,7 +36,7 @@ Jest jeden wyjątek. Gdy do wizyty zostały mniej niż dwie godziny, nie ma czas
 
 ## Slajd 4. Kupon
 
-**Osoba 2, 0:50**
+**Osoba 2, 0:40**
 
 Skoro Marek zajął termin, Kamil dostaje kupon na trzydzieści złotych. Może go użyć przez trzy miesiące, w tym samym salonie.
 
@@ -48,7 +48,7 @@ Sama kolejka nie jest nowa, mają ją też inne aplikacje. Nowe jest połączeni
 
 ## Slajd 5. Dwa kliknięcia, jeden termin
 
-**Osoba 2, 0:50**
+**Osoba 2, 0:40**
 
 Najtrudniejsze technicznie jest to, żeby nie sprzedać terminu dwa razy.
 
@@ -60,7 +60,7 @@ Mamy na to test: sto osób próbuje zarezerwować ten sam termin jednocześnie i
 
 ## Slajd 6. Ryzyka
 
-**Osoba 2, 0:50**
+**Osoba 2, 0:30**
 
 Widzimy dwa duże ryzyka biznesowe.
 
@@ -68,6 +68,6 @@ Pierwsze: salon może tego nie chcieć, bo dziś zatrzymuje oba zadatki. Dlatego
 
 Drugie: na starcie lista oczekujących będzie pusta. Dlatego zaczynamy w jednej okolicy, a salony zapraszają na listę swoich stałych klientów.
 
-**Osoba 1, 0:15**
+**Osoba 1, 0:10**
 
 Nie obiecujemy, że wszyscy zawsze przyjdą. Chcemy, żeby opłacało się uprzedzić, a żaden termin nie przepadał. Dziękujemy.
