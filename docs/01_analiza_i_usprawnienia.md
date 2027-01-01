@@ -1,6 +1,6 @@
 # Rozdział 1. Analiza Booksy i usprawnienia
 
-> Stan na 05.12.2026. Źródła: centrum pomocy Booksy, opinie z App Store, Google Play i Trustpilot, wątki na Reddicie. Linki są na końcu. Krótka wersja: [Krótko o projekcie](00_krotko_o_projekcie.md).
+> Stan na 01.01.2027. Źródła: centrum pomocy Booksy, opinie z App Store, Google Play i Trustpilot, wątki na Reddicie. Linki są na końcu. <!-- repo -->Krótka wersja: [Krótko o projekcie](00_krotko_o_projekcie.md).<!-- /repo -->
 
 ---
 
@@ -70,6 +70,16 @@ Budujemy aplikację **SlotIn** (punkt 1.7) z trzema usprawnieniami. Szybka Zamia
 
 **Przykład:** Kamil ma wizytę u barbera Tomka w piątek o 17:00 i wpłacił 30 zł. W czwartek wieczorem odwołuje po czasie. Kasia z listy ma 15 minut, ale nie odpowiada. Marek przyjmuje termin i wpłaca własne 30 zł. W piątek o 17:00 Marek nadal ma ten termin, więc Kamil dostaje kupon na 30 zł i kolejne strzyżenie za 100 zł kosztuje go 70 zł.
 
+<!-- rysunek: os_czasu -->
+
+**Ta sama sytuacja z innym zakończeniem:**
+
+- Marek bierze tylko pół godziny z godzinnego terminu: Kamil dostaje kupon na 15 zł, a 15 zł zostaje w salonie.
+- Marek bierze termin, ale nie przychodzi: Kamil i tak dostaje kupon, bo jego termin był zajęty. W salonie zostaje zadatek Marka.
+- Marek sam odwołuje i nikt inny nie bierze terminu: Kamil nie dostaje kuponu.
+
+<!-- rysunek: drzewko -->
+
 | Do wizyty zostało | Czas na decyzję | Kto dostaje ofertę |
 |---|---|---|
 | ponad 2 h | 15 minut | jedna osoba |
@@ -93,7 +103,7 @@ Między 22:00 a 7:00 oferty nie wychodzą. Klient zapisuje się na okno czasowe 
 
 Kwoty netto, nasze stawki to założenia zespołu. Prowizja powstaje tylko wtedy, gdy jednocześnie: klient przeszedł z wyników wyszukiwarki prosto do rezerwacji, nie był wcześniej klientem salonu i wizyta się odbyła. Przy każdej prowizji salon widzi dowód (data, czego klient szukał, droga do rezerwacji) i ma 30 dni na podważenie. Wyszukiwarka nie ma płatnej promocji.
 
-**Przykład:** Ania wpisuje „koloryzacja Kraków” i z wyników rezerwuje farbowanie za 300 zł w salonie, w którym nie była. Salon oddaje nam 30 zł, a w Booksy byłoby to 105–135 zł. Za kolejne wizyty Ani i za koleżankę z Instagrama salonu nie płaci nic.
+**Przykład:** Ania wpisuje „koloryzacja Kraków” i z wyników rezerwuje farbowanie za 300 zł w salonie, w którym nie była. Salon oddaje nam 30 zł, a w Booksy byłoby to 105–135 zł. Za kolejne wizyty Ani i za koleżankę z Instagrama salonu nie płaci nic. Utrzymanie systemu pokrywa abonament, a prowizja należy się tylko za klienta, którego znalazła nasza wyszukiwarka.
 
 Prowizja w Booksy dotyczy salonów, które włączyły Boost. Bez niego 3 pracowników kosztuje w Booksy 215 zł miesięcznie, a u nas 169 zł. Sama niska prowizja nie jest nowością: mają ją też inni (Fresha, Treatwell). Traktujemy ją jako uczciwszy cennik, a wyróżnia nas Szybka Zamiana.
 

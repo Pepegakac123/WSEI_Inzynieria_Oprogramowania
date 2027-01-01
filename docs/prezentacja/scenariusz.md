@@ -1,6 +1,6 @@
 # Scenariusz
 
-Szkic z 01.01.2027, podział na osoby do ustalenia. Razem ok. 3:50 przy 120 słowach na minutę, limit to 5 minut.
+Szkic z 01.01.2027, podział na osoby do ustalenia. Razem ok. 4:00 przy 120 słowach na minutę, limit to 5 minut.
 
 ## Slajd 1. Tytuł
 
@@ -18,11 +18,13 @@ Chwilę później ten sam termin bierze Marek i też wpłaca trzydzieści złoty
 
 ## Slajd 3. Termin czeka na jedną osobę
 
-**Osoba 2, 0:30**
+**Osoba 2, 0:40**
 
 U nas po odwołaniu system sam szuka zastępstwa. Booksy wysyła wiadomość do wszystkich z listy naraz i kto pierwszy, ten lepszy. My pytamy po kolei.
 
 Najpierw Kasię. Ma piętnaście minut i w tym czasie nikt inny z listy jej tego terminu nie zabierze. Nie odpowiada, więc pytamy Marka. Marek bierze, wpłaca swój zadatek, a w piątek Kamil dostaje kupon na trzydzieści złotych.
+
+Nie karzemy klienta za to, że coś mu wypadło, tylko dajemy mu powód, żeby uprzedził i wrócił.
 
 ## Slajd 4. Co się stanie z 30 zł?
 

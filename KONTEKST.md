@@ -110,7 +110,11 @@ Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez ca�
 3. Wspólna decyzja, czy coś z rozdziału trafia do prezentacji. Domyślnie nie: zostaje 7 slajdów, na końcu tylko szlif.
 4. Ta część PDF-a do oddania: studencka praca z punktami po kolei, ładnie sformatowana i przyjemna do czytania.
 
-Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: krok 1 zrobiony, trwa krok 2.
+Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: kroki 1–4 zrobione 01.01.2027, czeka na akceptację wyglądu PDF-a; potem rozdział 2 od kroku 1.
+
+**Ustalenia z rozdziału 1:** za klienta z Instagrama nadal nie ma prowizji (system opłaca abonament). Nie dokładamy slajdu, doszło jedno zdanie w scenariuszu przy slajdzie 3.
+
+**PDF do oddania:** `docs/oddanie/SlotIn-projekt.pdf`, składany z plików `.md` przez `docs/oddanie/zloz.py` (komenda w pliku). Kolejny rozdział dopisuje się do listy `ROZDZIALY`. Rysunki wstawia znacznik `<!-- rysunek: nazwa -->`, a fragment między `<!-- repo -->` i `<!-- /repo -->` nie trafia do PDF-a. Na stronie tytułowej brakuje: numerów albumu, drugiej osoby i prowadzącego. Spis treści dojdzie przy składaniu całości.
 
 **Forma oddania:** zadanie mówi tylko „oddanie dokumentu”, bez formatu i kanału. Zakładamy jeden PDF ze stroną tytułową i rozdziałami 1–6; potwierdzić u prowadzącego.
 
