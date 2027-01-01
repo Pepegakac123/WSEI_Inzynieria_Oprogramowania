@@ -59,4 +59,4 @@ Pełna analiza jest w [rozdziale 1](01_analiza_i_usprawnienia.md), a dokładne z
 - Kolejka nie jest naszym wynalazkiem. Nowe jest połączenie jej z „Będę” i kuponem.
 - Niska prowizja też nie jest nowa. Wyróżnia nas połączenie limitu i dowodu.
 - Korzyści dla salonu i nasze stawki to założenia do sprawdzenia na prawdziwych salonach.
-- Liczby ze skarg pochodzą z próby 509 opinii i ok. 6 wątków na Reddicie.
+- Research zrobiło AI: liczby skarg pochodzą z próby 509 opinii i ok. 6 wątków na Reddicie i są orientacyjne.

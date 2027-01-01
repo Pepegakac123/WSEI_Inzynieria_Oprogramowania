@@ -1,6 +1,6 @@
 # SlotIn: o co chodzi w projekcie
 
-SlotIn to aplikacja do umawiania wizyt u fryzjera, barbera czy kosmetyczki, coś jak Booksy. Przejrzeliśmy ponad 500 słabych opinii o Booksy i wyszło, że ludzie najczęściej kłócą się o pieniądze: klienci o zadatki, a salony o prowizje. Na tym oparliśmy nasze trzy usprawnienia.
+SlotIn to aplikacja do umawiania wizyt u fryzjera, barbera czy kosmetyczki, coś jak Booksy. Zebraliśmy z pomocą AI ponad 500 słabych opinii o Booksy i wyszło, że ludzie najczęściej kłócą się o pieniądze: klienci o zadatki, a salony o prowizje. Na tym oparliśmy nasze trzy usprawnienia.
 
 ## Szybka Zamiana, czyli główny pomysł
 

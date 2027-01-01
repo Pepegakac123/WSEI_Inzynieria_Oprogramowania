@@ -1,35 +1,30 @@
 # Rozdział 1. Analiza Booksy i usprawnienia
 
-> Stan na 01.01.2027. Źródła: centrum pomocy Booksy, opinie z App Store, Google Play i Trustpilot, wątki na Reddicie. Linki są na końcu. <!-- repo -->Krótka wersja: [Krótko o projekcie](00_krotko_o_projekcie.md).<!-- /repo -->
-
----
+> Stan na 01.01.2027. Linki do źródeł są na końcu rozdziału. <!-- repo -->Krótka wersja: [Krótko o projekcie](00_krotko_o_projekcie.md).<!-- /repo -->
 
 ## 1.1. Czym jest Booksy
 
-Booksy to polska aplikacja do rezerwowania wizyt u fryzjera, barbera, kosmetyczki itp., lider w Polsce, działająca też m.in. w USA, Wielkiej Brytanii i Hiszpanii. Ma dwie aplikacje: Booksy dla klienta (wyszukiwanie i rezerwacja) i Booksy Biz dla salonu (kalendarz, baza klientów, płatności, SMS, marketing).
+Booksy to polska aplikacja do rezerwowania wizyt u fryzjera, barbera czy kosmetyczki, lider w Polsce, działająca też m.in. w USA, Wielkiej Brytanii i Hiszpanii. Klient szuka salonu i rezerwuje w aplikacji Booksy, a salon prowadzi kalendarz, bazę klientów, płatności, SMS-y i marketing w Booksy Biz.
 
-**Jak zarabia:**
-- abonament: ok. 145 zł netto miesięcznie + 35 zł za każdego kolejnego pracownika;
-- Boost, czyli płatna promocja w wyszukiwarce: za nowego klienta salon oddaje **35–45% netto ceny pierwszej wizyty**;
+Firma zarabia na trzech rzeczach:
+
+- abonament: ok. 145 zł netto miesięcznie i 35 zł za każdego kolejnego pracownika;
+- Boost, czyli płatna promocja w wyszukiwarce: za nowego klienta salon oddaje 35–45% netto ceny pierwszej wizyty;
 - prowizja od płatności online: ok. 1,89% + 0,49 zł.
 
-Program jest oceniany dobrze (Capterra **4,4 / 5**, głównie salony), a firma słabo (Trustpilot **2,9 / 5**, 16 590 opinii). Wniosek: ludzie lubią aplikację, ale nie lubią tego, jak Booksy obchodzi się z ich pieniędzmi i jak działa support.
-
----
+Sam program ma dobre oceny (Capterra 4,4 / 5, głównie od salonów), a firma słabe (Trustpilot 2,9 / 5, 16 590 opinii). Ludzie lubią aplikację, ale narzekają na support i na to, jak Booksy obchodzi się z ich pieniędzmi.
 
 ## 1.2. Mocne strony Booksy
 
-1. Wszystko w jednym miejscu. Salon ma kalendarz, rezerwacje online i SMS-y w jednym programie, a do tego nowych klientów z wyszukiwarki. Działa efekt sieci: więcej salonów przyciąga więcej klientów i odwrotnie.
-2. Rezerwacja przez całą dobę i przypomnienia. Klient nie musi dzwonić, a system sam wysyła potwierdzenie i przypomnienie SMS.
-3. Wiarygodne opinie. Ocenę wystawia tylko ktoś, kto odbył wizytę zarezerwowaną przez Booksy.
+1. Salon ma kalendarz, rezerwacje online i SMS-y w jednym programie, a do tego nowych klientów z wyszukiwarki. Im więcej salonów, tym więcej klientów, i odwrotnie.
+2. Klient rezerwuje przez całą dobę, bez dzwonienia, a system sam wysyła potwierdzenie i przypomnienie.
+3. Opinie są wiarygodne, bo ocenę wystawia tylko ktoś, kto odbył wizytę zarezerwowaną przez Booksy.
 
-> Booksy ma już listę oczekujących, karty lojalnościowe i podarunkowe, więc samo „dodajmy listę oczekujących” nie wystarczy. Musimy pokazać, co zrobimy lepiej.
-
----
+Booksy ma już też listę oczekujących, karty lojalnościowe i podarunkowe. Sama lista oczekujących nie byłaby więc żadnym usprawnieniem.
 
 ## 1.3. Problemy
 
-Przejrzeliśmy **509 opinii z oceną 1–3** (App Store, Google Play, Trustpilot), ok. 6 wątków na Reddicie i centrum pomocy Booksy. To próba, a nie badanie rynku, więc liczby są orientacyjne.
+> **Jak powstała ta analiza.** Research wykonało narzędzie AI. Zebrało 509 opinii z oceną 1–3 (App Store, Google Play, Trustpilot), ok. 6 wątków z Reddita i artykuły z centrum pomocy Booksy, pogrupowało skargi i zaproponowało wnioski. Najważniejsze fakty o Booksy (abonament, prowizję Boost, działanie listy oczekujących, zasady przedpłat i opinii) zostały potem, też z pomocą AI, ponownie porównane ze źródłami i się zgadzają. Liczby skarg pochodzą z grupowania przez AI i nie były liczone drugi raz, więc traktujemy je jako orientacyjne.
 
 | Najczęstsze skargi klientów | Liczba | Najczęstsze skargi salonów | Liczba |
 |---|---|---|---|
@@ -39,86 +34,69 @@ Przejrzeliśmy **509 opinii z oceną 1–3** (App Store, Google Play, Trustpilot
 | blokada opinii, oznaczanie jako nieobecny | 22 | cena i abonament | 36 |
 | spam i powiadomienia marketingowe | 19 | trudna rezygnacja z umowy | 33 |
 
-**Klient: „Odwołałem, straciłem zadatek, a termin i tak ktoś zajął”.** Po czasie darmowego odwołania zadatek zostaje u salonu, nawet gdy termin od razu zajmie ktoś z listy oczekujących. Booksy sam pisze salonom: *„lista oczekujących natychmiast znajdzie kogoś na to miejsce. Zarabiasz dwukrotnie!”*, a o zwrocie decyduje salon. W naszej próbie to największa skarga klientów, choć głównie spoza Polski (7 z 35 opinii z Polski).
+**Klient traci zadatek, choć termin i tak ktoś zajął.** Po czasie darmowego odwołania zadatek zostaje w salonie, nawet gdy na to miejsce od razu wejdzie ktoś z listy oczekujących. Booksy samo pisze do salonów: *„lista oczekujących natychmiast znajdzie kogoś na to miejsce. Zarabiasz dwukrotnie!”*. O zwrocie decyduje salon. To największa skarga klientów, choć głównie spoza Polski (7 z 35 opinii jest z Polski).
 
-**Salon: prowizja od nowego klienta.** Największa skarga salonów: 77 opinii, w tym 48 z Polski. Przy farbowaniu za 300 zł Boost to 135 zł netto. Salonowi trudno też udowodnić, skąd klient naprawdę przyszedł: *„booksy would claim all appointments as boost appointments, even people that found me on instagram”* (Reddit, 10.2025).
+**Salon płaci wysoką prowizję za nowego klienta.** To największa skarga salonów (77 opinii, 48 z Polski). Przy farbowaniu za 300 zł Boost kosztuje do 135 zł netto. Według centrum pomocy Booksy nie nalicza prowizji za rezerwację z linku salonu albo z Instagrama, ale salony skarżą się, że w praktyce bywa inaczej i trudno im to udowodnić: *„booksy would claim all appointments as boost appointments, even people that found me on instagram”* (Reddit, 10.2025).
 
-**Salon: późne odwołania i nieobecności.** Lista oczekujących w Booksy wysyła SMS do wszystkich naraz i *„nie blokuje miejsc automatycznie”*, więc termin na nikogo nie czeka. Kary nie pomagają w pełni, bo klient może zakwestionować płatność w banku.
+**Salon zostaje z pustą godziną po późnym odwołaniu.** Lista oczekujących w Booksy wysyła SMS do wszystkich naraz i *„nie blokuje miejsc automatycznie”*, więc termin na nikogo nie czeka. Kary też nie zawsze działają, bo klient może zakwestionować płatność w banku.
 
-**Klient: blokada opinii.** O nieobecności decyduje sam salon, a klienci piszą, że tak blokuje się im negatywne opinie (22 skargi, 12 z Polski): *„salon ma możliwość oznaczenia cię jako nieobecną, abyś nie wystawiła negatywnego komentarza”* (App Store, 18.05.2026).
-
----
+**Klient nie może wystawić opinii.** O nieobecności decyduje sam salon i klienci piszą, że tak blokuje się negatywne oceny (22 skargi, 12 z Polski): *„salon ma możliwość oznaczenia cię jako nieobecną, abyś nie wystawiła negatywnego komentarza”* (App Store, 18.05.2026).
 
 ## 1.4. Co byśmy zrobili
 
-Budujemy aplikację **SlotIn** (punkt 1.7) z trzema usprawnieniami. Szybka Zamiana jest główna i trafia do pierwszej wersji systemu (MVP, rozdział 5).
+Aplikacja **SlotIn** ma trzy usprawnienia. Główne to Szybka Zamiana i tylko ona wchodzi do pierwszej wersji (MVP, rozdział 5).
 
 | Usprawnienie | Jaki problem rozwiązuje | Kierunek z zadania |
 |---|---|---|
-| **Szybka Zamiana** | klient traci zadatek za przejęty termin, salon ma pustą godzinę | lista oczekujących, last minute, mniej nieobecności |
-| **Prowizja z limitem i dowodem** | wysoka prowizja i brak dowodu, skąd przyszedł klient | nasza wersja „bez prowizji od wizyty” |
-| **Potwierdzona obecność** | nieobecności i blokada opinii | mniej nieodwołanych nieobecności |
+| **Szybka Zamiana** | klient traci zadatek za przejęty termin, salon ma pustą godzinę | lista oczekujących |
+| **Prowizja z limitem i dowodem** | wysoka prowizja i brak dowodu, skąd przyszedł klient | własny pomysł |
+| **Potwierdzona obecność** | nieobecności i blokada opinii | własny pomysł |
 
 ### Usprawnienie 1: Szybka Zamiana
 
 > **Gdy zwalnia się termin, aplikacja sama szuka na niego osoby, a zadatek odwołującego zamienia się w kupon na kolejną wizytę.**
 
-1. **„Będę”.** Mniej więcej dzień przed wizytą, 3 h przed końcem darmowego odwołania, klient potwierdza, że przyjdzie. Jeśli nie może, zdąży jeszcze odwołać bez straty.
-2. **Jasne skutki.** Przy odwołaniu klient widzi, co stanie się z jego zadatkiem, zanim potwierdzi.
-3. **Kolejka.** Wolny termin dostaje **po kolei jedna osoba** z listy oczekujących i termin czeka tylko na nią. Brak odpowiedzi oznacza, że oferta przechodzi do następnej osoby.
-4. **Kupon.** Gdy ktoś przejmie termin po późnym odwołaniu, odwołujący dostaje kupon o wartości zadatku, ważny 3 miesiące w tym salonie. Gdy nowa wizyta zajmie tylko część terminu, kupon jest odpowiednio mniejszy. Kupon to kwota w aplikacji, a nie zwrot gotówki. Jeśli nikt nie przejmie terminu, zadatek zostaje u salonu.
+1. Mniej więcej dzień przed wizytą, 3 h przed końcem darmowego odwołania, klient klika „Będę”. Jeśli nie może przyjść, zdąży jeszcze odwołać bez straty.
+2. Przy odwołaniu klient widzi, co stanie się z jego zadatkiem, zanim potwierdzi.
+3. Wolny termin dostaje **po kolei jedna osoba** z listy oczekujących i przez 15 minut czeka on tylko na nią. Gdy nie odpowie, oferta idzie do następnej.
+4. Jeśli ktoś przejmie termin po późnym odwołaniu, odwołujący dostaje kupon o wartości zadatku, ważny 3 miesiące w tym salonie. Jeśli nikt się nie zgłosi, zadatek zostaje w salonie.
 
-**Przykład:** Kamil ma wizytę u barbera Tomka w piątek o 17:00 i wpłacił 30 zł. W czwartek wieczorem odwołuje po czasie. Kasia z listy ma 15 minut, ale nie odpowiada. Marek przyjmuje termin i wpłaca własne 30 zł. W piątek o 17:00 Marek nadal ma ten termin, więc Kamil dostaje kupon na 30 zł i kolejne strzyżenie za 100 zł kosztuje go 70 zł.
+**Przykład.** Kamil ma strzyżenie u barbera Tomka w piątek o 17:00 i wpłacił 30 zł. W czwartek wieczorem odwołuje po czasie. Kasia z listy nie odpowiada, więc termin bierze Marek i wpłaca własne 30 zł. W piątek o 17:00 Marek nadal ma ten termin, więc Kamil dostaje kupon i za kolejne strzyżenie za 100 zł zapłaci 70 zł.
 
 <!-- rysunek: os_czasu -->
 
-**Ta sama sytuacja z innym zakończeniem:**
-
-- Marek bierze tylko pół godziny z godzinnego terminu: Kamil dostaje kupon na 15 zł, a 15 zł zostaje w salonie.
-- Marek bierze termin, ale nie przychodzi: Kamil i tak dostaje kupon, bo jego termin był zajęty. W salonie zostaje zadatek Marka.
-- Marek sam odwołuje i nikt inny nie bierze terminu: Kamil nie dostaje kuponu.
+To, ile Kamil odzyska, zależy od tego, czy jego godzina była zajęta:
 
 <!-- rysunek: drzewko -->
 
-| Do wizyty zostało | Czas na decyzję | Kto dostaje ofertę |
-|---|---|---|
-| ponad 2 h | 15 minut | jedna osoba |
-| mniej niż 2 h | bez wyłączności | wszyscy, wygrywa pierwszy |
+Gdy Marek weźmie termin, ale nie przyjdzie, Kamil i tak dostaje kupon, a w salonie zostaje zadatek Marka. Gdy Marek sam odwoła i nikt inny się nie zgłosi, kuponu nie ma.
 
-Między 22:00 a 7:00 oferty nie wychodzą. Klient zapisuje się na okno czasowe (np. „pn–śr po 16:00”) i wybranego lub dowolnego pracownika. Gdy klient bez zadatku nie kliknie „Będę”, termin trafia do kolejki, gdy minie czas darmowego odwołania, ale klient traci go dopiero wtedy, gdy ktoś inny go weźmie.
+Jeśli do wizyty zostało mniej niż 2 h, na kolejkę nie ma czasu: ofertę dostają wszyscy i wygrywa pierwsza osoba. Między 22:00 a 7:00 oferty nie wychodzą. Na listę można się zapisać na okno czasowe, np. „pn–śr po 16:00”, i do wybranego albo dowolnego pracownika. Jeśli klient bez zadatku nie kliknie „Będę”, po czasie darmowego odwołania jego termin trafia do kolejki, ale traci go dopiero wtedy, gdy ktoś inny go weźmie.
 
-**Wariant: Zaliczka za projekt.** U tatuażysty część pracy powstaje przed wizytą, więc płatność z góry dzielimy na dwie części: **opłatę za przygotowanie** (zostaje u salonu, gdy projekt jest gotowy) i **zadatek za termin** (może stać się kuponem jak wyżej). Fryzjer czy barber ustawia tylko zadatek.
+**Zaliczka za projekt** to wariant dla tatuażystów, bo u nich część pracy powstaje przed wizytą. Wpłata dzieli się wtedy na opłatę za przygotowanie, która zostaje w salonie, gdy projekt jest gotowy, i zadatek za termin, który może stać się kuponem.
 
-**Dlaczego to się opłaca:** dziś klient, który minął termin darmowego odwołania, traci zadatek tak samo, gdy odwoła, i gdy po prostu nie przyjdzie. Kupon daje mu powód, żeby uprzedzić. Salon oddaje za to część podwójnego zarobku jako zniżkę na kolejną wizytę, ale zapełnia więcej terminów i zyskuje powracającego klienta. Klient może odzyskać zadatek jako zniżkę, gdy ktoś przejął termin. Osoba z listy ma pewność, że termin na nią czeka.
+**Dlaczego to się opłaca.** Dziś klient, który spóźnił się z odwołaniem, traci zadatek tak samo, gdy da znać i gdy po prostu nie przyjdzie. Kupon daje mu powód, żeby uprzedzić. Salon oddaje część podwójnego zarobku jako zniżkę, ale ma większą szansę zapełnić godzinę i klienta, który wraca.
 
 ### Usprawnienie 2: Prowizja z limitem i dowodem
 
-> **Salon płaci niższy abonament, a za nowego klienta z naszej wyszukiwarki oddaje 10% ceny pierwszej wizyty, najwyżej 30 zł, i zawsze widzi dowód, skąd klient przyszedł.**
+> **Za nowego klienta z naszej wyszukiwarki salon oddaje 10% ceny pierwszej wizyty, najmniej 5 zł i najwyżej 30 zł, i zawsze widzi dowód, skąd ten klient przyszedł.**
 
-| | Booksy | SlotIn |
-|---|---|---|
-| Abonament miesięczny | 145 zł + 35 zł za pracownika | 119 zł + 25 zł za każdego kolejnego pracownika |
-| Prowizja za nowego klienta | 35–45% pierwszej wizyty | 10% pierwszej wizyty |
-| Najmniej / najwięcej | 25 zł / 250 zł | 5 zł / 30 zł |
+Prowizja powstaje tylko wtedy, gdy klient przeszedł z wyników wyszukiwania prosto do rezerwacji, nie był wcześniej klientem salonu i wizyta się odbyła. Salon widzi datę, czego klient szukał i jak doszedł do rezerwacji, i ma 30 dni na podważenie prowizji. Utrzymanie systemu pokrywa abonament: 119 zł i 25 zł za każdego kolejnego pracownika. Kwoty są netto, a stawki to założenia zespołu.
 
-Kwoty netto, nasze stawki to założenia zespołu. Prowizja powstaje tylko wtedy, gdy jednocześnie: klient przeszedł z wyników wyszukiwarki prosto do rezerwacji, nie był wcześniej klientem salonu i wizyta się odbyła. Przy każdej prowizji salon widzi dowód (data, czego klient szukał, droga do rezerwacji) i ma 30 dni na podważenie. Wyszukiwarka nie ma płatnej promocji.
+**Przykład.** Ania wpisuje „koloryzacja Kraków” i z wyników rezerwuje farbowanie za 300 zł w salonie, w którym jeszcze nie była. Salon płaci nam 30 zł, a w Booksy z Boostem zapłaciłby 105–135 zł. Za kolejne wizyty Ani i za jej koleżankę, która przyszła z Instagrama salonu, nie płaci nic.
 
-**Przykład:** Ania wpisuje „koloryzacja Kraków” i z wyników rezerwuje farbowanie za 300 zł w salonie, w którym nie była. Salon oddaje nam 30 zł, a w Booksy byłoby to 105–135 zł. Za kolejne wizyty Ani i za koleżankę z Instagrama salonu nie płaci nic. Utrzymanie systemu pokrywa abonament, a prowizja należy się tylko za klienta, którego znalazła nasza wyszukiwarka.
-
-Prowizja w Booksy dotyczy salonów, które włączyły Boost. Bez niego 3 pracowników kosztuje w Booksy 215 zł miesięcznie, a u nas 169 zł. Sama niska prowizja nie jest nowością: mają ją też inni (Fresha, Treatwell). Traktujemy ją jako uczciwszy cennik, a wyróżnia nas Szybka Zamiana.
+Bez Boosta 3 pracowników kosztuje w Booksy 215 zł miesięcznie, a u nas 169 zł. Niską prowizję mają też inni (Fresha, Treatwell), więc traktujemy ją jako uczciwszy cennik, a wyróżnia nas Szybka Zamiana.
 
 ### Usprawnienie 3: Potwierdzona obecność
 
-> **O tym, czy klient przyszedł, nie decyduje sam salon: klient skanuje kod QR w salonie.**
+> **O tym, czy klient przyszedł, nie decyduje sam salon: klient skanuje kod QR na miejscu.**
 
-Dziś jeden przycisk „nieobecny” decyduje o zadatku, prowizji i prawie do oceny. Dlatego:
+1. 2 h przed wizytą pytamy: „Nadal będziesz?”. „Nie dam rady” działa jak odwołanie, a termin od razu trafia do kolejki.
+2. Kod QR można zeskanować od 30 min przed do 15 min po początku wizyty, do 200 m od salonu. Skan wygrywa z oznaczeniem „nieobecny”. Lokalizacji nie zapisujemy, tylko wynik.
+3. Klient bez skanu ma 48 h na sprzeciw „Byłem”. Wtedy nieobecność nie trafia do licznika.
+4. Po 2 nieobecnościach w 6 miesięcy klient przez 3 miesiące wpłaca zadatek 20% ceny przy każdej rezerwacji.
 
-1. **Pytanie przed wizytą.** 2 h przed wizytą: „Nadal będziesz?”. „Nie dam rady” działa jak odwołanie, a termin od razu trafia do kolejki.
-2. **Kod QR w salonie.** Skan jest ważny od 30 min przed do 15 min po początku wizyty, do 200 m od salonu. Skan wygrywa z oznaczeniem „nieobecny”. Nie zapisujemy lokalizacji, tylko wynik.
-3. **Sprzeciw „Byłem”.** Klient bez skanu ma 48 h na sprzeciw. Wtedy nieobecność nie liczy się do licznika.
-4. **Licznik nieobecności.** Po 2 nieobecnościach w 6 miesięcy klient przez 3 miesiące wpłaca zadatek 20% ceny przy każdej rezerwacji.
-
-**Przykład:** Julia przychodzi i skanuje kod. Jest niezadowolona, a salon oznacza ją jako nieobecną. Skan wygrywa, więc Julia może wystawić ocenę.
+**Przykład.** Julia skanuje kod, ale jest niezadowolona i salon oznacza ją jako nieobecną. Skan wygrywa, więc Julia może wystawić ocenę.
 
 ### Czym to się różni od Booksy
 
@@ -127,40 +105,22 @@ Dziś jeden przycisk „nieobecny” decyduje o zadatku, prowizji i prawie do oc
 | Kto dostaje ofertę terminu | wszyscy naraz | **po kolei jedna osoba** |
 | Czy termin czeka | nie | **tak, 15 minut** |
 | Zadatek odwołującego | decyduje salon | **kupon za przejętą część terminu** |
-| Prowizja za nowego klienta | do 45%, max 250 zł (z Boost) | **10%, max 30 zł, z dowodem** |
+| Abonament miesięczny | 145 zł + 35 zł za pracownika | **119 zł + 25 zł za pracownika** |
+| Prowizja za nowego klienta | 35–45%, od 25 do 250 zł (z Boost) | **10%, od 5 do 30 zł, z dowodem** |
 | Kto decyduje o nieobecności | salon | **skan QR klienta ma pierwszeństwo** |
 | Płatna promocja w wyszukiwarce | Boost | **brak** |
 
-Samą kolejkę mają też Fresha, Vagaro i Zenoti. Nowe jest połączenie kolejki z potwierdzeniem „Będę” i kuponem.
+Kolejkę mają też Fresha, Vagaro i Zenoti. Nowe jest u nas połączenie jej z potwierdzeniem „Będę” i kuponem. Nie rozwiązujemy wszystkiego: klient nadal może kliknąć „Będę”, zignorować pytanie przed wizytą i nie przyjść.
 
-**Czego nie rozwiązujemy:** klient może kliknąć „Będę”, nie odpowiedzieć na pytanie przed wizytą i nie przyjść. Ograniczamy takie sytuacje, ale ich nie usuwamy.
-
-**Jak zmierzymy, czy działa:** % odwołanych terminów zapełnionych z kolejki, średni czas zapełnienia, % wizyt potwierdzonych „Będę”, % klientów z kuponem, którzy wrócili.
-
-### Usprawnienia w kolejnych rozdziałach
-
-| Rozdział | Co dzięki nim dodajemy |
-|---|---|
-| 2. Wymagania | lista oczekujących, oferty, „Będę”, kupon, prowizja z dowodem, kod QR, sprzeciw, licznik |
-| 3. Przypadki użycia i aktywność | „Zapisz się na listę”, „Przyjmij ofertę”, „Potwierdź wizytę”, „Zeskanuj kod QR”; diagram 3.2b z kolejką |
-| 4. Diagram klas | pakiety 4–6, m.in. `ListaOczekujacych`, `OfertaTerminu`, `Kupon`, `Prowizja`, `PotwierdzenieObecnosci` |
-| 5. Harmonogram i ryzyka | Szybka Zamiana jako osobny etap MVP i ryzyka z nią związane |
-| 6. Wzorce i testy | Observer, Strategy; test „dwie osoby przyjmują ten sam termin” |
-
----
+Po starcie sprawdzalibyśmy, jaki procent odwołanych terminów zapełnia kolejka i jak szybko, ile wizyt jest potwierdzonych „Będę” i ilu klientów z kuponem wraca.
 
 ## 1.5. Dlaczego te usprawnienia
 
-**Wspólna myśl:** w Booksy o pieniądzach w sporze decyduje jedno kliknięcie jednej strony. U nas decyduje to, co zapisał system: przejęty termin (kupon), droga klienta z wyszukiwarki (prowizja) i skan kodu w salonie (obecność).
+W Booksy o pieniądzach w sporze decyduje jedno kliknięcie salonu albo samej aplikacji. U nas decyduje zapis w systemie: kto przejął termin (kupon), jak klient doszedł do rezerwacji (prowizja) i czy zeskanował kod (obecność). Dzięki temu usprawnienia odpowiadają na największe skargi obu stron, czyli prowizje u salonów i zadatki u klientów. Kupon jest kwotą w aplikacji, więc nie wymaga zwrotu i działa tak samo przy BLIK-u, karcie i Google Pay.
 
-1. Odpowiadają na największe skargi: prowizje u salonów i zadatki u klientów.
-2. Pomagają obu stronom: salon oddaje część podwójnego zarobku, a w zamian klienci uprzedzają, że nie przyjdą, i termin można zapełnić.
-3. Działają z BLIK-iem i Google Pay: kupon jest w aplikacji, nie wymaga zwrotu na kartę.
-4. Zmieniają działanie systemu: rezerwacje, wyszukiwanie, powiadomienia i rozliczenia.
+Usprawnienia widać w dalszych rozdziałach: w wymaganiach (2), przypadkach użycia i diagramie aktywności z kolejką (3), pakietach 4–6 diagramu klas (4), osobnym etapie i ryzykach (5) oraz we wzorcach i teście „dwie osoby przyjmują ten sam termin” (6).
 
----
-
-## 1.6. Czego NIE modelujemy
+## 1.6. Czego nie modelujemy
 
 | Co pomijamy | Dlaczego |
 |---|---|
@@ -171,15 +131,11 @@ Samą kolejkę mają też Fresha, Vagaro i Zenoti. Nowe jest połączenie kolejk
 | integracje z Instagramem, Facebookiem, Google | prowizję daje tylko nasza wyszukiwarka |
 | moderacja opinii | modelujemy tylko ocenę wizyty |
 | wiele krajów, języków i walut | tylko Polska |
-| szczegóły prawne (regulamin, zadatek a zaliczka, podwójny zadatek przy odwołaniu przez salon wg art. 394 KC) | w prawdziwym produkcie oceniłby to prawnik; przyjmujemy uproszczenie: salon zwraca zadatek |
-
----
+| szczegóły prawne, np. podwójny zadatek przy odwołaniu przez salon (art. 394 KC) | oceniłby to prawnik; upraszczamy: salon zwraca zadatek |
 
 ## 1.7. Nazwa produktu
 
-**SlotIn**, slogan *„Żaden termin nie przepada.”* Po angielsku „slot” to wolne miejsce w grafiku, a „slot in” znaczy wpasować się w nie. Nazwa mówi więc, co nas wyróżnia: gdy termin się zwolni, wskakuje w niego ktoś, kto na niego czeka.
-
----
+**SlotIn**, slogan *„Żaden termin nie przepada”*. Po angielsku „slot” to wolne miejsce w grafiku, a „slot in” znaczy wpasować się w nie. Tak działa Szybka Zamiana: w zwolniony termin wskakuje ktoś, kto na niego czekał.
 
 ## Źródła
 
