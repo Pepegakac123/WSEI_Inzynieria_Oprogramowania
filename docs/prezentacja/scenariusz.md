@@ -1,6 +1,6 @@
 # Scenariusz
 
-Szkic z 01.01.2027, podział na osoby do ustalenia. Razem ok. 4:00 przy 120 słowach na minutę, limit to 5 minut.
+Szkic z 01.01.2027, podział na osoby do ustalenia. Razem ok. 4:05 przy 120 słowach na minutę, limit to 5 minut.
 
 ## Slajd 1. Tytuł
 
@@ -56,11 +56,13 @@ Baza danych przepuszcza tylko pierwszą i blokuje dla niej termin na pięć minu
 
 ## Slajd 7. Co może nie wyjść
 
-**Osoba 2, 0:30**
+**Osoba 2, 0:35**
 
 Największe ryzyko jest po stronie salonów. Dziś zatrzymują oba zadatki, więc mogą nie chcieć kuponów. Zaczęlibyśmy od trzech salonów i sprawdzili, czy faktycznie mają mniej pustych godzin i czy klienci z kuponem wracają.
 
 Drugi problem to start. Jeśli na liście nikogo nie ma, nie ma kogo zapytać. Dlatego ruszamy w jednej okolicy, a salony zapraszają swoich stałych klientów.
+
+Pierwszą wersję cztery osoby zrobiłyby w około rok, a z pomocą AI liczymy na szybciej.
 
 **Osoba 1, 0:10**
 

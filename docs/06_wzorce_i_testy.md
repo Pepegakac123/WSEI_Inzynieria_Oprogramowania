@@ -161,7 +161,7 @@ test("oferta po czasie na decyzję zgłasza błąd i nie zajmuje terminu", () =>
 });
 ```
 
-Przykład integracyjny dla NF-03: 100 żądań `przyjmij()` na tę samą ofertę wysłanych równocześnie do prawdziwej bazy. Oczekiwany wynik: dokładnie 1 wizyta i 99 odpowiedzi „termin zajęty”. Jeśli wizyt jest więcej niż jedna, blokada w PostgreSQL (ADR-005) nie działa i wydanie jest zablokowane. Drugi test wysyła równocześnie dwie zwykłe rezerwacje na nakładające się godziny (17:00–18:00 i 17:30–18:30) i też oczekuje jednej wizyty.
+Przykład integracyjny dla NF-03: 100 osób przyjmuje w tej samej chwili ofertę tego samego terminu, a żądania `przyjmij()` trafiają do prawdziwej bazy. Oczekiwany wynik: dokładnie 1 wizyta i 99 odpowiedzi „termin zajęty”. Jeśli wizyt jest więcej niż jedna, blokada w PostgreSQL (ADR-005) nie działa i wydanie jest zablokowane. Drugi test wysyła równocześnie dwie zwykłe rezerwacje na nakładające się godziny (17:00–18:00 i 17:30–18:30) i też oczekuje jednej wizyty.
 
 Kupon po zastępstwie, które zostało odwołane (RB-08), sprawdzamy osobnym testem integracyjnym: odwołanie wizyty zastępczej przez klienta przed początkiem terminu musi zakończyć się anulowaniem kuponu, a odwołanie jej przez salon nie.
 
