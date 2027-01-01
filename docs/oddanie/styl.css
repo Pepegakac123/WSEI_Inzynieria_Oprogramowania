@@ -50,3 +50,7 @@ h3{color:#00573a}.wf h3{color:#06261b}
 .diagram[class*=uc_] img{max-height:92mm}.diagram figcaption{text-align:center}
 .diagram.uc_0_mapa img{max-height:80mm}
 .diagram.cd_0_pakiety img{max-height:86mm}.diagram.cd_4_skrot img{max-height:208mm}.diagram.cd_5_skrot img{max-height:140mm}
+/* zbyt szeroki <pre> każe Chromium pomniejszyć cały dokument, stąd zawijanie */
+pre{margin:0 0 4mm;padding:3mm 4mm;background:#f3f7f5;border-left:1mm solid #00704a;border-radius:1mm;font-size:7.3pt;line-height:1.38;white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
+pre code{font-size:inherit;background:none;padding:0}
+.diagram.wzorzec_observer img{max-height:56mm}.diagram.piramida_testow img{max-height:62mm}

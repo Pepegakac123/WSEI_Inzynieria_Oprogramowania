@@ -1,26 +1,32 @@
 # Rozdział 6. Wzorce projektowe i strategia testowania
 
-> Stan na 01.01.2027. Rozdział dotyczy MVP: podstawy systemu i Szybkiej Zamiany. Wzorce wynikają z konkretnych funkcji z rozdziałów 2–4, a testy sprawdzają wymagania niefunkcjonalne z liczbami. Wymagania NF-09, NF-13 i NF-14 dotyczą wersji 2.
+> Stan na 01.01.2027. Rozdział dotyczy pierwszej wersji, czyli podstawy systemu i Szybkiej Zamiany. Pokazuje dwa wzorce, na których opiera się kolejka, i plan testów. Wymagania NF-09, NF-13 i NF-14 dotyczą wersji 2.
+
+<!-- repo -->
 
 ## Spis treści
 
 - [6.1. Wzorce projektowe](#61-wzorce-projektowe)
 - [6.2. Strategia testowania](#62-strategia-testowania)
 
+<!-- /repo -->
+
 ---
 
 ## 6.1. Wzorce projektowe
 
-Wybraliśmy dwa wzorce. Każdy rozwiązuje problem, który naprawdę wystąpił w naszym modelu.
+Oba wzorce wynikają z Szybkiej Zamiany.
 
 | Wzorzec | Funkcja systemu, z której wynika | Gdzie w modelu |
 |---|---|---|
-| **Observer** | po każdej zmianie wizyty kolejka musi się o tym dowiedzieć (WF-01 6a, WF-02, WF-04, WF-07) | `Wizyta`, `ObserwatorWizyty`, `ListaOczekujacych` ([ADR-006](adr/006-zdarzenia-wizyty.md)) |
+| **Observer** | po każdej zmianie wizyty kolejka musi się o tym dowiedzieć (WF-01 6a, WF-02, WF-04, WF-07) | `Wizyta`, `ObserwatorWizyty`, `ListaOczekujacych` |
 | **Strategy** | sposób wysyłki oferty zależy od czasu do wizyty (RB-06) | `StrategiaOferty`, `JednaOsobaPoKolei`, `WszyscyNaraz`, używane w `ZwolnionyTermin.zaproponujKolejnej()` |
 
 ### Observer: wizyta powiadamia kolejkę
 
-**Po co.** Gdy klient odwołuje wizytę (WF-02), termin ma trafić do kolejki. Gdy ktoś inny zwykłą rezerwacją zajmie termin oddany do puli (WF-01 6a), kolejka musi to policzyć do kuponu. `Wizyta` nie powinna znać kolejki, bo wtedy podstawa zależałaby od usprawnienia.
+**Po co.** Gdy Kamil odwołuje wizytę, trzeba zacząć szukać zastępcy. Gdy ktoś zajmie ten termin zwykłą rezerwacją, trzeba to policzyć do kuponu. `Wizyta` nie robi żadnej z tych rzeczy. Ogłasza tylko, że zmienił się jej stan, a `ListaOczekujacych` słucha i sama wie, co zrobić.
+
+![Ten sam system bez wzorca i z wzorcem Observer](diagramy/wzorzec_observer.png)
 
 ```
 interface ObserwatorWizyty:
@@ -44,11 +50,16 @@ class ListaOczekujacych implements ObserwatorWizyty:
                 termin.zarejestrujWizyte(wizyta)   // RB-08
 ```
 
-**Bez wzorca.** `Wizyta.odwolajPrzezKlienta()` wołałaby wprost `ListaOczekujacych`, a `Klient.zarezerwuj()` znałaby `ZwolnionyTermin`. Pakiet rezerwacji zależałby od pakietu Szybkiej Zamiany, a ten od niego, czyli powstałby cykl zależności. Każde nowe usprawnienie (prowizja, licznik nieobecności) wymagałoby zmiany w `Wizyta`. Z wzorcem to usprawnienie dodaje się jako kolejnego obserwatora, a pakiety 1–3 się nie zmieniają.
+**Bez wzorca.** `Wizyta` musiałaby znać listę oczekujących, prowizję i licznik nieobecności i wywoływać je po kolei. Gdybyśmy chcieli, żeby po odwołaniu fryzjer dostał SMS, trzeba by zmieniać i testować od nowa kod wizyty. Z wzorcem dopisujemy nową klasę, np. `PowiadomieniePracownika`, która słucha tych samych zdarzeń, a `Wizyta` zostaje bez zmian. Kosztem jest trudniejsze śledzenie, co po kolei się dzieje, bo nie widać tego w jednym miejscu.
 
 ### Strategy: sposób wysyłki oferty
 
-**Po co.** Oferta idzie do jednej osoby z 15 minutami na decyzję, gdy do wizyty zostało ponad 2 h, a do wszystkich naraz, gdy mniej (RB-06). Obie zasady mają ten sam cel (zapełnić termin), ale inny sposób działania. Różnią się też tym, co dzieje się po odmowie: w pierwszej pytamy następną osobę, w drugiej nic, bo wszyscy już mają ofertę (WF-04, 4b).
+**Po co.** Cel jest zawsze ten sam: zapełnić termin. Sposób zależy od tego, ile czasu zostało (RB-06).
+
+| Zwolniony termin: piątek 17:00 | Strategia | Co się dzieje | Gdy ktoś odmówi |
+|---|---|---|---|
+| odwołanie w czwartek o 19:00 | `JednaOsobaPoKolei` | oferta tylko dla Kasi, ważna 15 minut | dostaje ją Marek |
+| odwołanie w piątek o 15:30 | `WszyscyNaraz` | oferta dla wszystkich pasujących osób | nic, pozostali nadal mogą przyjąć |
 
 ```
 interface StrategiaOferty:
@@ -66,7 +77,8 @@ class WszyscyNaraz implements StrategiaOferty:
         wpisy = lista.wszyscyPasujacy(termin)
         jeśli wpisy puste: termin.wrocDoPuli(); zwróć
         dla każdego wpis w wpisy:                  // wygrywa pierwszy
-            powiadom(wpis.klient, nowaOferta(wpis, termin, wygasa = termin.poczatek, wylaczna = false))
+            oferta = nowaOferta(wpis, termin, wygasa = termin.poczatek, wylaczna = false)
+            powiadom(wpis.klient, oferta)
 
 ZwolnionyTermin.zaproponujKolejnej(teraz):
     strategia = (poczatek - teraz > 2 h) ? JednaOsobaPoKolei : WszyscyNaraz
@@ -77,7 +89,9 @@ OfertaTerminu.odrzuc(teraz):
     jeśli wylaczna: termin.zaproponujKolejnej(teraz)
 ```
 
-**Bez wzorca.** `zaproponujKolejnej()` zawierałaby jeden długi `if` z obiema ścieżkami i mieszała wybór zasady z jej wykonaniem. Nowa zasada (np. kolejność według lojalności) oznaczałaby zmianę metody, którą testują dwie grupy testów. Z wzorcem nowa zasada to nowa klasa, a test każdej zasady jest osobny.
+**Bez wzorca.** Obie zasady byłyby w jednej metodzie z długim `if`. Każda następna, np. „najpierw stali klienci”, wydłużałaby go i mogłaby zepsuć dwie poprzednie. Z wzorcem nowa zasada to nowa klasa z własnym testem. Kosztem jest dodatkowy interfejs, choć na razie mamy tylko dwie zasady.
+
+<!-- repo -->
 
 ### Dlaczego nie State
 
@@ -95,24 +109,17 @@ Oferta i kupon mają stany, więc rozważaliśmy też wzorzec State. Przejść j
 | Observer | pakiety 1–3 nie znają usprawnień, brak cyklu zależności | kolejność obserwatorów nie może mieć znaczenia (ADR-006); trudniej śledzić przepływ w debugerze |
 | Strategy | nowa zasada oferty bez ruszania starych | dodatkowy interfejs dla dwóch dziś istniejących zasad |
 
+<!-- /repo -->
+
 ---
 
 ## 6.2. Strategia testowania
 
 ### Piramida testów
 
-```
-            /\
-           /e2e\            ok. 10%   kilka scenariuszy, całość aplikacji
-          /------\
-         /integra-\         ok. 20%   moduł + prawdziwa baza i kolejka
-        /  cyjne   \
-       /------------\
-      /  jednostkowe \      ok. 70%   reguły biznesowe bez bazy i sieci
-     /----------------\
-```
+![Piramida testów SlotIn](diagramy/piramida_testow.png)
 
-Najwięcej testów jest na dole, bo reguły (RB-06, RB-08, RB-10, RB-12) są w klasach domenowych, a te testuje się szybko i tanio. Testy na górze są wolne i kruche, więc jest ich mało i sprawdzają tylko najważniejsze ścieżki.
+Najwięcej testów jest na dole, bo reguły (RB-06, RB-08, RB-10, RB-12) da się sprawdzić szybko i bez bazy. Testy e2e są wolne i łatwo się psują, więc sprawdzają tylko najważniejsze ścieżki.
 
 | Poziom | Udział | Zakres | Narzędzie | Kryterium akceptacji |
 |---|---|---|---|---|
@@ -161,9 +168,13 @@ test("oferta po czasie na decyzję zgłasza błąd i nie zajmuje terminu", () =>
 });
 ```
 
-Przykład integracyjny dla NF-03: 100 osób przyjmuje w tej samej chwili ofertę tego samego terminu, a żądania `przyjmij()` trafiają do prawdziwej bazy. Oczekiwany wynik: dokładnie 1 wizyta i 99 odpowiedzi „termin zajęty”. Jeśli wizyt jest więcej niż jedna, blokada w PostgreSQL (ADR-005) nie działa i wydanie jest zablokowane. Drugi test wysyła równocześnie dwie zwykłe rezerwacje na nakładające się godziny (17:00–18:00 i 17:30–18:30) i też oczekuje jednej wizyty.
+Przykład integracyjny dla NF-03: 100 osób przyjmuje w tej samej chwili ofertę tego samego terminu, a żądania `przyjmij()` trafiają do prawdziwej bazy. Oczekiwany wynik: dokładnie 1 wizyta i 99 odpowiedzi „termin zajęty”. Jeśli wizyt jest więcej niż jedna, blokada w bazie nie działa i wydanie jest wstrzymane. Drugi test wysyła równocześnie dwie zwykłe rezerwacje na nakładające się godziny (17:00–18:00 i 17:30–18:30) i też oczekuje jednej wizyty.
+
+<!-- repo -->
 
 Kupon po zastępstwie, które zostało odwołane (RB-08), sprawdzamy osobnym testem integracyjnym: odwołanie wizyty zastępczej przez klienta przed początkiem terminu musi zakończyć się anulowaniem kuponu, a odwołanie jej przez salon nie.
+
+<!-- /repo -->
 
 ### Pozostałe wymagania niefunkcjonalne z MVP
 
@@ -201,4 +212,4 @@ Nie każde wymaganie sprawdza test automatyczny przy budowaniu.
 | oferta wysłana po ponad 60 s dla więcej niż 1% przypadków | niespełnione NF-02 | sprawdzamy kolejkę i dostawcę SMS (R-04) |
 | test e2e niestabilny (raz przechodzi, raz nie) | kruchy test albo wyścig w kodzie | najpierw szukamy wyścigu, dopiero potem przepisujemy test |
 
-Zielony wynik wszystkich poziomów nie dowodzi, że system jest bez błędów, tylko że sprawdzone wymagania są spełnione. Dlatego do wydania dołączamy pilotaż w trzech salonach (rozdział 5, etap 8).
+Zielony wynik wszystkich poziomów nie dowodzi, że system jest bez błędów, tylko że sprawdzone wymagania są spełnione. Dlatego do wydania dołączamy pilotaż w trzech salonach (etap 8 w rozdziale 5).
