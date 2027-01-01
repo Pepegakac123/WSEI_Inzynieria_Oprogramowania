@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlotIn: warianty prezentacji</title>
+<style>
+@font-face{font-family:Gabarito;src:url(fonts/gabarito.ttf);font-weight:400 900}
+@font-face{font-family:Anybody;src:url(fonts/anybody.ttf);font-weight:100 900;font-stretch:50% 150%}
+@font-face{font-family:Bricolage;src:url(fonts/bricolage.ttf);font-weight:200 800;font-stretch:75% 100%}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:#e3e5e8;color:#1c2126;font-family:Bricolage,sans-serif;overflow:hidden;--panel:0px}
+body.notes{--panel:min(460px,36vw)}
+::selection{background:#1c2126;color:#fff}
+
+/* Podgląd */
+#view{position:fixed;inset:20px calc(var(--panel) + 20px) 96px 20px}
+#fit{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.slide.on{visibility:visible}
+.slide h1,.slide h2{text-wrap:balance;letter-spacing:-.025em}
+.abs{position:absolute}
+
+#dock{position:fixed;left:calc((100vw - var(--panel))/2);bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:7px;border-radius:16px;background:#1c2126;color:#fff;box-shadow:0 10px 28px rgb(20 26 32/.28);z-index:3;white-space:nowrap}
+#dock button,#panel nav button{font:600 16px/1 Bricolage,sans-serif;color:inherit;background:transparent;border:0;border-radius:10px;padding:13px 15px;cursor:pointer;transition:background .18s,color .18s,transform .18s}
+#dock button:hover{background:#39424b}
+#dock button:active,#panel nav button:active{transform:scale(.96)}
+#dock button[aria-pressed=true]{background:#fff;color:#1c2126}
+#dock button:focus-visible{outline:3px solid #8fc7ff;outline-offset:2px}
+#dock svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#dock i{width:1px;height:26px;background:#4d5761;margin:0 5px}
+#count{min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+
+#panel{position:fixed;top:0;right:0;bottom:0;width:var(--panel);background:#fff;display:none;flex-direction:column}
+.notes #panel{display:flex}
+#panel nav{display:flex;gap:6px;padding:16px 20px 10px}
+#panel nav button:hover{background:#eceef1}
+#panel nav button[aria-pressed=true]{background:#1c2126;color:#fff}
+#panel nav button:focus-visible{outline:3px solid #1668b8;outline-offset:2px}
+#text{overflow:auto;padding:10px 26px 60px;font-size:18px;line-height:1.55;scrollbar-width:thin;scrollbar-color:#aeb6be transparent}
+#text h1{font-size:28px;line-height:1.15;margin-bottom:14px}
+#text h2{font-size:21px;line-height:1.25;margin:34px 0 8px}
+#text section{scroll-margin-top:6px;border-radius:12px;margin:0 -12px;padding:1px 12px 12px;transition:background .2s}
+#text section.now{background:#e9f1fa}
+#text p,#text ul,#text ol,#text table{margin:0 0 12px}
+#text ul,#text ol{padding-left:22px}
+#text table{border-collapse:collapse;width:100%;font-size:16px}
+#text td,#text th{text-align:left;vertical-align:top;padding:7px 8px 7px 0;border-bottom:1px solid #d9dde1}
+@media(max-width:900px){
+  body.notes{--panel:0px}
+  .notes #view{bottom:58vh}
+  .notes #panel{width:100%;top:44vh;padding-bottom:76px}
+  #dock button{padding:12px 7px;font-size:13px}
+  #dock{gap:1px;padding:5px} #dock i{margin:0 2px} #count{min-width:28px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 1. Rozmowa */
+.a{background:#cdc3ff;color:#1d1446;font-family:Gabarito,sans-serif}
+.a h2{font-size:112px;line-height:1;font-weight:800}
+.b{position:absolute;border-radius:56px;padding:34px 50px 38px;font-size:52px;line-height:1.15;font-weight:600;background:#fff}
+.b small{display:block;font-size:34px;font-weight:500;margin-bottom:8px}
+.b{border-bottom-left-radius:10px!important}
+.b.r{border-radius:56px;border-bottom-left-radius:56px!important;border-bottom-right-radius:10px!important}
+.b.sys{background:#4620d4;color:#fff}
+.b.salon{background:#1d1446;color:#fff}
+.b.quiet{background:#e4deff}
+
+/* 2. Numerek */
+.n{background:#ffcb14;color:#2a0d14;font-family:Anybody,sans-serif}
+.n h2{font-size:100px;line-height:1.02;font-weight:850;font-stretch:88%}
+.t{position:absolute;background:#fff;padding:44px 50px;-webkit-mask:radial-gradient(circle 30px at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 30px at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 30px at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 30px at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat}
+.t::before{content:"";position:absolute;left:46px;right:46px;top:calc(var(--cut) - 3px);border-top:6px dotted currentColor;opacity:.55}
+.t.red{background:#cf0a3c;color:#fff}
+.t.pale{background:#ffe893}
+.t .who{font-size:46px;font-weight:700;line-height:1.1}
+.t .big{font-size:150px;font-weight:900;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.t .foot{position:absolute;left:50px;right:50px;top:calc(var(--cut) + 34px);font-size:42px;font-weight:650;line-height:1.15}
+
+/* 3. Grafik */
+.g{background:#fff;color:#06261b;font-family:Bricolage,sans-serif}
+.g h2{font-size:116px;line-height:.98;font-weight:800}
+.k{position:absolute;border-radius:14px;padding:26px 34px;font-size:44px;font-weight:650;line-height:1.15;background:#dfeae5}
+.k small{display:block;font-size:34px;font-weight:500}
+.k.go{background:#00704a;color:#fff}
+.k.gap{background:#fff;border:6px dashed #00704a}
+.h{position:absolute;font-size:38px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
+.ln{position:absolute;height:6px;background:#06261b}
+.ln::before{content:"";position:absolute;right:-4px;top:-13px;width:26px;height:32px;background:inherit;clip-path:polygon(0 0,100% 50%,0 100%)}
+.tick{position:absolute;width:6px;height:44px;background:#06261b}
+
+@media print{
+  html,body{height:auto;overflow:visible;background:none}
+  #dock,#panel{display:none!important}
+  #view,#fit{position:static;transform:none!important;width:auto;height:auto}
+  .slide{position:relative;visibility:visible;display:none;break-after:page}
+  .slide.v{display:block}
+  .slide.v.last{break-after:auto}
+}
+</style>
+</head>
+<body class="notes">
+<main id="view"><div id="fit">
+
+<section class="slide a" data-v="1">
+  <div class="b" style="left:130px;top:150px;padding:50px 100px 76px;border-radius:120px"><h1 style="font-size:330px;line-height:1;font-weight:900">SlotIn</h1></div>
+  <div class="b sys r" style="right:130px;top:650px;padding:48px 76px 56px;font-size:88px;font-weight:700;border-radius:84px">Żaden termin nie przepada.</div>
+  <p class="abs" style="left:130px;bottom:80px;font-size:36px;font-weight:500">Inżynieria Oprogramowania, WSEI, 16.01.2027</p>
+</section>
+<section class="slide a" data-v="1">
+  <h2 class="abs" style="left:130px;top:90px">Kamil traci 30 zł</h2>
+  <div class="b" style="left:130px;top:280px"><small>Kamil, czwartek 19:00</small>Jutro nie dam rady przyjść.</div>
+  <div class="b salon r" style="right:130px;top:420px"><small>Salon</small>Za późno. Zadatek przepada.</div>
+  <div class="b" style="left:130px;top:620px"><small>Marek, chwilę później</small>Biorę ten termin. Płacę 30 zł.</div>
+  <p class="abs" style="left:130px;right:130px;bottom:86px;font-size:72px;font-weight:800;line-height:1.1">Jeden termin, dwa zadatki dla salonu.</p>
+</section>
+<section class="slide a" data-v="1">
+  <h2 class="abs" style="left:130px;top:90px">Termin czeka na jedną osobę</h2>
+  <div class="b sys r" style="right:130px;top:270px"><small>SlotIn do Kasi, 19:00</small>Piątek 17:00 jest wolny. Bierzesz?</div>
+  <div class="b quiet" style="left:130px;top:400px"><small>Kasia</small>15 minut ciszy</div>
+  <div class="b sys r" style="right:130px;top:560px"><small>SlotIn do Marka, 19:15</small>Piątek 17:00 jest wolny. Bierzesz?</div>
+  <div class="b" style="left:130px;top:690px"><small>Marek</small>Biorę!</div>
+  <div class="b sys r" style="right:130px;top:850px"><small>SlotIn do Kamila</small>Masz kupon na 30 zł.</div>
+</section>
+
+<section class="slide n" data-v="2">
+  <div class="t red" style="--cut:600px;left:130px;top:110px;width:1130px;height:860px;padding:120px 90px">
+    <h1 style="font-size:300px;line-height:1;font-weight:900;font-stretch:80%">SlotIn</h1>
+    <p style="font-size:58px;font-weight:650;margin-top:30px">Następna osoba, proszę.</p>
+    <p class="foot" style="left:90px;font-size:62px;top:665px">Żaden termin nie przepada.</p>
+  </div>
+  <div class="t" style="--cut:250px;left:1330px;top:110px;width:460px;height:400px"><p class="who">piątek</p><p class="big" style="font-size:132px;font-stretch:72%">17:00</p><p class="foot">wolne</p></div>
+  <p class="abs" style="left:1330px;bottom:110px;font-size:36px;font-weight:600;line-height:1.3">Inżynieria<br>Oprogramowania<br>WSEI, 16.01.2027</p>
+</section>
+<section class="slide n" data-v="2">
+  <h2 class="abs" style="left:130px;top:90px">Kamil traci 30 zł</h2>
+  <div class="t" style="--cut:360px;left:130px;top:270px;width:780px;height:530px"><p class="who">Kamil, piątek 17:00</p><p class="big" style="margin-top:44px">30 zł</p><p class="foot">Odwołał za późno.<br>Zadatek przepadł.</p></div>
+  <div class="t red" style="--cut:360px;left:1010px;top:270px;width:780px;height:530px"><p class="who">Marek, piątek 17:00</p><p class="big" style="margin-top:44px">30 zł</p><p class="foot">Wziął ten sam termin.<br>Też zapłacił.</p></div>
+  <p class="abs" style="left:130px;right:130px;bottom:96px;font-size:68px;font-weight:800;font-stretch:88%;line-height:1.1">Jeden termin, dwa zadatki dla salonu.</p>
+</section>
+<section class="slide n" data-v="2">
+  <h2 class="abs" style="left:130px;top:90px">Termin czeka na jedną osobę</h2>
+  <div class="t pale" style="--cut:360px;left:130px;top:270px;width:500px;height:530px"><p class="who">Kasia</p><p class="big" style="margin-top:44px">1</p><p class="foot">15 minut ciszy,<br>oferta idzie dalej</p></div>
+  <div class="t red" style="--cut:360px;left:710px;top:270px;width:500px;height:530px"><p class="who">Marek</p><p class="big" style="margin-top:44px">2</p><p class="foot">Bierze termin<br>i wpłaca 30 zł</p></div>
+  <div class="t" style="--cut:360px;left:1290px;top:270px;width:500px;height:530px"><p class="who">Kupon Kamila</p><p class="big" style="margin-top:44px;font-stretch:80%">30 zł</p><p class="foot">na kolejną<br>wizytę w salonie</p></div>
+  <p class="abs" style="left:130px;right:130px;bottom:96px;font-size:68px;font-weight:800;font-stretch:88%;line-height:1.1">Pytamy po kolei, nie wszystkich naraz.</p>
+</section>
+
+<section class="slide g" data-v="3">
+  <h1 class="abs" style="left:120px;top:290px;font-size:310px;line-height:.9;font-weight:800">SlotIn</h1>
+  <p class="abs" style="left:132px;top:620px;font-size:68px;font-weight:600">Żaden termin nie przepada.</p>
+  <p class="abs" style="left:132px;bottom:80px;font-size:36px">Inżynieria Oprogramowania, WSEI, 16.01.2027</p>
+  <p class="h" style="left:1210px;top:84px">15:00</p><div class="k" style="left:1340px;top:80px;width:700px;height:200px"></div>
+  <p class="h" style="left:1210px;top:314px">16:00</p><div class="k" style="left:1340px;top:310px;width:700px;height:200px"></div>
+  <p class="h" style="left:1210px;top:544px">17:00</p><div class="k gap" style="left:1340px;top:540px;width:700px;height:200px"></div>
+  <div class="k go" style="left:1490px;top:552px;width:560px;height:176px;font-size:60px;display:flex;align-items:center">Wolne? Biorę.</div>
+  <p class="h" style="left:1210px;top:774px">18:00</p><div class="k" style="left:1340px;top:770px;width:700px;height:200px"></div>
+</section>
+<section class="slide g" data-v="3">
+  <h2 class="abs" style="left:120px;top:90px">Kamil traci 30 zł</h2>
+  <div class="k" style="left:120px;top:330px;width:500px;height:230px">Koniec darmowego odwołania</div>
+  <div class="k gap" style="left:690px;top:330px;width:500px;height:230px">Kamil odwołuje<small>traci 30 zł</small></div>
+  <div class="k go" style="left:1260px;top:330px;width:540px;height:230px">Marek bierze termin<small>wpłaca 30 zł</small></div>
+  <i class="tick" style="left:120px;top:600px"></i><i class="tick" style="left:690px;top:600px"></i><i class="tick" style="left:1260px;top:600px"></i>
+  <div class="ln" style="left:120px;top:619px;width:1680px"></div>
+  <p class="h" style="left:120px;top:665px">czwartek 17:00</p><p class="h" style="left:690px;top:665px">czwartek 19:00</p><p class="h" style="left:1260px;top:665px">chwilę później</p>
+  <p class="abs" style="left:120px;right:120px;bottom:100px;font-size:84px;font-weight:700;line-height:1.05;letter-spacing:-.02em">Jeden termin, dwa zadatki dla&nbsp;salonu.</p>
+</section>
+<section class="slide g" data-v="3">
+  <h2 class="abs" style="left:120px;top:90px">Termin czeka na jedną osobę</h2>
+  <div class="k gap" style="left:120px;top:330px;width:500px;height:230px">Kasia milczy<small>termin czeka 15 minut</small></div>
+  <div class="k go" style="left:690px;top:330px;width:500px;height:230px">Marek bierze<small>wpłaca swoje 30 zł</small></div>
+  <div class="k" style="left:1260px;top:330px;width:540px;height:230px">Kamil ma kupon<small>30 zł na kolejną wizytę</small></div>
+  <i class="tick" style="left:120px;top:600px"></i><i class="tick" style="left:690px;top:600px"></i><i class="tick" style="left:1260px;top:600px"></i>
+  <div class="ln" style="left:120px;top:619px;width:1680px"></div>
+  <p class="h" style="left:120px;top:665px">czwartek 19:00</p><p class="h" style="left:690px;top:665px">czwartek 19:15</p><p class="h" style="left:1260px;top:665px">piątek 17:00</p>
+  <p class="abs" style="left:120px;right:120px;bottom:100px;font-size:84px;font-weight:700;line-height:1.05;letter-spacing:-.02em">Pytamy po kolei, nie wszystkich naraz.</p>
+</section>
+</div></main>
+
+<aside id="panel" aria-label="Notatki">
+  <nav><button data-doc="scenariusz">Scenariusz</button><button data-doc="wprowadzenie">Wprowadzenie</button></nav>
+  <div id="text" tabindex="0"></div>
+</aside>
+
+<div id="dock" role="toolbar" aria-label="Podgląd wariantów">
+  <button data-variant="1">Rozmowa</button><button data-variant="2">Numerek</button><button data-variant="3">Grafik</button><i></i>
+  <button id="prev" aria-label="Poprzedni slajd"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><span id="count" aria-live="polite"></span><button id="next" aria-label="Następny slajd"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button><i></i>
+  <button id="notes">Notatki</button>
+</div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const N = 3;
+let [v, s] = (location.hash.match(/^#([1-3])-([1-3])$/) || [0, 1, 1]).slice(1).map(Number);
+let doc = 'scenariusz';
+if (innerWidth <= 900) document.body.classList.remove('notes');
+
+function fit() {
+  const r = $('#view').getBoundingClientRect(), k = Math.min(r.width / 1920, r.height / 1080);
+  $('#fit').style.transform = `scale(${k}) translate(-50%,-50%)`;
+}
+function mark() {
+  $$('#text section').forEach((e, i) => e.classList.toggle('now', doc === 'scenariusz' && i === s - 1));
+  const now = $('#text .now');
+  if (now) $('#text').scrollTop = now.offsetTop - $('#text').offsetTop - 8;
+}
+function show() {
+  $$('.slide').forEach((e, i) => {
+    const mine = +e.dataset.v === v;
+    e.classList.toggle('v', mine);
+    e.classList.toggle('on', mine && i % N === s - 1);
+    e.classList.toggle('last', i % N === N - 1);
+  });
+  $$('[data-variant]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.variant === v));
+  $('#notes').setAttribute('aria-pressed', document.body.classList.contains('notes'));
+  $('#count').textContent = `${s} / ${N}`;
+  history.replaceState(null, '', `#${v}-${s}`);
+  fit(); mark();
+}
+const step = d => { s = (s - 1 + d + N) % N + 1; show(); };
+const notes = () => { document.body.classList.toggle('notes'); show(); };
+
+// shortcut: obsługuje tylko składnię z tych dwóch plików .md, przy bogatszej użyć biblioteki
+function md(src) {
+  const inl = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  const out = src.trim().split(/\n\s*\n/).map(b => {
+    const l = b.split('\n'), list = (tag, re) => `<${tag}>${l.map(x => `<li>${inl(x.replace(re, ''))}</li>`).join('')}</${tag}>`;
+    if (b.startsWith('## ')) return `</section><section><h2>${inl(b.slice(3))}</h2>`;
+    if (b.startsWith('# ')) return `<h1>${inl(b.slice(2))}</h1>`;
+    if (b.startsWith('- ')) return list('ul', /^- /);
+    if (/^\d+\. /.test(b)) return list('ol', /^\d+\. /);
+    if (b.startsWith('|')) return `<table>${l.filter((_, i) => i !== 1).map((x, i) => `<tr>${x.split('|').slice(1, -1).map(c => i ? `<td>${inl(c.trim())}</td>` : `<th>${inl(c.trim())}</th>`).join('')}</tr>`).join('')}</table>`;
+    return `<p>${inl(l.join(' '))}</p>`;
+  }).join('');
+  return out.replace('</section>', '') + '</section>';
+}
+async function load(name) {
+  doc = name;
+  $$('[data-doc]').forEach(b => b.setAttribute('aria-pressed', b.dataset.doc === name));
+  try {
+    const r = await fetch(name + '.md', { cache: 'no-store' });
+    if (!r.ok) throw 0;
+    $('#text').innerHTML = md(await r.text());
+  } catch { $('#text').textContent = `Nie udało się wczytać ${name}.md. Otwórz stronę przez localhost, nie z pliku.`; }
+  $('#text').scrollTop = 0; mark();
+}
+
+$$('[data-variant]').forEach(b => b.onclick = () => { v = +b.dataset.variant; show(); });
+$$('[data-doc]').forEach(b => b.onclick = () => load(b.dataset.doc));
+$('#prev').onclick = () => step(-1);
+$('#next').onclick = () => step(1);
+$('#notes').onclick = notes;
+addEventListener('resize', fit);
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+  else if (/^[1-3]$/.test(e.key)) { v = +e.key; show(); }
+  else if (e.key === 'n') notes();
+});
+show(); load(doc);
+</script>
+</body>
+</html>
