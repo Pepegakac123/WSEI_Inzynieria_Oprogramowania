@@ -110,7 +110,7 @@ Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez ca�
 3. Wspólna decyzja, czy coś z rozdziału trafia do prezentacji. Domyślnie nie: zostaje 7 slajdów, na końcu tylko szlif.
 4. Ta część PDF-a do oddania: studencka praca z punktami po kolei, ładnie sformatowana i przyjemna do czytania.
 
-Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: kroki 1–4 zrobione 01.01.2027, wygląd PDF-a zaakceptowany, rozdział skrócony do 6 stron + tytułowa i po humanizerze. Rozdział 2: kroki 1–4 zrobione 01.01.2027 (bez zmian w slajdach), przebudowane po uwagach: najpierw szeroko funkcje z usprawnień, podstawa w tabeli, doszło NF-15 (dostępność). Rozdział 3: gotowy w PDF-ie (s. 18–25), zaakceptowany. Rozdział 4: w PDF-ie (mapa pakietów, `cd_4_skrot`, `cd_5_skrot`; pełne diagramy i szczegółowe opisy tylko w repo i folderze). Rozdział 4 zaakceptowany. Rozdział 5: trwa krok 1–2; Gantt do PDF-a to `docs/diagramy/gantt.py` (zamiast Mermaid).
+Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: kroki 1–4 zrobione 01.01.2027, wygląd PDF-a zaakceptowany, rozdział skrócony do 6 stron + tytułowa i po humanizerze. Rozdział 2: kroki 1–4 zrobione 01.01.2027 (bez zmian w slajdach), przebudowane po uwagach: najpierw szeroko funkcje z usprawnień, podstawa w tabeli, doszło NF-15 (dostępność). Rozdział 3: gotowy w PDF-ie (s. 18–25), zaakceptowany. Rozdział 4: w PDF-ie (mapa pakietów, `cd_4_skrot`, `cd_5_skrot`; pełne diagramy i szczegółowe opisy tylko w repo i folderze). Rozdział 4 zaakceptowany. Rozdział 5: w PDF-ie (s. 31–35), czeka na przejrzenie. Zdanie Kacpra „z AI pierwsza wersja w pół roku” jest osobnym wariantem w 5.4, podstawą zostaje COCOMO (55 tygodni). Otwarte: czy na slajd 7 dodać zdanie o czasie. Następny: rozdział 6 od kroku 1.
 
 **Wygląd diagramów (od 01.01.2027):** paleta z PDF-a w `styl.py`, zielone pole = usprawnienie, mały pełny romb = połączenie dróg, `phases` = pasek faz po lewej. Przerobiony wzór: `ad_2_szybka_zamiana`. Wygląd zaakceptowany, rozdział 3 przerobiony. **W PDF-ie tylko mapa i diagramy z usprawnieniami**, reszta w folderze `diagramy/rozdzial-N` w paczce `docs/oddanie/SlotIn-projekt.zip` (składa ją `zloz.py`, nie jest w gicie); tak samo robimy w rozdziale 4. `diagramy-A4.pdf` ma jeszcze stare kolory.
 
@@ -128,7 +128,7 @@ Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożen
 
 **Otwarte zadania:**
 0. ✅ Nazwa wybrana 01.01.2027: **SlotIn** (wcześniej „Zwolnione”), slogan bez zmian. Podmieniona w dokumentach i diagramach; stara została tylko w nieaktualnej prezentacji, którą zastępujemy.
-1. Wpisać parametry z punktu 5.4 do kalkulatora softwarecost.org/tools/COCOMO (oczekiwane: 47,7 PM, 12,6 mies. dla 10 000 SLOC).
+1. (zrobione 01.01.2027) Kalkulator COCOMO potwierdził wyniki z punktu 5.4 dla 6, 10 i 17 KSLOC.
 2. Sprawdzić na GitHubie, czy wykres Gantta (Mermaid, 5.6) się renderuje.
 3. Zapytać prowadzącego o szacowanie samego MVP i podział diagramów z rozdz. 3 i 4.
 4. Próba prezentacji ze stoperem (cel 4:30–5:00 min); osoba 1 uczy się swojego początku i końcówki.

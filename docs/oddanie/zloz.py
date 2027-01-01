@@ -12,7 +12,7 @@ from markdown_it import MarkdownIt
 TU = Path(__file__).resolve().parent
 # Kolejne rozdziały dopisujemy po przejściu ich z użytkownikiem.
 ROZDZIALY = ["01_analiza_i_usprawnienia.md", "02_wymagania.md", "03_przypadki_uzycia_i_aktywnosc.md",
-             "04_diagram_klas.md"]
+             "04_diagram_klas.md", "05_harmonogram_i_ryzyka.md"]
 
 ZRODLA = []
 
@@ -59,7 +59,7 @@ def rozdzial(plik):
     html = re.sub(r"(?<=[\s(>])([aiouwzAIOUWZ]) ", r"\1&nbsp;", html)  # bez spójników na końcu wiersza
     html = re.sub(r"(\d) (zł|min|h|m|mies)\b", r"\1&nbsp;\2", html)
     html = re.sub(r"<h3>WF-.*?(?=<h[23]>)", wymaganie, html, flags=re.S)
-    html = re.sub(r"\b((?:WF|RB|NF|UC)-\d\d)\b(?![^<]*>)", r'<span class="id">\1</span>', html)
+    html = re.sub(r"\b((?:WF|RB|NF|UC|R)-\d\d)\b(?![^<]*>)", r'<span class="id">\1</span>', html)
     # krótkich tabel nie dzielimy między strony
     html = re.sub(r"<table>.*?</table>", lambda m: m[0].replace("<table>", '<table class="krotka">') if m[0].count("<tr>") < 12 else m[0], html, flags=re.S)
     assert "<!-- " not in html and '.md"' not in html, f"{plik}: nierozwinięty znacznik albo link do .md"
@@ -81,6 +81,7 @@ subprocess.run(
 with zipfile.ZipFile(TU / "SlotIn-projekt.zip", "w", zipfile.ZIP_DEFLATED) as paczka:
     paczka.write(TU / "SlotIn-projekt.pdf", "SlotIn-projekt.pdf")
     for wzor, folder in [("uc_*.png", "rozdzial-3"), ("ad_*.png", "rozdzial-3"),
-                         ("cd_*.png", "rozdzial-4"), ("c4_*.png", "rozdzial-4")]:
+                         ("cd_*.png", "rozdzial-4"), ("c4_*.png", "rozdzial-4"),
+                         ("gantt.png", "rozdzial-5")]:
         for png in sorted((TU.parent / "diagramy").glob(wzor)):
             paczka.write(png, f"diagramy/{folder}/{png.name}")

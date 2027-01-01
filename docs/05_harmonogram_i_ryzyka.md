@@ -1,6 +1,8 @@
 # Rozdział 5. Harmonogram i ryzyka
 
-> Stan na 05.12.2026. Rozdział wycenia pierwszą wersję aplikacji SlotIn tak, jak software house wycenia ofertę dla klienta: ile pracy, ile czasu, ilu ludzi i co może pójść nie tak.
+> Stan na 01.01.2027. Rozdział wycenia pierwszą wersję aplikacji SlotIn: ile to pracy, ile czasu, ilu ludzi potrzeba i co może pójść nie tak.
+
+<!-- repo -->
 
 ## Spis treści
 
@@ -11,6 +13,8 @@
 - [5.5. Etapy projektu](#55-etapy-projektu)
 - [5.6. Harmonogram](#56-harmonogram)
 - [5.7. Ryzyka](#57-ryzyka)
+
+<!-- /repo -->
 
 ---
 
@@ -30,36 +34,25 @@ Rozdziały 1–4 opisują cały produkt. Pierwsza wersja ma udowodnić najważni
 | Potwierdzona obecność: kod QR, sprzeciw, licznik, ocena (UC-10, UC-11, UC-12, UC-24) | ma sens dopiero razem z prowizją, którą uszczelnia |
 | wariant Zaliczka za projekt | dotyczy jednej branży (tatuaż), a pilotaż robimy z fryzjerami i barberami |
 
+<!-- repo -->
+
 Z pakietu 5 do MVP wchodzi tylko `KonfiguracjaSystemu` (UC-30), bo trzyma godziny ciszy nocnej. Salon w pilotażu jest widoczny od razu po zatwierdzeniu, bez abonamentu. Pytanie 2 h przed wizytą (WF-24) i oznaczenie przygotowania (WF-31) należą do wersji 2, choć są częścią UC-08 i UC-18.
 
 Architektura to umożliwia: pakiety 5 i 6 podpinają się do wizyty jako obserwatorzy (ADR-006), więc wersja 2 nie zmienia podstawy.
+
+<!-- /repo -->
 
 ---
 
 ## 5.2. Metodyka pracy
 
-Pracujemy w Scrumie, w sprintach po 2 tygodnie. Każdy sprint kończy się działającym kawałkiem systemu pokazanym na sprint review. Zakres ustala właściciel produktu, a postęp mierzymy liczbą skończonych przypadków użycia.
-
-Dzielimy pracę pionowo, funkcja po funkcji: każdy etap dostarcza ekran, logikę i dane naraz, więc po każdym etapie coś działa i można to pokazać.
+Pracujemy w Scrumie, w sprintach po 2 tygodnie. Każdy etap daje od razu ekran, logikę i dane jednej funkcji, więc po każdym coś działa i można to pokazać salonom z pilotażu.
 
 ---
 
 ## 5.3. Rozmiar systemu
 
 Rozmiar liczymy w liniach kodu, który zespół napisze i będzie utrzymywał: aplikacja mobilna, panel web, API, worker i migracje bazy. Nie liczymy bibliotek, kodu wygenerowanego ani komentarzy. Każdy obszar szacujemy w trzech wariantach.
-
-**Przykład rozbicia: Szybka Zamiana (UC-06, 07, 08, 09, 14)**
-
-| Element | Optymistycznie | Realistycznie | Pesymistycznie |
-|---|---|---|---|
-| Ekrany: zapis na listę, oferta, „Będę”, skutki odwołania, kupon | 300 | 500 | 800 |
-| Logika: wybór osoby, czas na decyzję, cisza nocna, kupon | 500 | 900 | 1500 |
-| Dane: lista, wpisy, oferty, zwolnione terminy, kupony | 150 | 250 | 400 |
-| Integracje: zadania z terminem w workerze, powiadomienia | 200 | 350 | 600 |
-| Scenariusze alternatywne: wygaśnięcie, odrzucenie, dwie akceptacje naraz, pusta kolejka | 250 | 400 | 700 |
-| **Razem** | **1400** | **2400** | **4000** |
-
-**Cały MVP**
 
 | Obszar | Optymistycznie | Realistycznie | Pesymistycznie |
 |---|---|---|---|
@@ -76,7 +69,22 @@ Rozmiar liczymy w liniach kodu, który zespół napisze i będzie utrzymywał: a
 | Szkielet: API, migracje, wspólne typy | 200 | 300 | 500 |
 | **Razem [linie kodu]** | **6000** | **10 000** | **17 000** |
 
-Szybka Zamiana to prawie jedna czwarta systemu, bo ma najwięcej scenariuszy alternatywnych i działa w tle, bez udziału użytkownika.
+Szybka Zamiana to prawie jedna czwarta systemu. Ma najwięcej scenariuszy alternatywnych (wygaśnięcie, odrzucenie, dwie akceptacje naraz, pusta kolejka) i działa w tle, bez udziału użytkownika.
+
+<!-- repo -->
+
+**Przykład rozbicia: Szybka Zamiana (UC-06, 07, 08, 09, 14)**
+
+| Element | Optymistycznie | Realistycznie | Pesymistycznie |
+|---|---|---|---|
+| Ekrany: zapis na listę, oferta, „Będę”, skutki odwołania, kupon | 300 | 500 | 800 |
+| Logika: wybór osoby, czas na decyzję, cisza nocna, kupon | 500 | 900 | 1500 |
+| Dane: lista, wpisy, oferty, zwolnione terminy, kupony | 150 | 250 | 400 |
+| Integracje: zadania z terminem w workerze, powiadomienia | 200 | 350 | 600 |
+| Scenariusze alternatywne: wygaśnięcie, odrzucenie, dwie akceptacje naraz, pusta kolejka | 250 | 400 | 700 |
+| **Razem** | **1400** | **2400** | **4000** |
+
+<!-- /repo -->
 
 ---
 
@@ -97,7 +105,9 @@ Parametry, których nie ma w tabeli, mają wartość Nominal (1,00, bez wpływu 
 | APEX doświadczenie w domenie | Low | Zespół nie ma doświadczenia w systemach rezerwacji ani płatnościach online. |
 | TOOL narzędzia | High | Jeden język (TypeScript), CI/CD z testami automatycznymi i gotowe biblioteki: BullMQ i SDK bramki płatności. |
 
-Przyspieszenia przez AI nie wliczamy do parametrów, bo nikt jeszcze wiarygodnie go nie zmierzył. To założenie jest w rejestrze ryzyk (R-06).
+AI jest w praktyce czynnikiem narzędziowym (TOOL), ale COCOMO II powstało przed takimi narzędziami i nie ma dla nich wartości. Dlatego do wyniku jej nie wliczamy, a wpływ AI opisujemy osobno, pod wynikiem.
+
+<!-- repo -->
 
 ### W kalkulatorze
 
@@ -115,6 +125,8 @@ Kalkulator: [softwarecost.org/tools/COCOMO](https://softwarecost.org/tools/COCOM
 | Application Experience | Low |
 | Use of Software Tools | High |
 | wszystkie pozostałe pola | Nominal |
+
+<!-- /repo -->
 
 ### Obliczenie
 
@@ -134,9 +146,19 @@ Kalkulator: [softwarecost.org/tools/COCOMO](https://softwarecost.org/tools/COCOM
 | Czas trwania [miesiące] | 10,5 | **12,6** | 15,2 |
 | Zespół [osoby] = nakład / czas | 2,6 | **3,8** | 5,6 |
 
-Osobomiesiąc w COCOMO to 152 godziny pracy, a nie miesiąc kalendarzowy. Dlatego 4 osoby przez 55 tygodni dają 220 osobotygodni, czyli z zapasem pokrywają 181,3 osobotygodnia nakładu (średnie wykorzystanie ok. 3,3 osoby).
+Te same parametry wpisane do kalkulatora [softwarecost.org/tools/COCOMO](https://softwarecost.org/tools/COCOMO) dały identyczny nakład i czas we wszystkich trzech wariantach (sprawdzone 01.01.2027).
 
-Plan opieramy na wariancie realistycznym: 12,6 miesiąca i 4 osoby. Nasz obecny zespół to 2 osoby. Przy tym samym nakładzie praca trwałaby ok. 24 miesięcy, dlatego do wyceny przyjmujemy zespół z modelu. Termin można skrócić dodatkowymi osobami tylko w ograniczonym stopniu, bo nowa osoba najpierw zabiera czas zespołowi.
+Osobomiesiąc w COCOMO to 152 godziny pracy, czyli 3,8 tygodnia po 40 godzin. Stąd 47,7 osobomiesiąca to 181,3 osobotygodnia.
+
+Plan opieramy na wariancie realistycznym: 4 osoby i 55 tygodni (12,6 miesiąca). My jesteśmy we dwóch, więc ta sama praca zajęłaby nam ok. 24 miesięcy, dlatego do wyceny przyjmujemy zespół z modelu. Podwojenie zespołu nie skróciłoby projektu o połowę: nowe osoby trzeba wdrożyć, a część etapów i tak musi na siebie czekać.
+
+**Ograniczenie.** Wynik COCOMO obejmuje projektowanie i budowę. Rozpoczęcie projektu i wdrożenie kalkulator podaje osobno: 2,9 i 5,7 osobomiesiąca. Razem wychodzi 56,3 osobomiesiąca, czyli ok. 214 osobotygodni. Cztery osoby przez 55 tygodni dają 220, więc praca się mieści, ale rezerwa jest mała. Jeśli projekt zacznie się opóźniać, najpierw przesuwamy na później panel administratora, a nie testy.
+
+### Wariant z AI
+
+Uważamy, że z pomocą AI mały, doświadczony zespół mógłby oddać dopracowaną pierwszą wersję w ok. pół roku. To nasza ocena, a nie wynik modelu. Nawet najwyższa ocena narzędzi w COCOMO II (Very High, 0,78 zamiast 0,90) skraca projekt tylko z 12,6 do ok. 12 miesięcy.
+
+Cztery osoby przez pół roku to 104 osobotygodnie. AI musiałoby więc zmniejszyć nakład mniej więcej o połowę, a weryfikacja u operatora płatności i pilotaż w salonach szybsze nie będą. Sprawdzimy to po etapie 3: jeśli skończymy go w 5 tygodni zamiast 10, skracamy resztę planu. Do tego czasu trzymamy się 55 tygodni.
 
 ---
 
@@ -144,49 +166,26 @@ Plan opieramy na wariancie realistycznym: 12,6 miesiąca i 4 osoby. Nasz obecny 
 
 Kolejność: najpierw to, co trudno odwrócić (model danych), wcześnie to, czego nie znamy (integracje i prototyp kolejki), potem funkcje od bazy po ekran, na końcu testy i wdrożenie.
 
-| Etap | Miesiące | Tygodnie | Produkty etapu |
-|---|---|---|---|
-| 1. Analiza i projekt | 0 – 1,4 | 6 | makiety ekranów, model danych z rozdziału 4, **prototyp kolejki ofert**, wybór bramki płatności i dostawcy SMS |
-| 2. Fundament | 1,4 – 2,5 | 5 | repozytorium, CI/CD, baza, konta i role, szkielet API, aplikacji i workera |
-| 3. Salon, usługi i grafik | 2,5 – 4,8 | 10 | rejestracja i zatwierdzenie salonu, usługi, grafik, wolne terminy, wyszukiwarka |
-| 4. Płatności i powiadomienia | 2,5 – 4,4 | 8 | pobranie i zwrot zadatku przez bramkę, SMS i push, zadania z terminem w workerze |
-| 5. Rezerwacja i odwołania | 4,8 – 7,4 | 11 | rezerwacja z zadatkiem, blokada kolizji, odwołanie, przełożenie, odwołanie przez salon, lista wizyt |
-| 6. Panel administratora | 4,8 – 6,7 | 8 | zatwierdzanie salonów, uprawnienia, konfiguracja systemu |
-| **7. Szybka Zamiana** | **7,4 – 10,1** | **12** | **lista oczekujących, oferty po kolei z czasem na decyzję, cisza nocna, „Będę”, kupon za przejęty termin** |
-| 8. Testy i wdrożenie | 10,1 – 12,6 | 11 | testy obciążeniowe (NF-01, NF-02, NF-11), test współbieżności (NF-03), przegląd bezpieczeństwa i RODO (NF-08, NF-10), testy akceptacyjne, pilotaż w 3 salonach, wdrożenie |
+| Etap | Tygodnie | Produkty etapu |
+|---|---|---|
+| 1. Analiza i projekt | 6 | makiety ekranów, model danych z rozdziału 4, **prototyp kolejki ofert**, wybór bramki płatności i dostawcy SMS |
+| 2. Fundament | 5 | repozytorium, CI/CD, baza, konta i role, szkielet API, aplikacji i workera |
+| 3. Salon, usługi i grafik | 10 | rejestracja i zatwierdzenie salonu, usługi, grafik, wolne terminy, wyszukiwarka |
+| 4. Płatności i powiadomienia | 8 | pobranie i zwrot zadatku przez bramkę, SMS i push, zadania z terminem w workerze |
+| 5. Rezerwacja i odwołania | 11 | rezerwacja z zadatkiem, blokada kolizji, odwołanie, przełożenie, odwołanie przez salon, lista wizyt |
+| 6. Panel administratora | 8 | zatwierdzanie salonów, uprawnienia, konfiguracja systemu |
+| **7. Szybka Zamiana** | **12** | **lista oczekujących, oferty po kolei z czasem na decyzję, cisza nocna, „Będę”, kupon za przejęty termin** |
+| 8. Testy i wdrożenie | 11 | testy obciążeniowe (NF-01, NF-02, NF-11), test współbieżności (NF-03), przegląd bezpieczeństwa i RODO (NF-08, NF-10), testy akceptacyjne, pilotaż w 3 salonach, wdrożenie |
 
-Razem 55 tygodni, czyli 12,6 miesiąca, tyle samo, ile wyszło z COCOMO II. Etap 8 ma 11 tygodni, bo mieści testy obciążeniowe, współbieżności i bezpieczeństwa oraz pilotaż w 3 salonach. Etapy 4 i 6 biegną równolegle, więc suma etapów to 71 tygodni, a czas projektu wyznacza ścieżka krytyczna (55 tygodni).
+Etapy trwają łącznie 71 tygodni, ale 4 i 6 biegną równolegle z innymi, więc cały projekt mieści się w 55 tygodniach, tak jak wyszło z COCOMO II.
 
 ---
 
 ## 5.6. Harmonogram
 
-```mermaid
-gantt
-  title MVP SlotIn, 55 tygodni (12,6 miesiąca)
-  dateFormat YYYY-MM-DD
-  axisFormat %m.%Y
+![Wykres Gantta: pierwsza wersja SlotIn, 55 tygodni](diagramy/gantt.png)
 
-  section Projekt
-  1. Analiza i projekt          :crit, analiza, 2027-02-01, 6w
-  Projekt zatwierdzony          :milestone, m1, after analiza, 0d
-  2. Fundament                  :crit, fundament, after analiza, 5w
-
-  section Funkcje
-  3. Salon, usługi i grafik     :crit, salon, after fundament, 10w
-  4. Płatności i powiadomienia  :integracje, after fundament, 8w
-  5. Rezerwacja i odwołania     :crit, rezerwacja, after salon integracje, 11w
-  6. Panel administratora       :admin, after salon, 8w
-
-  section Usprawnienie
-  7. Szybka Zamiana             :crit, zamiana, after rezerwacja, 12w
-
-  section Wydanie
-  8. Testy i wdrożenie          :crit, testy, after zamiana admin, 11w
-  Wdrożenie MVP                 :milestone, m2, after testy, 0d
-```
-
-**Ścieżka krytyczna** (czerwone paski): etapy 1 → 2 → 3 → 5 → 7 → 8. Każde opóźnienie na niej przesuwa wdrożenie. Etap 4 ma 2 tygodnie zapasu, a etap 6 ma 15 tygodni. Szybka Zamiana leży na ścieżce krytycznej, bo zależy od rezerwacji i odwołań. Dlatego jej najtrudniejszą część, kolejkę ofert, sprawdzamy prototypem już w etapie 1.
+**Ścieżka krytyczna** (ciemnozielone paski): etapy 1 → 2 → 3 → 5 → 7 → 8. Każde opóźnienie na niej przesuwa wdrożenie. Etap 4 ma 2 tygodnie zapasu: jeśli spóźni się o tydzień, nic się nie stanie, a jeśli o trzy, wdrożenie przesunie się o tydzień. Etap 6 ma 15 tygodni zapasu. Szybka Zamiana leży na ścieżce krytycznej, bo zależy od rezerwacji i odwołań. Dlatego jej najtrudniejszą część, kolejkę ofert, sprawdzamy prototypem już w etapie 1.
 
 ---
 
@@ -194,20 +193,28 @@ gantt
 
 Poziom = prawdopodobieństwo × wpływ. Każde ryzyko zapisujemy jako przyczyna → zdarzenie → skutek.
 
+<!-- repo -->
+
 | Prawdopodobieństwo \ Wpływ | niski | średni | wysoki |
 |---|---|---|---|
 | **wysokie** | | | R-01 |
 | **średnie** | | R-03, R-04 | R-02, R-06, R-07 |
 | **niskie** | | | R-05 |
 
-| ID | Ryzyko: przyczyna → zdarzenie → skutek | Prawdop. | Wpływ | Poziom | Reakcja i sposób redukcji |
-|---|---|---|---|---|---|
-| **R-01** | **Usprawnienie:** kolejki z wyłącznością czasową nikt w zespole nie budował → błędy przy wygaszaniu ofert i dwóch akceptacjach naraz wychodzą dopiero w etapie 7 → wdrożenie się przesuwa, bo etap leży na ścieżce krytycznej | wysokie | wysoki | **wysoki** | redukcja: prototyp kolejki w etapie 1, test współbieżności (NF-03) w CI od pierwszego sprintu etapu 7 |
-| **R-02** | **Usprawnienie:** salon traci podwójny zarobek z późnego odwołania → salony wyłączają zadatki, nie chcą kuponów albo wpisują klientów poza systemem, żeby kuponu nie oddać → Szybka Zamiana nie działa i tracimy przewagę nad Booksy | średnie | wysoki | **wysoki** | redukcja: pilotaż w 3 salonach w etapie 8, mierzymy % terminów zapełnionych z kolejki i % klientów, którzy wrócili z kuponem, a w wersji 2 prowizja z limitem jako korzyść dla salonu |
-| R-03 | Operator bramki płatności weryfikuje firmę 3–4 tygodnie → zadatki nie działają, gdy zaczyna się etap 5 → rezerwacja z zadatkiem się opóźnia | średnie | średni | średni | redukcja: wniosek u operatora w 1. tygodniu projektu; przeniesienie: dane kart obsługuje operator (NF-08) |
-| R-04 | Dostawca SMS opóźnia wiadomości w godzinach szczytu → oferta dociera po czasie na decyzję (15 min) → termin przechodzi dalej, a klienci tracą zaufanie do kolejki | średnie | średni | średni | redukcja: push jako główny kanał, SMS jako zapasowy, test czasu dostarczenia w etapie 4 (NF-02) |
-| R-05 | Worker i kolejkę zna dokładnie tylko jedna osoba → jej choroba lub odejście wstrzymuje etap 7 → opóźnienie wdrożenia | niskie | wysoki | średni | redukcja: code review każdej zmiany przez drugą osobę, opis działania kolejki w repozytorium |
-| **R-06** | **AI:** kod pisany z pomocą AI trafia do repozytorium bez dokładnego przeglądu (kod generowany przez AI częściej zawiera luki bezpieczeństwa) → podatność w płatnościach lub danych klientów → wyciek danych i kara z RODO | średnie | wysoki | **wysoki** | redukcja: obowiązkowe code review, skaner bezpieczeństwa w CI, przegląd bezpieczeństwa w etapie 8; harmonogram nie zakłada przyspieszenia przez AI |
-| **R-07** | **Usprawnienie:** nowa aplikacja ma mało klientów → lista oczekujących jest pusta i nikt nie dostaje oferty → termin przepada jak dziś, a salon nie widzi korzyści | średnie | wysoki | **wysoki** | redukcja: pilotaż z fryzjerami i barberami z jednej okolicy, którzy zapraszają na listę swoich stałych klientów; mierzymy liczbę osób na liście na salon |
+<!-- /repo -->
+
+| ID | Ryzyko: przyczyna → zdarzenie → skutek | Poziom | Jak je zmniejszamy |
+|---|---|---|---|
+| **R-01** | **Usprawnienie:** kolejki z wyłącznością czasową nikt w zespole nie budował → błędy przy wygaszaniu ofert i dwóch akceptacjach naraz wychodzą dopiero w etapie 7 → wdrożenie się przesuwa, bo etap leży na ścieżce krytycznej | **wysoki** (prawdop. wysokie, wpływ wysoki) | prototyp kolejki w etapie 1, test współbieżności (NF-03) w CI od pierwszego sprintu etapu 7 |
+| **R-02** | **Usprawnienie:** salon traci podwójny zarobek z późnego odwołania → salony wyłączają zadatki, nie chcą kuponów albo wpisują klientów poza systemem, żeby kuponu nie oddać → Szybka Zamiana nie działa i tracimy przewagę nad Booksy | **wysoki** (prawdop. średnie, wpływ wysoki) | pilotaż w 3 salonach w etapie 8, mierzymy % terminów zapełnionych z kolejki i % klientów, którzy wrócili z kuponem, a w wersji 2 prowizja z limitem jako korzyść dla salonu |
+| **R-07** | **Usprawnienie:** nowa aplikacja ma mało klientów → lista oczekujących jest pusta i nikt nie dostaje oferty → termin przepada jak dziś, a salon nie widzi korzyści | **wysoki** (prawdop. średnie, wpływ wysoki) | pilotaż z fryzjerami i barberami z jednej okolicy, którzy zapraszają na listę swoich stałych klientów; mierzymy liczbę osób na liście na salon |
+| **R-06** | **AI:** kod pisany z pomocą AI trafia do repozytorium bez dokładnego przeglądu (kod generowany przez AI częściej zawiera luki bezpieczeństwa) → podatność w płatnościach lub danych klientów → wyciek danych i kara z RODO | **wysoki** (prawdop. średnie, wpływ wysoki) | obowiązkowe code review, skaner bezpieczeństwa w CI, przegląd bezpieczeństwa w etapie 8; podstawowy harmonogram nie zakłada przyspieszenia przez AI |
+| R-03 | Operator bramki płatności weryfikuje firmę 3–4 tygodnie → zadatki nie działają, gdy zaczyna się etap 5 → rezerwacja z zadatkiem się opóźnia | średni (prawdop. średnie, wpływ średni) | wniosek u operatora w 1. tygodniu projektu; przeniesienie: dane kart obsługuje operator (NF-08) |
+| R-04 | Dostawca SMS opóźnia wiadomości w godzinach szczytu → oferta dociera po czasie na decyzję (15 min) → termin przechodzi dalej, a klienci tracą zaufanie do kolejki | średni (prawdop. średnie, wpływ średni) | push jako główny kanał, SMS jako zapasowy, test czasu dostarczenia w etapie 4 (NF-02) |
+| R-05 | Worker i kolejkę zna dokładnie tylko jedna osoba → jej choroba lub odejście wstrzymuje etap 7 → opóźnienie wdrożenia | średni (prawdop. niskie, wpływ wysoki) | code review każdej zmiany przez drugą osobę, opis działania kolejki w repozytorium |
+
+<!-- repo -->
 
 Źródła ryzyk: usprawnienie z rozdziału 1 (R-01, R-02, R-07), systemy zewnętrzne z rozdziału 3 (R-03, R-04), wymagania niefunkcjonalne z rozdziału 2 (R-01, R-04, R-06) i parametry COCOMO: PREC, RESL i mały zespół (R-01, R-05).
+
+<!-- /repo -->
