@@ -1,6 +1,6 @@
 # Rozdział 6. Wzorce projektowe i strategia testowania
 
-> Stan na 01.01.2027. Rozdział dotyczy pierwszej wersji, czyli podstawy systemu i Szybkiej Zamiany. Pokazuje dwa wzorce, na których opiera się kolejka, i plan testów. Wymagania NF-09, NF-13 i NF-14 dotyczą wersji 2.
+> Stan na 01.01.2027. Rozdział dotyczy pierwszej wersji, czyli podstawy systemu i Szybkiej Zamiany. Wymagania NF-09, NF-13 i NF-14 dotyczą wersji 2.
 
 <!-- repo -->
 
@@ -212,4 +212,4 @@ Nie każde wymaganie sprawdza test automatyczny przy budowaniu.
 | oferta wysłana po ponad 60 s dla więcej niż 1% przypadków | niespełnione NF-02 | sprawdzamy kolejkę i dostawcę SMS (R-04) |
 | test e2e niestabilny (raz przechodzi, raz nie) | kruchy test albo wyścig w kodzie | najpierw szukamy wyścigu, dopiero potem przepisujemy test |
 
-Zielony wynik wszystkich poziomów nie dowodzi, że system jest bez błędów, tylko że sprawdzone wymagania są spełnione. Dlatego do wydania dołączamy pilotaż w trzech salonach (etap 8 w rozdziale 5).
+Zielone testy potwierdzają tylko to, co sprawdzają, a błędy mogą być gdzie indziej. Dlatego przed pełnym startem robimy pilotaż w trzech salonach (rozdział 5, etap 8).

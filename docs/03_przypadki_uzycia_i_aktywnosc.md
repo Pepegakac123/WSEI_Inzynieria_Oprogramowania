@@ -114,7 +114,7 @@ Przypadków jest 30, dlatego dzielimy je na mapę całości i sześć diagramów
 
 ![Mapa przypadków użycia](diagramy/uc_0_mapa.png)
 
-Mapa pokazuje cały system naraz: czterech aktorów-ludzi, dwa systemy zewnętrzne i sześć obszarów, z których każdy ma własny diagram. Klient korzysta z obszarów 1–3, a salon z obszarów 4–6. Administrator pracuje tylko w obszarze 6. Bramka płatności i Dostawca powiadomień obsługują obszary 1, 2, 4 i 6. Na mapie łączą się z ramką systemu, a dokładne połączenia widać na diagramach obszarów.
+Klient korzysta z obszarów 1–3, a salon z obszarów 4–6. Administrator pracuje tylko w obszarze 6. Bramka płatności i Dostawca powiadomień obsługują obszary 1, 2, 4 i 6. Na mapie łączą się z ramką systemu, a dokładne połączenia widać na diagramach obszarów.
 
 ### Diagram 1. Rezerwacja
 
@@ -126,7 +126,7 @@ Klient wyszukuje salon (UC-02) i rezerwuje wizytę (UC-03). Jeśli nie ma wolneg
 
 ![Diagram przypadków użycia: odwołanie i potwierdzanie](diagramy/uc_2_odwolanie.png)
 
-Przed końcem darmowego odwołania klient potwierdza, że przyjdzie (UC-08). Jeśli wybierze „Nie przyjdę”, system przechodzi do odwołania (UC-04). Odwołanie zwraca zadatek przez Bramkę płatności, jeśli klient zdążył w darmowym czasie. Przełożenie wizyty (UC-05) po czasie darmowego odwołania pobiera przez Bramkę nowy zadatek, a wizytę można przełożyć najwyżej 2 razy. Zarówno odwołanie, jak i przełożenie zwalniają termin, więc zawsze uruchamiają propozycję dla kolejki (UC-14). Ta z kolei wysyła ofertę przez UC-15.
+Przed końcem darmowego odwołania klient potwierdza, że przyjdzie (UC-08). Jeśli wybierze „Nie przyjdę”, system przechodzi do odwołania (UC-04). Odwołanie zwraca zadatek przez Bramkę płatności, jeśli klient zdążył w darmowym czasie. Przełożenie wizyty (UC-05) po czasie darmowego odwołania pobiera przez Bramkę nowy zadatek, a wizytę można przełożyć najwyżej 2 razy. Odwołanie i przełożenie zwalniają termin, więc zawsze uruchamiają propozycję dla kolejki (UC-14), a ta wysyła ofertę przez UC-15.
 
 <!-- repo -->
 
@@ -160,9 +160,9 @@ Właściciel włącza abonament, który pobiera Bramka płatności (UC-25). Jeś
 
 Pełne scenariusze z przebiegami alternatywnymi są w rozdziale 2.
 
-**UC-03 Zarezerwuj wizytę (WF-01).** Klient wybiera salon, usługę i pracownika. System pokazuje wolne terminy na 14 dni. Klient wybiera termin, widzi zasady odwołania i wpłaca zadatek, jeśli salon go wymaga. System tworzy wizytę i wysyła potwierdzenie. Gdy wolnych terminów brak, klient może zapisać się na listę oczekujących (UC-06). Przebieg pokazuje diagram aktywności 3.2a.
+**UC-03 Zarezerwuj wizytę (WF-01).** Klient wybiera salon, usługę i pracownika. System pokazuje wolne terminy na 14 dni. Klient wybiera termin, widzi zasady odwołania i wpłaca zadatek, jeśli salon go wymaga. System tworzy wizytę i wysyła potwierdzenie. Gdy wolnych terminów brak, klient może zapisać się na listę oczekujących (UC-06).
 
-**UC-04 Odwołaj wizytę (WF-02).** Klient wybiera wizytę i „Odwołaj”. System pokazuje, czy klient dostanie zwrot, czy kupon, jeśli ktoś przejmie termin. Po potwierdzeniu system zwalnia termin i proponuje go kolejce (UC-14). Przebieg pokazuje diagram aktywności 3.2b.
+**UC-04 Odwołaj wizytę (WF-02).** Klient wybiera wizytę i „Odwołaj”. System pokazuje, czy klient dostanie zwrot, czy kupon, jeśli ktoś przejmie termin. Po potwierdzeniu system zwalnia termin i proponuje go kolejce (UC-14).
 
 **UC-07 Przyjmij ofertę terminu (WF-05).** Osoba z listy dostaje ofertę z czasem na decyzję. Klika „Przyjmuję” i wpłaca zadatek. System tworzy wizytę, a odwołujący po czasie widzi kupon jako oczekujący; aktywuje się w chwili rozpoczęcia terminu w części, którą zajmują nowe wizyty (RB-08). Gdy oferta wygaśnie, idzie do następnej osoby.
 
@@ -188,11 +188,11 @@ Pełne scenariusze z przebiegami alternatywnymi są w rozdziale 2.
 
 ## 3.2. Diagram aktywności
 
-Pokazujemy dwa procesy. Zadanie zaleca rezerwację wizyty (3.2a). Nasze główne usprawnienie, Szybka Zamiana, działa jednak przy odwołaniu, dlatego dodajemy drugi diagram (3.2b). Kolumny to uczestnicy procesu, puste romby to decyzje z warunkami, a małe zielone romby łączą drogi.
+Zadanie zaleca proces rezerwacji (3.2a). Dodajemy do niego odwołanie wizyty (3.2b), bo tam działa Szybka Zamiana. Kolumny to uczestnicy procesu, puste romby to decyzje z warunkami, a małe zielone romby łączą drogi.
 
 ### Diagram 3.2a. Rezerwacja wizyty
 
-Klient wybiera salon, usługę i pracownika, a System pokazuje wolne terminy na 14 dni. Jeśli ich nie ma, klient może zapisać się na listę oczekujących i czekać na ofertę albo zakończyć bez wizyty. Gdy termin jest, klient go wybiera i widzi zasady odwołania oraz wymaganą płatność. Zanim system utworzy wizytę, sprawdza jeszcze raz, czy nikt nie zajął terminu w międzyczasie. Jeśli wizyta wymaga zadatku, System blokuje termin na 5 minut, a zadatek pobiera Bramka płatności. Dzięki temu dwie osoby nie zapłacą za ten sam termin (RB-34). Na końcu System tworzy wizytę, wysyła potwierdzenie i planuje prośbę „Będę” na 3 h przed końcem darmowego odwołania. Zniżkę z kuponu (UC-09) pomijamy na diagramie, żeby go nie zagęszczać.
+Diagram rozwija scenariusz UC-03. Gdy klient potwierdzi termin, System sprawdza jeszcze raz, czy nikt go w międzyczasie nie zajął. Na czas płatności blokuje termin na 5 minut, więc dwie osoby nie zapłacą za to samo (RB-34). Na końcu planuje prośbę „Będę” na 3 h przed końcem darmowego odwołania. Zniżki z kuponu (UC-09) nie ma na diagramie.
 
 <!-- repo -->
 
@@ -233,7 +233,7 @@ Na końcu rozliczamy odwołującego. Kto zdążył w darmowym czasie, ma już zw
 
 **Przebiegi bez powodzenia:** klient rezygnuje z odwołania, nikt nie zajmuje terminu przed jego rozpoczęciem, płatność osoby z listy się nie udaje.
 
-Czas na decyzję zależy od tego, ile zostało do wizyty: ponad 2 h to 15 minut. Gdy zostało mniej niż 2 h, oferta idzie do wszystkich naraz i wygrywa pierwsza osoba (WF-04, 3a). Ten wariant pomijamy na diagramie, żeby go nie zagęszczać.
+Czas na decyzję zależy od tego, ile zostało do wizyty: ponad 2 h to 15 minut. Gdy zostało mniej niż 2 h, oferta idzie do wszystkich naraz i wygrywa pierwsza osoba (WF-04, 3a). Tego wariantu nie ma na diagramie.
 
 Diagram jest na końcu rozdziału.
 

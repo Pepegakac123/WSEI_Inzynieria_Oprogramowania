@@ -33,7 +33,7 @@
 
 ### Jak czytać diagramy
 
-Model ma 41 klas i interfejsów oraz 13 typów wyliczeniowych, więc dzielimy go na sześć pakietów. Tutaj pokazujemy mapę pakietów i dwa diagramy z naszymi usprawnieniami: Szybką Zamianę i prowizję. Mają najważniejsze pola i metody, a pod nazwą klasy stoi przykładowy obiekt. Pełne diagramy wszystkich sześciu pakietów są w dołączonym folderze `diagramy/rozdzial-4`.
+Model ma 41 klas i interfejsów oraz 13 typów wyliczeniowych, więc dzielimy go na sześć pakietów. Tutaj są mapa pakietów oraz Szybka Zamiana i prowizja, obie z najważniejszymi polami i metodami. Pod nazwą klasy stoi przykładowy obiekt. Pełne diagramy wszystkich sześciu pakietów są w dołączonym folderze `diagramy/rozdzial-4`.
 
 | Linia | Znaczenie | Przykład |
 |---|---|---|
@@ -84,7 +84,7 @@ Klasy wyprowadziliśmy z tekstu wymagań, tak jak na zajęciach 4:
 
 Pakiety 1–3 to podstawa, którą miałby każdy serwis rezerwacji. Pakiety 4 i 6 w całości wynikają z usprawnień, a pakiet 5 łączy zwykły abonament z prowizją z dowodem.
 
-Strzałki biegną od usprawnień do podstawy, nigdy odwrotnie. Gdy Kamil odwołuje wizytę, `Wizyta` tylko ogłasza, że coś się zmieniło, a lista oczekujących sama na to reaguje. Dzięki temu Szybką Zamianę można rozwijać albo wyłączyć bez przerabiania rezerwacji. To wzorzec Observer, opisany w rozdziale 6.
+Strzałki biegną tylko od usprawnień do podstawy. Gdy Kamil odwołuje wizytę, `Wizyta` tylko ogłasza, że coś się zmieniło, a lista oczekujących sama na to reaguje. Dzięki temu Szybką Zamianę można rozwijać albo wyłączyć bez przerabiania rezerwacji. To wzorzec Observer, opisany w rozdziale 6.
 
 ### Szybka Zamiana
 

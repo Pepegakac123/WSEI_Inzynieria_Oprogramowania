@@ -54,3 +54,5 @@ h3{color:#00573a}.wf h3{color:#06261b}
 pre{margin:0 0 4mm;padding:3mm 4mm;background:#f3f7f5;border-left:1mm solid #00704a;border-radius:1mm;font-size:7.3pt;line-height:1.38;white-space:pre-wrap;overflow-wrap:anywhere;break-inside:avoid}
 pre code{font-size:inherit;background:none;padding:0}
 .diagram.wzorzec_observer img{max-height:56mm}.diagram.piramida_testow img{max-height:62mm}
+.spis ol{list-style:none;margin:0;padding:0}.spis li{margin:0}.spis a{display:flex;align-items:baseline;gap:2mm;color:#06261b;text-decoration:none;padding:.75mm 0}
+.spis .h1{margin-top:2.6mm;font-family:Bricolage,sans-serif;font-weight:700}.spis .h2 a{padding-left:6mm}.spis i{flex:1;border-bottom:.3mm dotted #8fb3a3}.spis b{font-weight:inherit}

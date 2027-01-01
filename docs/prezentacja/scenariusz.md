@@ -34,7 +34,7 @@ Tu są wszystkie główne sytuacje. Jeśli Kamil odwoła na czas, dostaje pieni�
 
 Jeśli odwoła za późno, wszystko zależy od tego, czy ktoś wejdzie na jego miejsce. Cały termin zajęty, to kupon na całe trzydzieści złotych. Zajęta połowa, to piętnaście. Nikt się nie zgłosił, to zadatek zostaje w salonie. Tak samo, gdy Kamil po prostu nie przyjdzie.
 
-Dlatego zawsze opłaca się dać znać. Salon też na tym zyskuje: ma większą szansę zapełnić godzinę, a klient wraca z kuponem.
+Więc zawsze opłaca się dać znać. Salon ma wtedy większą szansę zapełnić godzinę, a klient wraca z kuponem.
 
 ## Slajd 5. Niższa prowizja i dowód obecności
 
@@ -50,7 +50,7 @@ Drugie to obecność. Klient skanuje w salonie kod QR i nikt nie wpisze mu potem
 
 **Osoba 2, 0:40**
 
-Technicznie najtrudniejsze jest to, żeby nie sprzedać terminu dwa razy. Kiedy do wizyty zostały mniej niż dwie godziny, nie ma już czasu na kolejkę i ofertę dostają wszyscy. Wtedy dwie osoby mogą kliknąć w tej samej chwili.
+Technicznie najtrudniej jest nie sprzedać terminu dwa razy. Kiedy do wizyty zostały mniej niż dwie godziny, nie ma już czasu na kolejkę i ofertę dostają wszyscy. Wtedy dwie osoby mogą kliknąć w tej samej chwili.
 
 Baza danych przepuszcza tylko pierwszą i blokuje dla niej termin na pięć minut, żeby zdążyła zapłacić. Druga od razu widzi, że jest zajęte. W planie testów mamy sto takich prób naraz i zawsze ma z nich wyjść jedna wizyta.
 
@@ -66,4 +66,4 @@ Pierwszą wersję cztery osoby zrobiłyby w około rok, a z pomocą AI liczymy n
 
 **Osoba 1, 0:10**
 
-I to jest cały pomysł: odwołany termin idzie do kogoś, kto na niego czeka, a Kamil nie jest stratny. Dzięki.
+Czyli odwołany termin idzie do kogoś, kto na niego czeka, a Kamil nie jest stratny. Dzięki.

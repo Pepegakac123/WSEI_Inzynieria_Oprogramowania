@@ -20,7 +20,7 @@
 
 ## 5.1. Zakres pierwszej wersji (MVP)
 
-Rozdziały 1–4 opisują cały produkt. Pierwsza wersja ma udowodnić najważniejszą rzecz: że zwolniony termin da się zapełnić z kolejki, a klient może odzyskać zadatek jako kupon. Dlatego MVP to podstawa systemu i Szybka Zamiana.
+Rozdziały 1–4 opisują cały produkt. Pierwsza wersja (MVP) ma pokazać, że zwolniony termin da się zapełnić z kolejki, a klient może odzyskać zadatek jako kupon. Wchodzą do niej podstawa systemu i Szybka Zamiana.
 
 | W MVP | Przypadki użycia | Pakiety klas |
 |---|---|---|
@@ -105,7 +105,7 @@ Parametry, których nie ma w tabeli, mają wartość Nominal (1,00, bez wpływu 
 | APEX doświadczenie w domenie | Low | Zespół nie ma doświadczenia w systemach rezerwacji ani płatnościach online. |
 | TOOL narzędzia | High | Jeden język (TypeScript), CI/CD z testami automatycznymi i gotowe biblioteki: BullMQ i SDK bramki płatności. |
 
-AI jest w praktyce czynnikiem narzędziowym (TOOL), ale COCOMO II powstało przed takimi narzędziami i nie ma dla nich wartości. Dlatego do wyniku jej nie wliczamy, a wpływ AI opisujemy osobno, pod wynikiem.
+AI pasowałoby do parametru TOOL, ale COCOMO II powstało wcześniej i nie ma dla niego wartości. Nie wliczamy go więc do wyniku, a jego wpływ opisujemy osobno w „Wariancie z AI”.
 
 <!-- repo -->
 
@@ -164,7 +164,7 @@ Cztery osoby przez pół roku to 104 osobotygodnie. AI musiałoby więc zmniejsz
 
 ## 5.5. Etapy projektu
 
-Kolejność: najpierw to, co trudno odwrócić (model danych), wcześnie to, czego nie znamy (integracje i prototyp kolejki), potem funkcje od bazy po ekran, na końcu testy i wdrożenie.
+Zaczynamy od modelu danych, bo trudno go później zmienić, oraz od prototypu kolejki i integracji, których jeszcze nie znamy. Potem budujemy kolejne funkcje, a na końcu testujemy i wdrażamy.
 
 | Etap | Tygodnie | Produkty etapu |
 |---|---|---|

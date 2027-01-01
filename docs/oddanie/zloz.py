@@ -68,15 +68,50 @@ def rozdzial(plik):
 
 
 html = TU / "projekt.html"
-html.write_text(
-    '<!doctype html><html lang="pl"><meta charset="utf-8"><title>SlotIn: projekt</title>'
-    '<link rel="stylesheet" href="styl.css">' + TYTUL + "".join(map(rozdzial, ROZDZIALY))
-    + f'<section class="rozdzial zrodla"><h1>Źródła</h1>{"".join(ZRODLA)}</section></html>'
-)
-subprocess.run(
-    ["chromium", "--headless", "--no-pdf-header-footer", f"--print-to-pdf={TU / 'SlotIn-projekt.pdf'}", html.as_uri()],
-    check=True, capture_output=True,
-)
+pdf = TU / "SlotIn-projekt.pdf"
+tresc = "".join(map(rozdzial, ROZDZIALY)) + f'<section class="rozdzial zrodla"><h1>Źródła</h1>{"".join(ZRODLA)}</section>'
+NAGLOWKI = []
+
+
+def kotwica(m):
+    NAGLOWKI.append((m[1], m[2]))
+    return f'<{m[1]} id="n{len(NAGLOWKI)}">{m[2]}</{m[1]}>'
+
+
+tresc = re.sub(r"<(h[12])>(.*?)</h[12]>", kotwica, tresc)
+
+
+def spis(strony):
+    poz = "".join(f'<li class="{t}"><a href="#n{i}"><span>{n}</span><i></i><b>{s}</b></a></li>'
+                  for i, ((t, n), s) in enumerate(zip(NAGLOWKI, strony), 1))
+    return f'<section class="rozdzial spis"><h1>Spis treści</h1><ol>{poz}</ol></section>'
+
+
+def drukuj(strony):
+    html.write_text('<!doctype html><html lang="pl"><meta charset="utf-8"><title>SlotIn: projekt</title>'
+                    '<link rel="stylesheet" href="styl.css">' + TYTUL + spis(strony) + tresc + "</html>")
+    subprocess.run(["chromium", "--headless", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", html.as_uri()],
+                   check=True, capture_output=True)
+
+
+def numery_stron():
+    """Szuka nagłówków po kolei w tekście PDF-a, zaczynając za spisem treści."""
+    norm = lambda t: re.sub(r"\s|&nbsp;|<[^>]+>", "", t)
+    strony = [norm(t) for t in subprocess.run(["pdftotext", str(pdf), "-"], check=True, capture_output=True,
+                                              text=True).stdout.split("\f")]
+    wynik, nr, od = [], 2, 0
+    for _, n in NAGLOWKI:
+        while (gdzie := strony[nr].find(norm(n), od)) < 0:
+            nr, od = nr + 1, 0
+        od = gdzie + len(norm(n))
+        wynik.append(nr + 1)
+    return wynik
+
+
+drukuj(["00"] * len(NAGLOWKI))
+numery = numery_stron()
+drukuj(numery)
+assert numery_stron() == numery, "spis treści przesunął strony"
 
 # Paczka do wysłania: dokument i komplet diagramów, także tych, których nie ma w PDF-ie.
 with zipfile.ZipFile(TU / "SlotIn-projekt.zip", "w", zipfile.ZIP_DEFLATED) as paczka:
