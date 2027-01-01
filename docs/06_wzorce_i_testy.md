@@ -176,6 +176,7 @@ Nie każde wymaganie sprawdza test automatyczny przy budowaniu.
 | NF-07 najwyżej 4 kroki rezerwacji | test użyteczności na 5 osobach przed pilotażem |
 | NF-08 brak numerów kart i kodów BLIK | przegląd bazy i logów przed wydaniem |
 | NF-10 usunięcie danych do 30 dni | test integracyjny anonimizacji, raport miesięczny |
+| NF-15 dostępność WCAG 2.2 AA | test automatyczny i ręczne przejście z czytnikiem ekranu przed wydaniem |
 
 ### Narzędzia
 

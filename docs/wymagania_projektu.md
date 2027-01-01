@@ -38,7 +38,7 @@ Slajd można czytać jako 2 luki łącznie albo po 2 na każdą stronę. Rozdzia
 | wymagania obejmujące usprawnienia | punkt 2.3 | spełnione |
 | ID, aktor i opis przy każdym wymaganiu | punkt 2.1 | spełnione |
 | wszyscy aktorzy z tabeli | punkt „Aktorzy”, w tym Administrator: WF-16, WF-20, WF-23 | spełnione |
-| obszary wymagań niefunkcjonalnych z liczbami | punkt 2.2: NF-01 do NF-14 | spełnione |
+| obszary wymagań niefunkcjonalnych z liczbami | punkt 2.2: NF-01 do NF-15 | spełnione |
 
 ## Zgodność rozdziału 3
 

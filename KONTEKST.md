@@ -28,7 +28,7 @@ Szczegóły płatności (bramka zewnętrzna: tylko „pobierz/zwróć”), faktu
 | Aktorzy | 6: Klient, Pracownik, Właściciel, Administrator, Bramka płatności, Dostawca powiadomień | rozdz. 2 i 3 |
 | Wymagania funkcjonalne | WF-01 … WF-31 | rozdz. 2.1 |
 | Reguły biznesowe | RB-01 … RB-35 | rozdz. 2.1 |
-| Wymagania niefunkcjonalne | NF-01 … NF-14 | rozdz. 2.2 |
+| Wymagania niefunkcjonalne | NF-01 … NF-15 | rozdz. 2.2 |
 | Przypadki użycia | UC-01 … UC-30, 6 diagramów + mapa | rozdz. 3 |
 | Diagramy aktywności | 3.2a rezerwacja, 3.2b odwołanie + Szybka Zamiana | rozdz. 3 |
 | Klasy | 41 klas i interfejsów, 13 enumów, 6 pakietów | rozdz. 4 |
@@ -110,7 +110,11 @@ Rozdziały 1–6 i szkic prezentacji są skończone. Zostaje przejść przez ca�
 3. Wspólna decyzja, czy coś z rozdziału trafia do prezentacji. Domyślnie nie: zostaje 7 slajdów, na końcu tylko szlif.
 4. Ta część PDF-a do oddania: studencka praca z punktami po kolei, ładnie sformatowana i przyjemna do czytania.
 
-Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: kroki 1–4 zrobione 01.01.2027, wygląd PDF-a zaakceptowany, rozdział skrócony do 6 stron + tytułowa i po humanizerze. Rozdział 2: kroki 1–4 zrobione 01.01.2027 (bez zmian w slajdach), czeka na akceptację PDF-a. Następny: rozdział 3 od kroku 1.
+Może później: interaktywna wersja HTML dla prowadzącego, decyzja po złożeniu PDF-a. Rozdział 1: kroki 1–4 zrobione 01.01.2027, wygląd PDF-a zaakceptowany, rozdział skrócony do 6 stron + tytułowa i po humanizerze. Rozdział 2: kroki 1–4 zrobione 01.01.2027 (bez zmian w slajdach), przebudowane po uwagach: najpierw szeroko funkcje z usprawnień, podstawa w tabeli, doszło NF-15 (dostępność). Następny: rozdział 3 od kroku 1.
+
+**Zasada objętości PDF-a (prośba użytkownika, 01.01.2027):** to, co wynika z naszych usprawnień, opisujemy szeroko i na początku, resztę krótko, tyle, żeby spełnić wymagania zadania. Dotyczy też diagramów w rozdziałach 3 i 4. Źródła ze wszystkich rozdziałów są wspólne, na końcu dokumentu.
+
+**Pomysł na później:** wersja interaktywna HTML z wymaganiami w zwijanych kartach, zakładkami i filtrem „tylko nowości”.
 
 **Ustalenia z rozdziału 1:** za klienta z Instagrama nadal nie ma prowizji (system opłaca abonament). Nie dokładamy slajdu, doszło jedno zdanie w scenariuszu przy slajdzie 3.
 

@@ -12,6 +12,8 @@ TU = Path(__file__).resolve().parent
 # Kolejne rozdziały dopisujemy po przejściu ich z użytkownikiem.
 ROZDZIALY = ["01_analiza_i_usprawnienia.md", "02_wymagania.md"]
 
+ZRODLA = []
+
 TYTUL = """<section class="tytul">
 <div class="slot" style="top:30mm"></div><div class="slot" style="top:73mm"></div>
 <div class="slot gap" style="top:116mm"></div><div class="slot go" style="top:119mm">Wolne? Biorę.</div>
@@ -46,7 +48,9 @@ def rozdzial(plik):
     html = MarkdownIt("commonmark").enable("table").render(md)
     html = re.sub(r"<!-- rysunek: (\w+) -->", lambda m: (TU / f"{m[1]}.html").read_text(), html)
     html = html.replace("<blockquote>", '<blockquote class="wstep">', 1)
-    html = re.sub(r"(<h2>Źródła</h2>.*)", r'<div class="zrodla">\1</div>', html, flags=re.S)
+    # źródła wszystkich rozdziałów trafiają na wspólny koniec dokumentu
+    html, _, zrodla = html.partition("<h2>Źródła</h2>")
+    ZRODLA.append(zrodla)
     html = re.sub(r"(?<=[\s(>])([aiouwzAIOUWZ]) ", r"\1&nbsp;", html)  # bez spójników na końcu wiersza
     html = re.sub(r"(\d) (zł|min|h|m|mies)\b", r"\1&nbsp;\2", html)
     html = re.sub(r"<h3>WF-.*?(?=<h[23]>)", wymaganie, html, flags=re.S)
@@ -60,7 +64,8 @@ def rozdzial(plik):
 html = TU / "projekt.html"
 html.write_text(
     '<!doctype html><html lang="pl"><meta charset="utf-8"><title>SlotIn: projekt</title>'
-    '<link rel="stylesheet" href="styl.css">' + TYTUL + "".join(map(rozdzial, ROZDZIALY)) + "</html>"
+    '<link rel="stylesheet" href="styl.css">' + TYTUL + "".join(map(rozdzial, ROZDZIALY))
+    + f'<section class="rozdzial zrodla"><h1>Źródła</h1>{"".join(ZRODLA)}</section></html>'
 )
 subprocess.run(
     ["chromium", "--headless", "--no-pdf-header-footer", f"--print-to-pdf={TU / 'SlotIn-projekt.pdf'}", html.as_uri()],

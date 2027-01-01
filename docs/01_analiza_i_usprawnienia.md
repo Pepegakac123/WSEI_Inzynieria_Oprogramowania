@@ -1,6 +1,6 @@
 # Rozdział 1. Analiza Booksy i usprawnienia
 
-> Stan na 01.01.2027. Linki do źródeł są na końcu rozdziału. <!-- repo -->Krótka wersja: [Krótko o projekcie](00_krotko_o_projekcie.md).<!-- /repo -->
+> Stan na 01.01.2027. Linki do źródeł są na końcu. <!-- repo -->Krótka wersja: [Krótko o projekcie](00_krotko_o_projekcie.md).<!-- /repo -->
 
 ## 1.1. Czym jest Booksy
 
