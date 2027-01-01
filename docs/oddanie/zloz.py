@@ -11,7 +11,8 @@ from markdown_it import MarkdownIt
 
 TU = Path(__file__).resolve().parent
 # Kolejne rozdziały dopisujemy po przejściu ich z użytkownikiem.
-ROZDZIALY = ["01_analiza_i_usprawnienia.md", "02_wymagania.md", "03_przypadki_uzycia_i_aktywnosc.md"]
+ROZDZIALY = ["01_analiza_i_usprawnienia.md", "02_wymagania.md", "03_przypadki_uzycia_i_aktywnosc.md",
+             "04_diagram_klas.md"]
 
 ZRODLA = []
 
@@ -79,6 +80,7 @@ subprocess.run(
 # Paczka do wysłania: dokument i komplet diagramów, także tych, których nie ma w PDF-ie.
 with zipfile.ZipFile(TU / "SlotIn-projekt.zip", "w", zipfile.ZIP_DEFLATED) as paczka:
     paczka.write(TU / "SlotIn-projekt.pdf", "SlotIn-projekt.pdf")
-    for wzor, folder in [("uc_*.png", "rozdzial-3"), ("ad_*.png", "rozdzial-3")]:
+    for wzor, folder in [("uc_*.png", "rozdzial-3"), ("ad_*.png", "rozdzial-3"),
+                         ("cd_*.png", "rozdzial-4"), ("c4_*.png", "rozdzial-4")]:
         for png in sorted((TU.parent / "diagramy").glob(wzor)):
             paczka.write(png, f"diagramy/{folder}/{png.name}")

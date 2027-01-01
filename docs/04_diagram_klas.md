@@ -1,6 +1,8 @@
 # Rozdział 4. Diagram klas
 
-> Stan na 04.12.2026. Rozdział opisuje strukturę aplikacji SlotIn: jakie dane system przechowuje, jak są ze sobą powiązane i która klasa wykonuje które działanie. Klasy wynikają z wymagań WF-01 do WF-31 (rozdział 2), a metody z przypadków użycia UC-01 do UC-30 (rozdział 3).
+> Stan na 01.01.2027. Rozdział opisuje strukturę aplikacji SlotIn: jakie dane system przechowuje, jak są ze sobą powiązane i która klasa wykonuje które działanie. Klasy wynikają z wymagań WF-01 do WF-31 (rozdział 2), a metody z przypadków użycia UC-01 do UC-30 (rozdział 3).
+
+<!-- repo -->
 
 ## Spis treści
 
@@ -25,13 +27,26 @@
 - [4.5. Jak sprawdziliśmy model](#45-jak-sprawdziliśmy-model)
 - [Jak usprawnienia widać w tym rozdziale](#jak-usprawnienia-widać-w-tym-rozdziale)
 
----
+<!-- /repo -->
 
 ## 4.1. Diagram klas
 
 ### Jak czytać diagramy
 
-Model ma 41 klas i interfejsów oraz 13 typów wyliczeniowych, więc dzielimy go na sześć diagramów tematycznych i przegląd pakietów, tak jak przypadki użycia w rozdziale 3. Każda klasa ma pełny opis tylko na jednym diagramie. Na pozostałych pojawia się jako puste pudełko z przerywaną ramką i dopiskiem, gdzie jest opisana.
+Model ma 41 klas i interfejsów oraz 13 typów wyliczeniowych, więc dzielimy go na sześć pakietów. Tutaj pokazujemy mapę pakietów i dwa diagramy z naszymi usprawnieniami: Szybką Zamianę i prowizję. Mają najważniejsze pola i metody, a pod nazwą klasy stoi przykładowy obiekt. Pełne diagramy wszystkich sześciu pakietów są w dołączonym folderze `diagramy/rozdzial-4`.
+
+| Linia | Znaczenie | Przykład |
+|---|---|---|
+| ciągła (asocjacja) | obiekty są ze sobą powiązane; grot oznacza, że tylko jedna strona zna drugą | klient i jego wizyty |
+| pusty trójkąt (dziedziczenie) | klasa jest rodzajem innej klasy | zadatek jest rodzajem płatności |
+| pełny romb (kompozycja) | część nie istnieje bez całości | wpis na liście oczekujących |
+| pusty romb (agregacja) | całość tylko grupuje części | prowizje w miesięcznym rachunku |
+
+Liczby na końcach linii mówią, ile obiektów może być po danej stronie: `1` to dokładnie jeden, `0..1` najwyżej jeden, `0..*` dowolnie wiele. Znak `+` oznacza metodę publiczną, `-` pole prywatne, `#` pole dostępne także w klasach pochodnych, a kursywa w nazwie klasę abstrakcyjną. Zielone tło mają klasy z usprawnień. Nazwy piszemy bez polskich znaków, bo w tej postaci trafią do kodu.
+
+<!-- repo -->
+
+Na pełnych diagramach każda klasa ma opis tylko raz. Gdzie indziej pojawia się jako puste pudełko z przerywaną ramką i dopiskiem, gdzie jest opisana.
 
 | Element | Znaczenie |
 |---|---|
@@ -50,7 +65,7 @@ Model ma 41 klas i interfejsów oraz 13 typów wyliczeniowych, więc dzielimy go
 | przerywana strzałka | zależność, np. «use» albo «kopiuje przy rezerwacji» |
 | zielone tło | klasa wynikająca z usprawnienia SlotIn |
 
-Nazwy klas i metod piszemy bez polskich znaków, bo w tej postaci trafią do kodu.
+<!-- /repo -->
 
 ### Skąd wzięły się klasy
 
@@ -66,6 +81,73 @@ Klasy wyprowadziliśmy z tekstu wymagań, tak jak na zajęciach 4:
 ### Przegląd pakietów
 
 ![Przegląd pakietów](diagramy/cd_0_pakiety.png)
+
+Pakiety 1–3 to podstawa, którą miałby każdy serwis rezerwacji. Pakiety 4 i 6 w całości wynikają z usprawnień, a pakiet 5 łączy zwykły abonament z prowizją z dowodem.
+
+Strzałki biegną od usprawnień do podstawy, nigdy odwrotnie. Gdy Kamil odwołuje wizytę, `Wizyta` tylko ogłasza, że coś się zmieniło, a lista oczekujących sama na to reaguje. Dzięki temu Szybką Zamianę można rozwijać albo wyłączyć bez przerabiania rezerwacji. To wzorzec Observer, opisany w rozdziale 6.
+
+### Szybka Zamiana
+
+Historia Kamila z rozdziału 1 zapisana w klasach: Kamil (`Klient`) ma `Wizyta` na piątek 17:00 i wpłacił `Zadatek`. Gdy odwołuje za późno, powstaje `ZwolnionyTermin`. `ListaOczekujacych` ma wpisy Kasi i Marka, a każde z nich dostaje swoją `OfertaTerminu`, ważną 15 minut. Marek przyjmuje, więc powstaje nowa `Wizyta`. W piątek o 17:00 `zajeteMinuty()` liczy, jaka część terminu jest zajęta, i na tej podstawie aktywuje się `Kupon`.
+
+| Relacja | Dlaczego taka |
+|---|---|
+| `ListaOczekujacych 1 ◆ 0..* WpisNaLiscie` | kompozycja: wpis nie ma sensu poza listą; kolejność zapisu decyduje o kolejności ofert (RB-11) |
+| `WpisNaLiscie` i `ZwolnionyTermin` + `OfertaTerminu` | jeden termin proponujemy wielu osobom, a jedna osoba dostaje oferty wielu terminów; dane oferty, np. godzina wygaśnięcia, należą do tej pary (klasa asocjacyjna) |
+| `ZwolnionyTermin 0..* → 1 Wizyta` (powstał z) | termin zwalnia zawsze jedna konkretna wizyta, np. Kamila |
+| `ZwolnionyTermin 0..* → 0..* Wizyta` (zajęty przez) | termin może zostać pusty, zająć go może jedna osoba albo kilka: Marek od 17:00 do 17:30 i Ola od 17:30 do 18:00 (RB-08) |
+| `Kupon 0..1 → 1 Zadatek` | kupon powstaje zawsze z jednego zadatku, ale nie każdy zadatek kończy się kuponem |
+| `Zadatek` → `Platnosc` | dziedziczenie: zadatek ma kwotę i status jak każda płatność, a dodatkowo własną zasadę rozliczenia |
+
+![Diagram klas: Szybka Zamiana, najważniejsze pola i metody](diagramy/cd_4_skrot.png)
+
+### Prowizja z dowodem
+
+![Diagram klas: prowizja z dowodem, najważniejsze pola i metody](diagramy/cd_5_skrot.png)
+
+Ania wyszukała „koloryzacja Kraków” i zarezerwowała farbowanie za 300 zł. Po wizycie `naliczJesliNalezy()` sprawdza warunki z RB-22 i tworzy `Prowizja` na 30 zł razem z `DowodProwizji`. Gdy warunki nie są spełnione, np. Ania przyszła z Instagrama salonu, prowizja w ogóle nie powstaje. Jeśli Ania była już klientką salonu, właściciel składa `ZgloszeniePodwazenia`.
+
+| Relacja | Dlaczego taka |
+|---|---|
+| `Prowizja 1 ◆ 1 DowodProwizji` | kompozycja: bez dowodu nie ma prowizji, a dowód bez prowizji nie jest potrzebny (RB-23) |
+| `Prowizja 1 ◆ 0..1 ZgloszeniePodwazenia` | prowizję można podważyć najwyżej raz (RB-24) |
+| `OplataMiesieczna 0..1 ◇ 0..* Prowizja` | agregacja: rachunek tylko zbiera prowizje z miesiąca; prowizja istnieje już przed jego wystawieniem i zostaje w historii |
+| `Prowizja 0..1 → 1 Wizyta` | prowizję płaci się tylko za pierwszą wizytę nowego klienta (RB-22) |
+| `OplataMiesieczna` → `Platnosc` | dziedziczenie: rachunek jest kolejnym rodzajem płatności |
+
+### Pozostałe pakiety
+
+| Pakiet | Najważniejsze klasy | Co warto wiedzieć |
+|---|---|---|
+| 1. Konta i role | `Uzytkownik`, `Rola`, `Klient`, `Pracownik`, `Wlasciciel`, `Administrator` | jedno konto może mieć kilka ról, więc właścicielka może też sama strzyc |
+| 2. Salon | `Salon`, `Usluga`, `Grafik`, `ZasadyOdwolan` | pracownik grupuje usługi, które wykonuje (agregacja); gdy odejdzie, usługa zostaje w cenniku, a wolnych terminów nie ma, dopóki ktoś inny jej nie przejmie |
+| 3. Rezerwacje i płatności | `Wizyta`, `Platnosc`, `Zadatek`, `BramkaPlatnosci` | wizyta przechowuje kopię ceny i zasad z chwili rezerwacji, więc zmiana cennika jej nie dotyczy |
+| 6. Potwierdzona obecność | `PotwierdzenieObecnosci`, `Sprzeciw`, `LicznikNieobecnosci`, `Ocena` | skan kodu QR cofa oznaczenie „nieobecny”, a ocenić można tylko odbytą wizytę |
+
+### Decyzje projektowe
+
+- **Kopia zamiast odwołania.** Wizyta kopiuje cenę i zasady odwołania z chwili rezerwacji. Gdy salon podniesie ceny, Kamil zapłaci tyle, na ile się umówił (RB-04, RB-05).
+- **Role zamiast osobnych kont.** Klient może po roku otworzyć salon na tym samym koncie, dlatego konto składa się z ról.
+- **Usługi należą do salonu.** Nie ma wspólnego katalogu, bo „koloryzacja” w każdym salonie znaczy co innego.
+- **Zdarzenia zamiast wywołań.** Lista oczekujących reaguje na zmiany wizyty, więc kupon działa także wtedy, gdy termin zajmie zwykła rezerwacja.
+
+### Zgodność z przypadkami użycia
+
+Każdy przypadek użycia z rozdziału 3 ma w modelu metodę, która go wykonuje.
+
+| Obszar | Przypadek użycia i metoda |
+|---|---|
+| 1. Rezerwacja | UC-02 `Salon.czyWidoczny()`, UC-03 `Klient.zarezerwuj()`, UC-06 `ListaOczekujacych.zapisz()`, UC-07 `OfertaTerminu.przyjmij()`, UC-09 `Kupon.wykorzystaj()` |
+| 2. Odwołanie i potwierdzanie | UC-04 `Wizyta.odwolajPrzezKlienta()`, UC-05 `Wizyta.przeloz()`, UC-08 `Wizyta.potwierdz()`, UC-14 `ZwolnionyTermin.zaproponujKolejnej()` |
+| 3. Konto, obecność i ocena | UC-01 `Uzytkownik.dodajRole()`, UC-10 `PotwierdzenieObecnosci.zeskanuj()`, UC-11 `Sprzeciw.zglos()`, UC-12 `Ocena.wystaw()`, UC-13 `Klient.mojeWizyty()` |
+| 4. Praca salonu | UC-16 `Grafik.ustawGodziny()`, UC-17 `Wizyta.odwolajPrzezSalon()`, UC-18 `Wizyta.oznaczOdbyta()` |
+| 5. Uruchomienie salonu | UC-19 `Wlasciciel.zarejestrujSalon()`, UC-20 `Salon.dodajUsluge()`, UC-21 `ZasadyOdwolan.zmien()`, UC-22 `Wlasciciel.zalozKontoPracownika()`, UC-23 `Wlasciciel.zaimportujKlientow()`, UC-24 `KodQRSalonu.plikDoDruku()` |
+| 6. Rozliczenia i administracja | UC-25 `Abonament.wlacz()`, UC-26 `Prowizja.podwaz()`, UC-27 `Salon.zatwierdz()`, UC-28 `ZgloszeniePodwazenia.uznaj()`, UC-29 `Administrator.nadajRole()`, UC-30 `KonfiguracjaSystemu.zmien()` |
+| Wspólny | UC-15 `Powiadomienie.wyslij()` |
+
+<!-- repo -->
+
+### Zależności pakietów
 
 Pakiety odpowiadają sześciu diagramom. Pakiety 1–3 to podstawa systemu, którą miałby każdy serwis rezerwacji. Pakiety 4 i 6 w całości wynikają z usprawnień, a pakiet 5 łączy zwykły abonament z prowizją z dowodem. Strzałki pokazują, kto z kogo korzysta: pakiety z dołu zależą od rezerwacji i salonu, ale pakiety 1–3 nie znają żadnej klasy z pakietów 4–6. Same pakiety 1–3 korzystają z siebie nawzajem (np. `Klient.zarezerwuj()` zwraca `Wizyta`), więc traktujemy je jako jeden rdzeń, a strzałki między nimi pokazują tylko główny kierunek. Dzięki temu Szybką Zamianę, prowizję i potwierdzoną obecność można rozwijać bez zmian w podstawie.
 
@@ -426,3 +508,5 @@ Pierwszy szkic klas przygotowaliśmy z pomocą AI na podstawie wymagań z rozdzi
 | Prowizja z limitem i dowodem | `Prowizja`, `DowodProwizji`, `Wyszukiwanie`, `ZgloszeniePodwazenia`, `ImportowanyKlient` | `naliczJesliNalezy()`, `oblicz()`, `podwaz()` |
 | Potwierdzona obecność | `KodQRSalonu`, `PotwierdzenieObecnosci`, `Sprzeciw`, `LicznikNieobecnosci` | `zeskanuj()`, `Sprzeciw.zglos()`, `Klient.wymagajZadatku()` |
 | wszystkie | `ObserwatorWizyty`, `ZdarzenieWizyty` | `Wizyta.powiadom()`, `poZmianie()` |
+
+<!-- /repo -->

@@ -232,9 +232,10 @@ class Diagram:
         p, q = (pts[-1], pts[-2]) if at_end else (pts[0], pts[1])
         ux, uy = self._unit(p, q)
         nx, ny = -uy * side, ux * side
-        x = p[0] + ux * 24 + nx * 15
-        y = p[1] + uy * 24 + ny * 15 + 5
         w = text_width(text, 17, True) + 6
+        off = 19 * abs(ny) + (w / 2 + 10) * abs(nx)  # tło napisu nie zachodzi na linię ani romb
+        x = p[0] + ux * 24 + nx * off
+        y = p[1] + uy * 24 + ny * off + 5
         self.front.append(f'<rect x="{x - w / 2:.1f}" y="{y - 15:.1f}" width="{w:.1f}" height="19" '
                           f'fill="#fff" fill-opacity="0.9"/>'
                           + _t(x, y, text, 17, bold=True, color=ACCENT))
